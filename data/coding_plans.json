@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T23:01:33.973923Z",
+  "updated_at": "2026-12-01T07:34:32.343096Z",
   "methodology": {
     "unit": "effective blended price (¥/M tokens, coding-agent token mix)",
     "cache_hit_rate": 0.95,
@@ -212,20 +212,6 @@
         "type": "subscription",
         "badge": "$10",
         "cost": 0.2323,
-        "url": "https://commandcode.ai/docs/plans/goat",
-        "pricing_source": "Command Code GOAT 官方文档",
-        "rank": 1
-      }
-    ],
-    "stepfun/step-5-preview": [
-      {
-        "id": "commandcode-goat-step-5-preview",
-        "provider": "commandcode",
-        "provider_display": "Command Code",
-        "plan": "GOAT · Step 5 Preview",
-        "type": "subscription",
-        "badge": "$10",
-        "cost": 0.2729,
         "url": "https://commandcode.ai/docs/plans/goat",
         "pricing_source": "Command Code GOAT 官方文档",
         "rank": 1
@@ -1742,37 +1728,6 @@
       "target_models": []
     },
     {
-      "id": "commandcode-goat-step-5-preview",
-      "type": "subscription",
-      "provider": "commandcode",
-      "provider_display": "Command Code",
-      "plan": "GOAT · Step 5 Preview",
-      "badge": "$10",
-      "cost": 0.2729,
-      "subscription_base_cost": 0.2729,
-      "cost_buffer": null,
-      "monthly_cny": 72.5,
-      "monthly_usd": 10.0,
-      "quota_tokens": 265710000,
-      "monthly_requests": 5210,
-      "tokens_per_request": 51000,
-      "vendor_slug": "step-5-preview",
-      "vendor_label": "Step 5 Preview",
-      "url": "https://commandcode.ai/docs/plans/goat",
-      "pricing_source": "Command Code GOAT 官方文档",
-      "source_url": "https://commandcode.ai/docs/plans/goat",
-      "note_zh": "按 GOAT $10/月、Step 5 Preview 月请求量与典型 Token 模式估算",
-      "note_en": "From GOAT $10/mo, Step 5 Preview monthly requests, and typical token pattern",
-      "match": {
-        "vendor_slug": "step-5-preview",
-        "vendor_label": "Step 5 Preview"
-      },
-      "rank": 49,
-      "target_models": [
-        "stepfun/step-5-preview"
-      ]
-    },
-    {
       "id": "commandcode-goat-glm-5.2",
       "type": "subscription",
       "provider": "commandcode",
@@ -1798,7 +1753,7 @@
         "vendor_slug": "glm-5.2",
         "vendor_label": "GLM-5.2"
       },
-      "rank": 50,
+      "rank": 49,
       "target_models": []
     },
     {
@@ -1827,7 +1782,7 @@
         "vendor_slug": "glm-5.3",
         "vendor_label": "GLM-5.3"
       },
-      "rank": 51,
+      "rank": 50,
       "target_models": [
         "z-ai/glm-5.3"
       ]
@@ -1858,7 +1813,7 @@
         "vendor_slug": "glm-5.3-flashx",
         "vendor_label": "GLM-5.3 FlashX"
       },
-      "rank": 52,
+      "rank": 51,
       "target_models": []
     },
     {
@@ -1874,7 +1829,7 @@
       "match": {
         "model_family": "deepseek/deepseek-v4-pro"
       },
-      "rank": 53,
+      "rank": 52,
       "target_models": []
     },
     {
@@ -1903,7 +1858,7 @@
         "vendor_slug": "gemini-3.8-flash",
         "vendor_label": "Gemini 3.8 Flash"
       },
-      "rank": 54,
+      "rank": 53,
       "target_models": [
         "google/gemini-3.8-flash"
       ]
@@ -1934,7 +1889,7 @@
         "vendor_slug": "gemini-3.7-flash",
         "vendor_label": "Gemini 3.7 Flash"
       },
-      "rank": 55,
+      "rank": 54,
       "target_models": []
     },
     {
@@ -1963,7 +1918,7 @@
         "vendor_slug": "inkling-small",
         "vendor_label": "Inkling Small"
       },
-      "rank": 56,
+      "rank": 55,
       "target_models": []
     },
     {
@@ -1991,6 +1946,35 @@
       "match": {
         "vendor_slug": "deepseek-v4-flash-fast",
         "vendor_label": "DeepSeek V4 Flash Fast"
+      },
+      "rank": 56,
+      "target_models": []
+    },
+    {
+      "id": "commandcode-goat-step-5",
+      "type": "subscription",
+      "provider": "commandcode",
+      "provider_display": "Command Code",
+      "plan": "GOAT · Step 5",
+      "badge": "$10",
+      "cost": 0.4513,
+      "subscription_base_cost": 0.4513,
+      "cost_buffer": null,
+      "monthly_cny": 72.5,
+      "monthly_usd": 10.0,
+      "quota_tokens": 160650000,
+      "monthly_requests": 3150,
+      "tokens_per_request": 51000,
+      "vendor_slug": "step-5",
+      "vendor_label": "Step 5",
+      "url": "https://commandcode.ai/docs/plans/goat",
+      "pricing_source": "Command Code GOAT 官方文档",
+      "source_url": "https://commandcode.ai/docs/plans/goat",
+      "note_zh": "按 GOAT $10/月、Step 5 月请求量与典型 Token 模式估算",
+      "note_en": "From GOAT $10/mo, Step 5 monthly requests, and typical token pattern",
+      "match": {
+        "vendor_slug": "step-5",
+        "vendor_label": "Step 5"
       },
       "rank": 57,
       "target_models": []
