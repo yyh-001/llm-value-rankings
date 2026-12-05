@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T23:42:54.019243Z",
+  "updated_at": "2026-12-05T22:59:05.818791Z",
   "methodology": {
     "unit": "effective blended price (¥/M tokens, coding-agent token mix)",
     "cache_hit_rate": 0.95,
@@ -240,6 +240,20 @@
         "type": "subscription",
         "badge": "$10",
         "cost": 0.2323,
+        "url": "https://commandcode.ai/docs/plans/goat",
+        "pricing_source": "Command Code GOAT 官方文档",
+        "rank": 1
+      }
+    ],
+    "minimax/minimax-m4": [
+      {
+        "id": "commandcode-goat-minimax-m4",
+        "provider": "commandcode",
+        "provider_display": "Command Code",
+        "plan": "GOAT · MiniMax M4",
+        "type": "subscription",
+        "badge": "$10",
+        "cost": 0.2507,
         "url": "https://commandcode.ai/docs/plans/goat",
         "pricing_source": "Command Code GOAT 官方文档",
         "rank": 1
@@ -1829,7 +1843,9 @@
         "vendor_label": "MiniMax M4"
       },
       "rank": 50,
-      "target_models": []
+      "target_models": [
+        "minimax/minimax-m4"
+      ]
     },
     {
       "id": "commandcode-goat-qwen-3.6-plus",
