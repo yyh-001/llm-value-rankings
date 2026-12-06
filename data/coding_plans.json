@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T22:59:05.818791Z",
+  "updated_at": "2026-12-06T23:08:11.777115Z",
   "methodology": {
     "unit": "effective blended price (¥/M tokens, coding-agent token mix)",
     "cache_hit_rate": 0.95,
@@ -25,7 +25,7 @@
     "mimo_token_plan": "https://platform.xiaomimimo.com/token-plan",
     "mimo_token_plan_docs": "https://mimo.mi.com/docs/zh-CN/price/token-plan"
   },
-  "total_plans": 84,
+  "total_plans": 83,
   "by_model": {
     "deepseek/deepseek-v4.1-flash-1017": [
       {
@@ -1162,35 +1162,6 @@
       "target_models": []
     },
     {
-      "id": "commandcode-goat-subq-savant-1.4",
-      "type": "subscription",
-      "provider": "commandcode",
-      "provider_display": "Command Code",
-      "plan": "GOAT · SubQ Savant 1.4",
-      "badge": "$10",
-      "cost": 0.0643,
-      "subscription_base_cost": 0.0643,
-      "cost_buffer": null,
-      "monthly_cny": 72.5,
-      "monthly_usd": 10.0,
-      "quota_tokens": 1127100000,
-      "monthly_requests": 22100,
-      "tokens_per_request": 51000,
-      "vendor_slug": "subq-savant-1.4",
-      "vendor_label": "SubQ Savant 1.4",
-      "url": "https://commandcode.ai/docs/plans/goat",
-      "pricing_source": "Command Code GOAT 官方文档",
-      "source_url": "https://commandcode.ai/docs/plans/goat",
-      "note_zh": "按 GOAT $10/月、SubQ Savant 1.4 月请求量与典型 Token 模式估算",
-      "note_en": "From GOAT $10/mo, SubQ Savant 1.4 monthly requests, and typical token pattern",
-      "match": {
-        "vendor_slug": "subq-savant-1.4",
-        "vendor_label": "SubQ Savant 1.4"
-      },
-      "rank": 27,
-      "target_models": []
-    },
-    {
       "id": "mimo-token-plan-standard-mimo-v2.5-pro",
       "type": "subscription",
       "provider": "xiaomi",
@@ -1210,7 +1181,7 @@
       "match": {
         "model_family": "xiaomi/mimo-v2.5-pro"
       },
-      "rank": 28,
+      "rank": 27,
       "target_models": []
     },
     {
@@ -1238,7 +1209,7 @@
           "^minimax-m2\\.7"
         ]
       },
-      "rank": 29,
+      "rank": 28,
       "target_models": [
         "minimax/minimax-m3.1-flash"
       ]
@@ -1268,7 +1239,7 @@
           "^minimax-m2\\.7"
         ]
       },
-      "rank": 30,
+      "rank": 29,
       "target_models": [
         "minimax/minimax-m3.1-flash"
       ]
@@ -1299,7 +1270,7 @@
         "vendor_slug": "minimax-m3.1-flash",
         "vendor_label": "MiniMax M3.1 Flash"
       },
-      "rank": 31,
+      "rank": 30,
       "target_models": [
         "minimax/minimax-m3.1-flash"
       ]
@@ -1324,7 +1295,7 @@
       "match": {
         "model_family": "xiaomi/mimo-v2.5-pro"
       },
-      "rank": 32,
+      "rank": 31,
       "target_models": []
     },
     {
@@ -1353,7 +1324,7 @@
         "vendor_slug": "qwen-3.8-omni-flash",
         "vendor_label": "Qwen 3.8 Omni Flash"
       },
-      "rank": 33,
+      "rank": 32,
       "target_models": []
     },
     {
@@ -1382,7 +1353,7 @@
         "vendor_slug": "qwen-3.8-flash",
         "vendor_label": "Qwen 3.8 Flash"
       },
-      "rank": 34,
+      "rank": 33,
       "target_models": [
         "qwen/qwen3.8-flash"
       ]
@@ -1413,7 +1384,7 @@
         "vendor_slug": "step-3.5-flash",
         "vendor_label": "Step 3.5 Flash"
       },
-      "rank": 35,
+      "rank": 34,
       "target_models": []
     },
     {
@@ -1441,7 +1412,7 @@
           "^minimax-m2\\.7"
         ]
       },
-      "rank": 36,
+      "rank": 35,
       "target_models": [
         "minimax/minimax-m3.1-flash"
       ]
@@ -1472,7 +1443,7 @@
         "vendor_slug": "inkling-2-mini",
         "vendor_label": "Inkling 2 Mini"
       },
-      "rank": 37,
+      "rank": 36,
       "target_models": []
     },
     {
@@ -1501,7 +1472,7 @@
         "vendor_slug": "ornith-1.5-122b",
         "vendor_label": "Ornith 1.5 122B"
       },
-      "rank": 38,
+      "rank": 37,
       "target_models": []
     },
     {
@@ -1530,7 +1501,7 @@
         "vendor_slug": "gpt-5.6-luna",
         "vendor_label": "GPT-5.6 Luna"
       },
-      "rank": 39,
+      "rank": 38,
       "target_models": []
     },
     {
@@ -1546,7 +1517,7 @@
       "match": {
         "model_family": "deepseek/deepseek-v4-flash"
       },
-      "rank": 40,
+      "rank": 39,
       "target_models": []
     },
     {
@@ -1575,7 +1546,7 @@
         "vendor_slug": "minimax-m3",
         "vendor_label": "MiniMax M3"
       },
-      "rank": 41,
+      "rank": 40,
       "target_models": []
     },
     {
@@ -1604,7 +1575,7 @@
         "vendor_slug": "inkling-2-small",
         "vendor_label": "Inkling 2 Small"
       },
-      "rank": 42,
+      "rank": 41,
       "target_models": [
         "thinkingmachines/inkling-2-small"
       ]
@@ -1635,7 +1606,7 @@
         "vendor_slug": "nemotron-3.5-super-vl",
         "vendor_label": "Nemotron 3.5 Super VL"
       },
-      "rank": 43,
+      "rank": 42,
       "target_models": []
     },
     {
@@ -1664,7 +1635,7 @@
         "vendor_slug": "step-3.7-flash",
         "vendor_label": "Step 3.7 Flash"
       },
-      "rank": 44,
+      "rank": 43,
       "target_models": []
     },
     {
@@ -1693,7 +1664,7 @@
         "vendor_slug": "qwen-3.7-plus",
         "vendor_label": "Qwen 3.7 Plus"
       },
-      "rank": 45,
+      "rank": 44,
       "target_models": []
     },
     {
@@ -1722,7 +1693,7 @@
         "vendor_slug": "ergo-1.0",
         "vendor_label": "Ergo 1.0"
       },
-      "rank": 46,
+      "rank": 45,
       "target_models": [
         "amazon/ergo-1.0"
       ]
@@ -1753,7 +1724,7 @@
         "vendor_slug": "deepseek-v4-pro",
         "vendor_label": "DeepSeek V4 Pro (latest)"
       },
-      "rank": 47,
+      "rank": 46,
       "target_models": []
     },
     {
@@ -1782,7 +1753,7 @@
         "vendor_slug": "hy4-preview",
         "vendor_label": "Tencent Hy4 Preview"
       },
-      "rank": 48,
+      "rank": 47,
       "target_models": []
     },
     {
@@ -1811,7 +1782,7 @@
         "vendor_slug": "hy4",
         "vendor_label": "Tencent Hy4"
       },
-      "rank": 49,
+      "rank": 48,
       "target_models": [
         "tencent/hy4"
       ]
@@ -1842,7 +1813,7 @@
         "vendor_slug": "minimax-m4",
         "vendor_label": "MiniMax M4"
       },
-      "rank": 50,
+      "rank": 49,
       "target_models": [
         "minimax/minimax-m4"
       ]
@@ -1873,7 +1844,7 @@
         "vendor_slug": "qwen-3.6-plus",
         "vendor_label": "Qwen 3.6 Plus"
       },
-      "rank": 51,
+      "rank": 50,
       "target_models": []
     },
     {
@@ -1902,7 +1873,7 @@
         "vendor_slug": "kimi-k2.7-code",
         "vendor_label": "Kimi K2.7 Code"
       },
-      "rank": 52,
+      "rank": 51,
       "target_models": []
     },
     {
@@ -1931,7 +1902,7 @@
         "vendor_slug": "glm-5.2",
         "vendor_label": "GLM-5.2"
       },
-      "rank": 53,
+      "rank": 52,
       "target_models": []
     },
     {
@@ -1960,7 +1931,7 @@
         "vendor_slug": "glm-5.3",
         "vendor_label": "GLM-5.3"
       },
-      "rank": 54,
+      "rank": 53,
       "target_models": [
         "z-ai/glm-5.3"
       ]
@@ -1991,7 +1962,7 @@
         "vendor_slug": "glm-5.3-flashx",
         "vendor_label": "GLM-5.3 FlashX"
       },
-      "rank": 55,
+      "rank": 54,
       "target_models": []
     },
     {
@@ -2007,7 +1978,7 @@
       "match": {
         "model_family": "deepseek/deepseek-v4-pro"
       },
-      "rank": 56,
+      "rank": 55,
       "target_models": []
     },
     {
@@ -2036,7 +2007,7 @@
         "vendor_slug": "gemini-3.8-flash",
         "vendor_label": "Gemini 3.8 Flash"
       },
-      "rank": 57,
+      "rank": 56,
       "target_models": [
         "google/gemini-3.8-flash"
       ]
@@ -2067,7 +2038,7 @@
         "vendor_slug": "gemini-3.7-flash",
         "vendor_label": "Gemini 3.7 Flash"
       },
-      "rank": 58,
+      "rank": 57,
       "target_models": []
     },
     {
@@ -2096,7 +2067,7 @@
         "vendor_slug": "inkling-small",
         "vendor_label": "Inkling Small"
       },
-      "rank": 59,
+      "rank": 58,
       "target_models": []
     },
     {
@@ -2125,7 +2096,7 @@
         "vendor_slug": "deepseek-v4-flash-fast",
         "vendor_label": "DeepSeek V4 Flash Fast"
       },
-      "rank": 60,
+      "rank": 59,
       "target_models": []
     },
     {
@@ -2154,7 +2125,7 @@
         "vendor_slug": "step-5",
         "vendor_label": "Step 5"
       },
-      "rank": 61,
+      "rank": 60,
       "target_models": []
     },
     {
@@ -2183,7 +2154,7 @@
         "vendor_slug": "nemotron-3-ultra",
         "vendor_label": "Nemotron 3 Ultra"
       },
-      "rank": 62,
+      "rank": 61,
       "target_models": []
     },
     {
@@ -2212,7 +2183,7 @@
         "vendor_slug": "qwen-4-max",
         "vendor_label": "Qwen 4 Max"
       },
-      "rank": 63,
+      "rank": 62,
       "target_models": [
         "qwen/qwen4-max"
       ]
@@ -2243,7 +2214,7 @@
         "vendor_slug": "mistral-large-4",
         "vendor_label": "Mistral Large 4"
       },
-      "rank": 64,
+      "rank": 63,
       "target_models": []
     },
     {
@@ -2272,7 +2243,7 @@
         "vendor_slug": "deepseek-v4.1-flash-ultrafast",
         "vendor_label": "DeepSeek V4.1 Flash Ultrafast"
       },
-      "rank": 65,
+      "rank": 64,
       "target_models": []
     },
     {
@@ -2301,7 +2272,7 @@
         "vendor_slug": "muse-spark-1.3",
         "vendor_label": "Muse Spark 1.3"
       },
-      "rank": 66,
+      "rank": 65,
       "target_models": [
         "meta/muse-spark-1.3"
       ]
@@ -2332,7 +2303,7 @@
         "vendor_slug": "muse-spark-1.2",
         "vendor_label": "Muse Spark 1.2"
       },
-      "rank": 67,
+      "rank": 66,
       "target_models": []
     },
     {
@@ -2361,7 +2332,7 @@
         "vendor_slug": "muse-spark-open",
         "vendor_label": "Muse Spark Open"
       },
-      "rank": 68,
+      "rank": 67,
       "target_models": [
         "meta/muse-spark-open"
       ]
@@ -2392,7 +2363,7 @@
         "vendor_slug": "inkling",
         "vendor_label": "Inkling"
       },
-      "rank": 69,
+      "rank": 68,
       "target_models": []
     },
     {
@@ -2421,7 +2392,7 @@
         "vendor_slug": "kimi-k3.1-pro",
         "vendor_label": "Kimi K3.1 Pro"
       },
-      "rank": 70,
+      "rank": 69,
       "target_models": [
         "moonshotai/kimi-k3.1-pro"
       ]
@@ -2452,7 +2423,7 @@
         "vendor_slug": "mimo-v2.6-pro-ultraspeed",
         "vendor_label": "MiMo V2.6 Pro UltraSpeed"
       },
-      "rank": 71,
+      "rank": 70,
       "target_models": []
     },
     {
@@ -2481,7 +2452,7 @@
         "vendor_slug": "qwen-3.8-max",
         "vendor_label": "Qwen 3.8 Max"
       },
-      "rank": 72,
+      "rank": 71,
       "target_models": [
         "qwen/qwen3.8-max-0902"
       ]
@@ -2512,7 +2483,7 @@
         "vendor_slug": "qwen-3.8-max-0902",
         "vendor_label": "Qwen 3.8 Max 0902"
       },
-      "rank": 73,
+      "rank": 72,
       "target_models": [
         "qwen/qwen3.8-max-0902"
       ]
@@ -2543,7 +2514,7 @@
         "vendor_slug": "claude-sonnet-5.5",
         "vendor_label": "Claude Sonnet 5.5"
       },
-      "rank": 74,
+      "rank": 73,
       "target_models": [
         "anthropic/claude-sonnet-5.5"
       ]
@@ -2574,7 +2545,7 @@
         "vendor_slug": "qwen-3.7-max",
         "vendor_label": "Qwen 3.7 Max"
       },
-      "rank": 75,
+      "rank": 74,
       "target_models": []
     },
     {
@@ -2603,7 +2574,7 @@
         "vendor_slug": "glm-5.4",
         "vendor_label": "GLM-5.4"
       },
-      "rank": 76,
+      "rank": 75,
       "target_models": [
         "z-ai/glm-5.4"
       ]
@@ -2634,7 +2605,7 @@
         "vendor_slug": "kimi-k3",
         "vendor_label": "Kimi K3"
       },
-      "rank": 77,
+      "rank": 76,
       "target_models": []
     },
     {
@@ -2663,7 +2634,7 @@
         "vendor_slug": "kimi-k2.7-code-highspeed",
         "vendor_label": "Kimi K2.7 Code HighSpeed"
       },
-      "rank": 78,
+      "rank": 77,
       "target_models": []
     },
     {
@@ -2692,7 +2663,7 @@
         "vendor_slug": "grok-4.5",
         "vendor_label": "Grok 4.5"
       },
-      "rank": 79,
+      "rank": 78,
       "target_models": []
     },
     {
@@ -2721,7 +2692,7 @@
         "vendor_slug": "grok-4.6",
         "vendor_label": "Grok 4.6"
       },
-      "rank": 80,
+      "rank": 79,
       "target_models": [
         "x-ai/grok-4.6"
       ]
@@ -2752,7 +2723,7 @@
         "vendor_slug": "grok-4.7",
         "vendor_label": "Grok 4.7"
       },
-      "rank": 81,
+      "rank": 80,
       "target_models": [
         "x-ai/grok-4.7"
       ]
@@ -2783,7 +2754,7 @@
         "vendor_slug": "glm-5.2-fast",
         "vendor_label": "GLM-5.2 Fast"
       },
-      "rank": 82,
+      "rank": 81,
       "target_models": []
     },
     {
@@ -2812,7 +2783,7 @@
         "vendor_slug": "qwen-3.8-max-prime",
         "vendor_label": "Qwen 3.8 Max Prime"
       },
-      "rank": 83,
+      "rank": 82,
       "target_models": []
     },
     {
@@ -2841,7 +2812,7 @@
         "vendor_slug": "gpt-5.6-sol",
         "vendor_label": "GPT-5.6 Sol"
       },
-      "rank": 84,
+      "rank": 83,
       "target_models": []
     }
   ]
