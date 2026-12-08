@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T23:08:11.777115Z",
+  "updated_at": "2026-12-08T05:34:51.381416Z",
   "methodology": {
     "unit": "effective blended price (¥/M tokens, coding-agent token mix)",
     "cache_hit_rate": 0.95,
@@ -282,6 +282,20 @@
         "type": "subscription",
         "badge": "$10",
         "cost": 0.3626,
+        "url": "https://commandcode.ai/docs/plans/goat",
+        "pricing_source": "Command Code GOAT 官方文档",
+        "rank": 1
+      }
+    ],
+    "stepfun/step-5": [
+      {
+        "id": "commandcode-goat-step-5",
+        "provider": "commandcode",
+        "provider_display": "Command Code",
+        "plan": "GOAT · Step 5",
+        "type": "subscription",
+        "badge": "$10",
+        "cost": 0.4513,
         "url": "https://commandcode.ai/docs/plans/goat",
         "pricing_source": "Command Code GOAT 官方文档",
         "rank": 1
@@ -2126,7 +2140,9 @@
         "vendor_label": "Step 5"
       },
       "rank": 60,
-      "target_models": []
+      "target_models": [
+        "stepfun/step-5"
+      ]
     },
     {
       "id": "commandcode-goat-nemotron-3-ultra",
