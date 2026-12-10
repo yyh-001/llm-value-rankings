@@ -41,11 +41,15 @@ def load_local_env():
             if key and key not in os.environ:
                 os.environ[key] = value
 
-# Scoring: transform(intelligence) × speed^0.8 / price, nested square on avg-baseline deltas
-# f(x) = (avg + (x-avg)²)² if x ≥ avg; (avg - (avg-x)²)² if x < avg (inner ≤0 → excluded)
+# Scoring: 2^((intelligence - 30) / 4) × speed^0.45 / price
+# Every +4 AA points doubles capability weight; display scores use log10 normalization to [15, 100].
 AA_CAPABILITY_FIELD = "intelligence_index"
 MIN_INTELLIGENCE = 25
-SPEED_EXPONENT = 0.8
+INTELLIGENCE_BASE = 30.0
+INTELLIGENCE_DOUBLE_STEP = 4.0
+SPEED_EXPONENT = 0.45
+SCORE_DISPLAY_MIN = 15.0
+SCORE_DISPLAY_MAX = 100.0
 DEFAULT_CACHE_HIT_RATE = 0.95
 INPUT_TOKEN_WEIGHT = 3
 OUTPUT_TOKEN_WEIGHT = 1
@@ -929,30 +933,24 @@ def lookup_intelligence_score(model_id, intelligence_map):
     return intelligence_map.get(model_id)
 
 
-def transform_capability_score(raw, avg):
+def transform_capability_score(raw, avg=None):
     """
-    Map raw AA score around the mean with nested squares.
+    Exponential capability curve: 2^((raw - 30) / 4).
 
-    Above avg: (avg + (raw - avg)²)² — rewards strong models.
-    Below avg: (avg - (avg - raw)²)² when inner > 0, else inner (excluded).
+    Every +4 AA Intelligence points doubles capability weight. Independent of
+    catalog mean drift and free of cliffs near MIN_INTELLIGENCE.
     """
-    if raw is None or avg is None or avg <= 0:
+    if raw is None or raw < MIN_INTELLIGENCE:
         return None
-    if raw >= avg:
-        inner = avg + (raw - avg) ** 2
-        return inner ** 2
-    inner = avg - (avg - raw) ** 2
-    if inner <= 0:
-        return inner
-    return inner ** 2
+    return 2.0 ** ((float(raw) - INTELLIGENCE_BASE) / INTELLIGENCE_DOUBLE_STEP)
 
 
 def calculate_value_scores(intelligence, price, speed, avg_intelligence=None):
     """
-    Calculate raw value score: transform(coding) × speed^0.8 / price.
+    Calculate raw value score: 2^((intelligence - 30) / 4) × speed^0.45 / price.
 
-    transform() uses nested avg-baseline squares. Models below MIN_INTELLIGENCE
-    or with non-positive transform are excluded. Normalized to 0–100 in rank_models().
+    Models below MIN_INTELLIGENCE are excluded. Normalized to 15–100 on a log10
+    scale in rank_models() while retaining exact raw ordering.
     """
     if intelligence is None or price is None or price <= 0:
         return None
@@ -963,14 +961,11 @@ def calculate_value_scores(intelligence, price, speed, avg_intelligence=None):
     if speed is None or speed <= 0:
         return None
 
-    if avg_intelligence is None or avg_intelligence <= 0:
-        return None
-
     capability = transform_capability_score(intelligence, avg_intelligence)
     if capability is None or capability <= 0:
         return None
 
-    return capability * (speed ** SPEED_EXPONENT) / price
+    return capability * (float(speed) ** SPEED_EXPONENT) / float(price)
 
 
 def process_models(openrouter_models, intelligence_map, endpoints_map, page_stats_map):
@@ -1035,20 +1030,38 @@ def process_models(openrouter_models, intelligence_map, endpoints_map, page_stat
 
 
 def rank_models(models):
-    """Rank models by value score, excluding distill models. Scores normalized to 0–100."""
+    """Rank models by raw value score, excluding distill models.
+
+    Display scores are log10-normalized to [SCORE_DISPLAY_MIN, SCORE_DISPLAY_MAX]
+    so the top model is 100.0 while preserving discrimination across wide price ranges.
+    """
+    import math
+
     ranked = [m for m in models if m["value_score"] is not None and "distill" not in m["id"].lower()]
     unranked = [m for m in models if m["value_score"] is None or "distill" in m["id"].lower()]
 
     ranked.sort(key=lambda x: x["value_score"], reverse=True)
 
-    max_score = ranked[0]["value_score"] if ranked else 0
+    raw_logs = [math.log10(m["value_score"]) for m in ranked if m["value_score"] > 0]
+    log_max = max(raw_logs) if raw_logs else 0.0
+    log_min = min(raw_logs) if raw_logs else 0.0
+    span = log_max - log_min
+
     for i, model in enumerate(ranked, 1):
+        raw = float(model["value_score"])
         model["rank"] = i
-        if max_score > 0:
-            model["value_score"] = round(model["value_score"] / max_score * 100, 1)
+        model["raw_value_score"] = round(raw, 6)
+        if span > 0 and raw > 0:
+            norm = SCORE_DISPLAY_MIN + (SCORE_DISPLAY_MAX - SCORE_DISPLAY_MIN) * (
+                (math.log10(raw) - log_min) / span
+            )
+            model["value_score"] = round(norm, 1)
+        else:
+            model["value_score"] = SCORE_DISPLAY_MAX
 
     for model in unranked:
         model["rank"] = None
+        model["raw_value_score"] = None
         model["value_score"] = None
 
     return ranked + unranked

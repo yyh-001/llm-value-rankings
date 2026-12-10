@@ -24,9 +24,9 @@ LLM Value Rankings compares **300+ LLMs** by combining:
 
 - **Intelligence** — [Artificial Analysis](https://artificialanalysis.ai) Intelligence Index (OpenRouter embedded benchmarks)
 - **Speed** — output tokens per second (uptime-weighted average across providers)
-- **Price** — blended input/output cost from [OpenRouter](https://openrouter.ai), plus **8 channel** price sources for comparison
+- **Price** — blended input/output cost from [OpenRouter](https://openrouter.ai), plus **19+ channel** price sources for comparison
 
-Beyond OpenRouter pay-as-you-go rates, the site ingests **OpenCode Go**, **Command Code GOAT**, **DeepSeek official API**, **GPT Plus**, **MiniMax Token Plan**, **MiMo Token Plan**, and **IteraCompute** pricing. Model detail pages show all channels side by side. **Rank by lowest channel price** is off by default; turn it on to recompute value scores and sort order from each model’s best available rate.
+Beyond OpenRouter pay-as-you-go rates, the site automatically syncs subscription & official API measurements from [Fei-Craft/real-api-pricing](https://github.com/Fei-Craft/real-api-pricing) (Claude, ChatGPT/OpenAI, Google AI, Command Code GOAT, OpenCode Go, GLM, Kimi, MiMo, Alibaba Cloud, Step Plan, Cursor, Devin, Factory Droid, Ollama, SuperGrok, OpenDesign Go, DeepSeek) alongside live keyless pay-as-you-go pricing from **IteraCompute**. Model detail pages show all channels side by side with confidence tags. **Rank by lowest channel price** is off by default; turn it on to recompute value scores and sort order from each model’s best available rate.
 
 The result is a daily-updated leaderboard that answers one question: **how much AI capability do you get per dollar?**
 
@@ -38,8 +38,8 @@ The result is a daily-updated leaderboard that answers one question: **how much 
 
 | | Feature | Description |
 |:---:|---------|-------------|
-| 📊 | **Smart ranking** | `f(Intelligence) × Speed^0.8 / Price`, min score 25 |
-| 💰 | **Multi-channel pricing** | OpenCode, Command Code, DeepSeek API, GPT Plus, MiniMax Token Plan, MiMo Token Plan, IteraCompute + OpenRouter; detail modal sorted by lowest price |
+| 📊 | **Smart ranking** | `2^((Intel - 30) / 4) × Speed^0.45 / Price`, min score 25 |
+| 💰 | **Multi-channel pricing** | 19+ channels synced daily from [real-api-pricing](https://github.com/Fei-Craft/real-api-pricing), IteraCompute, and OpenRouter; detail modal sorted by lowest price with confidence tags |
 | 🔄 | **Lowest-channel ranking** | Off by default: turn on to recompute value score, price column, and sort from each model’s cheapest channel (toggle persists) |
 | 📋 | **Channel summary** | Collapsible panel next to filters: channel count, plan count, models covered |
 | 📉 | **Pareto chart** | Top 30 intelligence vs price; hover shows which channel supplied the displayed price |
@@ -48,7 +48,7 @@ The result is a daily-updated leaderboard that answers one question: **how much 
 | 🔍 | **Live search** | Filter by model name or ID |
 | 🌍 | **Bilingual UI** | Chinese / English toggle |
 | 🌙 | **Dark mode** | System-aware theme with manual override |
-| 🎨 | **Theme variants** | Classic, SpaceX, Apple, EVA, Minimal, and more |
+| 🎨 | **Editorial Serif** | Unified minimalist serif typography with warm light & deep dark themes |
 | ⭐ | **GitHub Star** | One-click star from the header |
 | 📱 | **Responsive** | Card layout on mobile, table on desktop |
 | 🤖 | **Auto-updated** | GitHub Actions fetches fresh data daily |
@@ -96,35 +96,28 @@ Or trigger the **Update Model Data** workflow from the Actions tab.
 ### Value score
 
 ```
-Value = f(Intelligence) × Speed^0.8 / Price
+Value = 2^((Intelligence - 30) / 4) × Speed^0.45 / Price
 ```
 
-`f(x)` is a **nested square transform** around the mean intelligence score:
-
-```
-f(x) = (avg + (x - avg)²)²          if x ≥ avg
-f(x) = (avg - (avg - x)²)²          if x < avg  (excluded when inner ≤ 0)
-```
-
-This rewards models above the average more than a plain square, without the harsh spread of a pure 4th power. The UI shows the **raw** intelligence score; ranking uses the transformed value.
+Every **+4 AA Intelligence points** doubles capability weight — rewarding high-capability frontier models without depending on a shifting catalog mean or dropping off a cliff near the minimum threshold. Speed uses a `0.45` exponent to reward responsive models while reflecting diminishing returns above reading speed. The UI shows the **raw** intelligence score; ranking uses the exponential formula above.
 
 | Metric | Source | Notes |
 |--------|--------|-------|
 | Intelligence | OpenRouter embedded AA `intelligence_index` | Artificial Analysis Intelligence Index, 0–100 |
 | Speed | OpenRouter Endpoints API + RSC page scrape | Uptime-weighted average of provider p50 throughput |
 | TTFT | OpenRouter Endpoints API | Time-to-first-token p50 in seconds |
-| Price | OpenRouter | Uptime-weighted effective price: 3:1 input/output token mix, 95% cache-hit on input ($/1M) |
+| Price | OpenRouter & [real-api-pricing](https://github.com/Fei-Craft/real-api-pricing) | Effective coding-agent blended price across OpenRouter and 18+ channels |
 
-### Score scale (0–100)
+### Score scale (15–100)
 
-After computing the raw value above, scores are **normalized to a 0–100 scale**. The top-ranked model is always **100**; others are proportional.
+Ranking strictly follows the raw value score descending. Display scores are **log10-normalized to 15–100** (top model = **100.0**), preserving visual discrimination even when subscription rates span 3 orders of magnitude.
 
 ### Exclusion rules
 
 Models are excluded from ranking when:
 
 - Raw intelligence score is **below 25**
-- The transformed capability score is **≤ 0** (inner term below zero for below-average models)
+- Missing speed or pricing data
 - The model name contains `distill`
 
 ### Ranking rules
@@ -140,26 +133,20 @@ Models are excluded from ranking when:
 
 By default the leaderboard ranks by **OpenRouter blended price**. Turn on **Rank by lowest channel price** beside the search bar to use each model’s cheapest channel.
 
-### Channels (8)
+### Channels (19)
 
-| Channel | Type | Notes |
-|---------|------|-------|
+| Source / Channel | Type | Notes |
+|------------------|------|-------|
 | **OpenRouter** | Pay-as-you-go API | Uptime-weighted blended price from `models.json` |
-| **OpenCode Go** | $10/mo subscription | Full catalog from official docs, matched to ranked models by slug |
-| **Command Code GOAT** | $10/mo subscription | GOAT plan table parsed and matched by label/slug |
-| **DeepSeek official API** | Pay-as-you-go | 24h peak/off-peak weighted average (7h peak + 17h off-peak CST) |
-| **GPT Plus** | Codex subscription | Estimated $/M from OpenAI Codex pricing and weekly quotas |
-| **MiniMax Token Plan** | MiniMax subscription | Individual monthly Plus ¥49 / Max ¥119 / Ultra ¥469, official M3 token pool; M3 and M2.7 share quota |
-| **MiMo Token Plan** | Xiaomi subscription | Monthly Lite ¥39 / Standard ¥99 / Pro ¥329 / Max ¥659; Credits/token converted with agent mix (not 1:1) |
-| **IteraCompute** | Pay-as-you-go API | Live keyless `GET /v1/models` USD per-1M text token pricing converted via `USD_TO_CNY` and agent mix |
+| **[real-api-pricing](https://github.com/Fei-Craft/real-api-pricing)** (17 channels) | Subscriptions & Official APIs | Daily auto-sync of Claude, ChatGPT/OpenAI, Google AI, Command Code GOAT, OpenCode Go, DeepSeek API, GLM Coding Plan, Kimi, MiniMax, MiMo, Alibaba Cloud, Step Plan, Cursor, Devin, Factory Droid, Ollama, SuperGrok, OpenDesign Go (retaining upstream `high / medium / low` confidence grades & attribution) |
+| **IteraCompute** | Pay-as-you-go API | Live keyless `GET /v1/models` USD per-1M text token pricing converted via `USD_TO_CNY` and agent token mix |
 
-All channel rates are normalized to **¥/M tokens** (95% cache hit, 3:1 input/output) and shown in the model detail modal, **sorted cheapest first**.
+All channel rates are normalized to **¥/M tokens** (displayed per M or per 100M tokens) and shown in the model detail modal, **sorted cheapest first**.
 
 ### Matching & scope
 
-- Channel prices attach only to **ranked** models (`rank` set); vendor slugs/labels are matched strictly to OpenRouter model IDs
-- Zhipu GLM Coding Plan and Kimi official membership/API plans are **not** included (credit/membership billing differs from per-token leaderboard pricing)
-- Generated by `scripts/fetch_coding_plans.py` into `data/coding_plans.json`
+- Channel prices attach only to **ranked** models (`rank` set); vendor slugs/labels are normalized and strictly matched to OpenRouter model IDs
+- Generated daily by `scripts/fetch_coding_plans.py` into `data/coding_plans.json` with `_vendor_cache` fallback
 
 ---
 
@@ -167,9 +154,8 @@ All channel rates are normalized to **¥/M tokens** (95% cache hit, 3:1 input/ou
 
 ```
 llm-value-rankings/
-├── index.html                  # Main page (classic theme)
-├── spacex.html / apple.html …  # Alternate theme entry points
-├── css/style.css               # Styles (light/dark, multi-theme)
+├── index.html                  # Main page (editorial serif theme)
+├── css/style.css               # Styles (light / dark mode)
 ├── js/
 │   ├── app.js                  # Core logic (rankings, channels, modal)
 │   ├── pareto-chart.js         # Pareto frontier chart

@@ -7,7 +7,7 @@ const translations = {
     zh: {
         // Header
         title: "大模型性价比排行榜",
-        logo_sub: "f(能力²)² × 速度^0.8 / 价格",
+        logo_sub: "2^((能力-30)/4) × 速度^0.45 / 价格",
         
         // Hero
         hero_badge: "实时数据 · 每日自动更新",
@@ -22,20 +22,44 @@ const translations = {
         // Pareto chart
         pareto_badge: "Top 30",
         pareto_title: "能力与价格帕累托前沿",
-        pareto_desc: "AA 能力指数 ≥ 30 × OpenRouter 混合价；蓝线为帕累托前沿，左上更优",
+        pareto_editorial_title: "能力评分 × 有效单价",
+        pareto_desc: "AA 能力指数 ≥ 30 × 有效单价；对数轴越右越便宜，右上更优",
         pareto_legend_frontier: "帕累托前沿",
+        pareto_legend_sub: "订阅套餐",
+        pareto_legend_api: "按量 API",
+        pareto_legend_filter_hint: "悬停聚焦 / 点击锁定该渠道",
         pareto_legend_top3: "Top 3",
         pareto_legend_rest: "#4–30",
+        pareto_scope_all: "全部",
+        pareto_snapshot: "数据快照",
+        pareto_cheaper_right: "越右越便宜 →",
+        pareto_billing_type: "计费方式",
+        pareto_confidence: "数据置信度",
+        confidence_high: "高",
+        confidence_medium: "中",
+        confidence_low: "低",
+        confidence_tip_high: "高置信度：官方额度表或实测反推",
+        confidence_tip_medium: "中置信度：官方倍率或多源交叉印证",
+        confidence_tip_low: "低置信度：单源估算或跨档推算，仅供参考",
+        supplier_rap_attribution: "订阅与官方渠道实测数据自动同步自",
+        footer_sources_label: "数据来源：",
+        pareto_zoom_in: "放大",
+        pareto_zoom_out: "缩小",
+        pareto_zoom_reset: "复位",
+        pareto_export_png: "导出 PNG",
+        pareto_footer_note: "对数价格轴（越右越便宜）· Coding Agent 典型 token 结构折算 · Ctrl+滚轮缩放 / 点击点位看详情",
+        pareto_stats_mixed: "{subs} 个订阅位 / {apis} 个 API 位 / {frontier} 个前沿位",
+        pareto_stats_api: "共 {total} 个模型 / {frontier} 个前沿位置",
         pareto_axis_intelligence: "AA 能力指数",
-        pareto_axis_price_m: "混合价格 (¥/百万 tokens)",
-        pareto_axis_price_100m: "混合价格 (¥/亿 tokens)",
+        pareto_axis_price_m: "混合价格 · ¥ / 百万 tokens",
+        pareto_axis_price_100m: "混合价格 · ¥ / 亿 tokens",
         pareto_axis_speed: "输出速度 (tok/s)",
-        pareto_better_corner_price: "左上更优 ↑",
-        pareto_scroll_hint: "左右滑动查看完整图表 · 点击圆点看详情",
+        pareto_better_corner_price: "右上更优 ↗",
+        pareto_scroll_hint: "点击点位查看详情",
         pareto_axis_price_short_m: "价格 (¥/百万)",
         pareto_axis_price_short_100m: "价格 (¥/亿)",
-        pareto_axis_price_min_m: "最低渠道价 (¥/百万 tokens)",
-        pareto_axis_price_min_100m: "最低渠道价 (¥/亿 tokens)",
+        pareto_axis_price_min_m: "最低渠道价 · ¥ / 百万 tokens",
+        pareto_axis_price_min_100m: "最低渠道价 · ¥ / 亿 tokens",
         pareto_axis_price_min_short_m: "最低渠道价 (¥/百万)",
         pareto_axis_price_min_short_100m: "最低渠道价 (¥/亿)",
         pareto_min_channel_badge: "最低渠道价",
@@ -84,10 +108,10 @@ const translations = {
         // Methodology
         methodology_title: "计算方法",
         formula_label: "核心公式",
-        formula: "性价比 = f(能力) × 速度^0.8 / 价格",
-        formula_note: "f(x)=(均分+(x-均分)²)²（x≥均分）；f(x)=(均分-(均分-x)²)²（x<均分，内层≤0排除）",
-        score_scale: "最终分数按百分制显示，榜首模型为 100 分",
-        penalty_desc: "原始能力分低于 25，或变换后 ≤0 的模型不参与排名",
+        formula: "性价比 = 2^((能力 - 30) / 4) × 速度^0.45 / 价格",
+        formula_note: "指数能力权重：AA 能力分每提升 4 分，能力价值翻倍；速度取 0.45 次方避免极端吞吐主导",
+        score_scale: "最终展示分按对数刻度映射至 15–100 分，榜首模型为 100 分（排序严格遵循原始值）",
+        penalty_desc: "原始能力分低于 25 或缺失价格/速度的模型不参与排名",
         method_1_title: "能力评分",
         method_1: "Artificial Analysis Intelligence Index（OpenRouter）",
         method_2_title: "输出速度",
@@ -141,7 +165,7 @@ const translations = {
     en: {
         // Header
         title: "LLM Value Rankings",
-        logo_sub: "Intel f(x) × Speed^0.8 / Price",
+        logo_sub: "2^((Intel-30)/4) × Speed^0.45 / Price",
         
         // Hero
         hero_badge: "Live Data · Updated Daily",
@@ -156,23 +180,47 @@ const translations = {
         // Pareto chart
         pareto_badge: "Top 30",
         pareto_title: "Intelligence vs Price Frontier",
-        pareto_desc: "AA Intelligence ≥ 30 × OpenRouter blended price; blue line = Pareto frontier, better ↑ left",
+        pareto_editorial_title: "Intelligence × Blended Price",
+        pareto_desc: "AA Intelligence ≥ 30 × effective price; log axis cheaper → right, better ↗",
         pareto_legend_frontier: "Pareto frontier",
+        pareto_legend_sub: "Subscription",
+        pareto_legend_api: "Metered API",
+        pareto_legend_filter_hint: "Hover to focus · click to isolate",
         pareto_legend_top3: "Top 3",
         pareto_legend_rest: "#4–30",
+        pareto_scope_all: "All",
+        pareto_snapshot: "Snapshot",
+        pareto_cheaper_right: "Cheaper →",
+        pareto_billing_type: "Billing",
+        pareto_confidence: "Confidence",
+        confidence_high: "High",
+        confidence_medium: "Med",
+        confidence_low: "Low",
+        confidence_tip_high: "High confidence: official allowance table or direct measurement",
+        confidence_tip_medium: "Medium confidence: official multiplier or corroborated sources",
+        confidence_tip_low: "Low confidence: single-source estimate or cross-tier extrapolation",
+        supplier_rap_attribution: "Channel measurements synced automatically from",
+        footer_sources_label: "Data sources: ",
+        pareto_zoom_in: "Zoom in",
+        pareto_zoom_out: "Zoom out",
+        pareto_zoom_reset: "Reset",
+        pareto_export_png: "Export PNG",
+        pareto_footer_note: "Log price axis (cheaper →) · Coding-agent token mix · Ctrl+wheel to zoom · click a point for details",
+        pareto_stats_mixed: "{subs} subscription / {apis} API / {frontier} frontier",
+        pareto_stats_api: "{total} models / {frontier} frontier",
         pareto_axis_intelligence: "AA Intelligence Index",
-        pareto_axis_price_m: "Blended price ($/M tokens)",
-        pareto_axis_price_100m: "Blended price ($/100M tokens)",
+        pareto_axis_price_m: "Blended price · USD / M tokens",
+        pareto_axis_price_100m: "Blended price · USD / 100M tokens",
         pareto_axis_speed: "Output speed (tok/s)",
-        pareto_better_corner_price: "Better ↑ left",
-        pareto_scroll_hint: "Swipe to explore · tap a dot for details",
+        pareto_better_corner_price: "Better ↗",
+        pareto_scroll_hint: "Tap a point for details",
         pareto_axis_price_short_m: "Price ($/M)",
         pareto_axis_price_short_100m: "Price ($/100M)",
-        pareto_axis_price_min_m: "Lowest channel price ($/M tokens)",
-        pareto_axis_price_min_100m: "Lowest channel price ($/100M tokens)",
+        pareto_axis_price_min_m: "Lowest channel price · USD / M tokens",
+        pareto_axis_price_min_100m: "Lowest channel price · USD / 100M tokens",
         pareto_axis_price_min_short_m: "Lowest channel ($/M)",
         pareto_axis_price_min_short_100m: "Lowest channel ($/100M)",
-        pareto_min_channel_badge: "Lowest channel price",
+        pareto_min_channel_badge: "Lowest channel",
         pareto_click_detail: "Click for details",
         
         // Filters
@@ -218,10 +266,10 @@ const translations = {
         // Methodology
         methodology_title: "Methodology",
         formula_label: "Core Formula",
-        formula: "Value = f(Intel) × Speed^0.8 / Price",
-        formula_note: "f(x)=(avg+(x-avg)²)² if x≥avg; f(x)=(avg-(avg-x)²)² if x<avg (excluded when inner ≤0)",
-        score_scale: "Scores use a 0–100 scale; the top model is 100",
-        penalty_desc: "Excluded if raw intelligence < 25 or transformed score ≤ 0",
+        formula: "Value = 2^((Intel - 30) / 4) × Speed^0.45 / Price",
+        formula_note: "Exponential capability: every +4 AA points doubles value; speed^0.45 tempers throughput outliers",
+        score_scale: "Display scores use a log10 scale mapped to 15–100 (top model = 100; ranking uses exact raw values)",
+        penalty_desc: "Excluded if raw intelligence < 25 or missing speed/pricing data",
         method_1_title: "Intelligence",
         method_1: "Artificial Analysis Intelligence Index (via OpenRouter)",
         method_2_title: "Output Speed",
@@ -318,6 +366,12 @@ class I18n {
         document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
             const key = el.getAttribute('data-i18n-placeholder');
             el.placeholder = this.t(key);
+        });
+
+        // Update titles
+        document.querySelectorAll('[data-i18n-title]').forEach(el => {
+            const key = el.getAttribute('data-i18n-title');
+            el.title = this.t(key);
         });
 
         // Update HTML lang attribute

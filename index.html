@@ -1,46 +1,21 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-style="classic">
+<html lang="zh-CN" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LLM Value Rankings | 大模型性价比排行榜</title>
     <meta name="description" content="Compare 300+ LLM models by value — intelligence, speed, and price from OpenRouter. Daily updated AI model rankings. 大模型性价比排行榜，OpenRouter 价格与能力评分。">
     <meta name="keywords" content="LLM,大模型,性价比,AI ranking,model comparison,OpenRouter,token price,Artificial Analysis,DeepSeek,GPT,Claude,Gemini,LLM benchmark,AI tools,GitHub Pages">
-    <meta name="theme-color" content="#0b0f19">
+    <meta name="theme-color" content="#FAF8F4">
     <script>
         (function () {
             try {
-                var style = localStorage.getItem('ui-style');
-                // Default: Classic. Standalone pages for editorial/spacex/apple/eva.
-                if (!style || style === 'aurora') {
-                    try { localStorage.setItem('ui-style', 'classic'); } catch (e) {}
-                    style = 'classic';
-                }
-                if (style === 'editorial') {
-                    location.replace('minimal.html');
-                    return;
-                }
-                if (style === 'eva') {
-                    location.replace('eva.html');
-                    return;
-                }
-                if (style === 'spacex') {
-                    location.replace('spacex.html');
-                    return;
-                }
-                if (style === 'apple') {
-                    location.replace('apple.html');
-                    return;
-                }
-                if (style === 'classic') {
-                    document.documentElement.setAttribute('data-style', 'classic');
-                } else {
-                    try { localStorage.setItem('ui-style', 'classic'); } catch (e) {}
-                    document.documentElement.setAttribute('data-style', 'classic');
-                }
+                try { localStorage.removeItem('ui-style'); } catch (e) {}
                 var theme = localStorage.getItem('theme');
-                if (theme === 'light' || theme === 'dark') {
+                if (theme === 'dark' || theme === 'light') {
                     document.documentElement.setAttribute('data-theme', theme);
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'light');
                 }
             } catch (e) {}
         })();
@@ -104,25 +79,19 @@
     <meta name="twitter:description" content="Compare 300+ LLMs by value. OpenRouter pricing + Artificial Analysis scores.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <meta name="app-version" content="20250827b">
-    <link rel="stylesheet" href="css/style.css?v=20250828i">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop stop-color='%2322d3ee'/><stop offset='1' stop-color='%23a78bfa'/></linearGradient></defs><circle cx='16' cy='16' r='10' stroke='url(%23g)' stroke-width='1.5'/><circle cx='16' cy='16' r='2.5' fill='url(%23g)'/></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400;1,6..72,500&family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="app-version" content="20261210d">
+    <link rel="stylesheet" href="css/style.css?v=20261210d">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><circle cx='16' cy='16' r='11' stroke='%232B6257' stroke-width='1.5'/><circle cx='16' cy='16' r='3' fill='%232B6257'/></svg>">
 </head>
 <body>
-    <div class="bg-decoration" aria-hidden="true">
-        <div class="bg-stars"></div>
-        <div class="bg-horizon"></div>
-        <div class="bg-eva"></div>
-    </div>
-
     <!-- Header -->
     <header class="header">
         <div class="container header-content">
             <div class="logo">
                 <div class="logo-text-group">
                     <h1 class="logo-text">LLM Value Rankings</h1>
-                    <span class="logo-sub">Intel f(x) × Speed^0.8 / Price</span>
+                    <span class="logo-sub" data-i18n="logo_sub">2^((能力-30)/4) × 速度^0.45 / 价格</span>
                 </div>
             </div>
             <div class="header-actions">
@@ -133,16 +102,6 @@
                     <span class="btn-github-text" data-i18n="github_star">Star</span>
                     <span id="star-count" class="star-count">—</span>
                 </a>
-                <div class="style-switcher">
-                    <label class="style-switcher-label" for="style-select" data-i18n="style_label">风格</label>
-                    <select id="style-select" class="style-select" aria-label="Switch visual style">
-                        <option value="classic" data-i18n="style_classic" selected>经典</option>
-                        <option value="spacex" data-i18n="style_spacex">SpaceX</option>
-                        <option value="editorial" data-i18n="style_editorial">极简</option>
-                        <option value="apple" data-i18n="style_apple">Apple</option>
-                        <option value="eva" data-i18n="style_eva">EVA</option>
-                    </select>
-                </div>
                 <button id="theme-toggle" class="btn-icon" title="Toggle theme" aria-label="Toggle theme">
                     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="4"/>
@@ -193,22 +152,55 @@
         <div class="podium" id="podium"></div>
     </section>
 
-    <!-- Pareto comparison (top 30) -->
+    <!-- Pareto comparison -->
     <section class="pareto-section container" id="pareto-section" hidden>
         <div class="pareto-panel">
-            <ul class="pareto-legend" aria-hidden="true">
-                <li><span class="pareto-leg-line"></span><span data-i18n="pareto_legend_frontier">帕累托前沿</span></li>
-                <li><span class="pareto-leg-dot pareto-leg-gold"></span><span data-i18n="pareto_legend_top3">Top 3</span></li>
-                <li><span class="pareto-leg-dot pareto-leg-other"></span><span data-i18n="pareto_legend_rest">#4–30</span></li>
-                <li class="pareto-leg-mode" id="pareto-min-channel-legend" hidden>
-                    <span class="pareto-leg-badge"></span>
-                    <span data-i18n="pareto_min_channel_badge">最低渠道价</span>
-                </li>
-            </ul>
-            <p class="pareto-scroll-hint" id="pareto-scroll-hint" hidden data-i18n="pareto_scroll_hint">左右滑动查看完整图表 · 点击圆点看详情</p>
+            <div class="pareto-editorial-head">
+                <div class="pareto-editorial-left">
+                    <span class="pareto-eyebrow">LLM VALUE RANKINGS</span>
+                    <h2 class="pareto-editorial-title" data-i18n="pareto_editorial_title">能力评分 × 有效单价</h2>
+                    <div class="pareto-serif-row">
+                        <span class="pareto-serif-highlight">
+                            <svg class="pareto-brush-svg" viewBox="0 0 280 28" preserveAspectRatio="none" aria-hidden="true">
+                                <path d="M8 20 Q140 13 272 20" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" />
+                            </svg>
+                            <em>Pareto frontier</em>
+                        </span>
+                        <span class="pareto-scope-caption" id="pareto-scope-caption">帕累托前沿 · Top 30</span>
+                    </div>
+                </div>
+                <div class="pareto-editorial-right">
+                    <div class="pareto-source-block">
+                        <span class="pareto-source-serif">Artificial Analysis</span>
+                        <span class="pareto-snapshot-meta" id="pareto-snapshot-meta">Intelligence Index</span>
+                    </div>
+                    <div class="pareto-toolbar" role="toolbar" aria-label="Chart controls">
+                        <div class="pareto-scope-group" role="group">
+                            <button type="button" class="pareto-tool-btn pareto-scope-btn is-active" data-scope="top30" aria-pressed="true">Top 30</button>
+                            <button type="button" class="pareto-tool-btn pareto-scope-btn" data-scope="all" data-i18n="pareto_scope_all" aria-pressed="false">全部</button>
+                        </div>
+                        <div class="pareto-zoom-group" role="group">
+                            <button type="button" class="pareto-tool-btn pareto-icon-btn" id="pareto-zoom-in" data-i18n-title="pareto_zoom_in" title="放大" aria-label="Zoom in">+</button>
+                            <button type="button" class="pareto-tool-btn pareto-icon-btn" id="pareto-zoom-out" data-i18n-title="pareto_zoom_out" title="缩小" aria-label="Zoom out">−</button>
+                            <button type="button" class="pareto-tool-btn" id="pareto-zoom-reset" data-i18n="pareto_zoom_reset" disabled>复位</button>
+                        </div>
+                        <button type="button" class="pareto-tool-btn pareto-export-btn" id="pareto-export-png">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            <span data-i18n="pareto_export_png">导出 PNG</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
             <div class="pareto-chart-wrap" id="pareto-chart-wrap">
                 <div id="pareto-chart" class="pareto-chart-canvas" aria-live="polite"></div>
                 <div id="pareto-tooltip" class="pareto-tooltip" hidden></div>
+            </div>
+            <ul class="pareto-legend" id="pareto-legend" aria-label="Chart legend"></ul>
+            <div class="pareto-footer">
+                <span class="pareto-footer-note" data-i18n="pareto_footer_note">对数价格轴（越右越便宜）· Coding Agent 典型 token 结构折算 · Ctrl+滚轮缩放 / 点击点位看详情</span>
+                <span class="pareto-footer-stats" id="pareto-footer-stats"></span>
             </div>
         </div>
     </section>
@@ -287,11 +279,11 @@
             <div class="methodology-grid">
                 <div class="formula-card">
                     <div class="formula-label" data-i18n="formula_label">核心公式</div>
-                    <div class="formula" data-i18n="formula">性价比 = f(能力) × 速度^0.8 / 价格</div>
+                    <div class="formula" data-i18n="formula">性价比 = 2^((能力 - 30) / 4) × 速度^0.45 / 价格</div>
                     <p class="penalty-note formula-avg" id="formula-avg-note">—</p>
                     <p class="penalty-note" id="formula-detail">—</p>
-                    <p class="penalty-note" data-i18n="score_scale">最终分数按百分制显示，榜首模型为 100 分</p>
-                    <p class="penalty-note" data-i18n="penalty_desc">原始能力分低于 25，或变换后 ≤0 的模型不参与排名</p>
+                    <p class="penalty-note" data-i18n="score_scale">最终展示分按对数刻度映射至 15–100 分，榜首模型为 100 分（排序严格遵循原始值）</p>
+                    <p class="penalty-note" data-i18n="penalty_desc">原始能力分低于 25 或缺失价格/速度的模型不参与排名</p>
                 </div>
                 <div class="method-cards">
                     <div class="method-card">
@@ -334,9 +326,10 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container footer-inner">
-            <p data-i18n="footer_text">
-                数据来源：<a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a> &amp;
-                <a href="https://artificialanalysis.ai" target="_blank" rel="noopener">Artificial Analysis</a>
+            <p>
+                <span data-i18n="footer_sources_label">数据来源：</span><a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a> ·
+                <a href="https://artificialanalysis.ai" target="_blank" rel="noopener">Artificial Analysis</a> ·
+                <a href="https://github.com/Fei-Craft/real-api-pricing" target="_blank" rel="noopener">real-api-pricing</a>
             </p>
             <p data-i18n="footer_auto">本页面数据由 GitHub Actions 自动更新，无需人工维护</p>
             <p class="footer-stats">
@@ -358,8 +351,8 @@
     </footer>
 
     <script defer src="https://events.vercount.one/js"></script>
-    <script src="js/i18n.js?v=20250828i"></script>
-    <script src="js/pareto-chart.js?v=20250828i"></script>
-    <script src="js/app.js?v=20250828i"></script>
+    <script src="js/i18n.js?v=20261210d"></script>
+    <script src="js/pareto-chart.js?v=20261210d"></script>
+    <script src="js/app.js?v=20261210d"></script>
 </body>
 </html>

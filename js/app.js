@@ -33,7 +33,27 @@ const state = {
 const MIN_CHANNEL_PRICE_KEY = 'ui-min-channel-price';
 const PRICE_UNIT_KEY = 'ui-price-unit';
 
-const CHANNEL_PROVIDER_ORDER = ['opencode', 'commandcode', 'deepseek', 'openai', 'minimax', 'xiaomi', 'iteracompute'];
+const CHANNEL_PROVIDER_ORDER = [
+    'anthropic',
+    'openai',
+    'google',
+    'commandcode',
+    'opencode',
+    'deepseek',
+    'zhipu',
+    'kimi',
+    'minimax',
+    'xiaomi',
+    'alibaba',
+    'stepfun',
+    'cursor',
+    'devin',
+    'factory',
+    'ollama',
+    'x-ai',
+    'opendesign',
+    'iteracompute',
+];
 
 // Provider display names
 const PROVIDER_NAMES = {
@@ -66,7 +86,6 @@ const elements = {};
 document.addEventListener('DOMContentLoaded', async () => {
     initElements();
     initTheme();
-    initStyle();
     initI18n();
     initGitHubStar();
     initResponsive();
@@ -191,7 +210,7 @@ function formatStarCount(count) {
 // Theme Management
 function initTheme() {
     const savedTheme = localStorage.getItem('theme');
-    const theme = savedTheme || 'dark';
+    const theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light';
     document.documentElement.setAttribute('data-theme', theme);
     
     document.getElementById('theme-toggle').addEventListener('click', () => {
@@ -204,64 +223,11 @@ function initTheme() {
     syncThemeColor();
 }
 
-const STYLE_OPTIONS = ['spacex', 'editorial', 'classic', 'apple', 'eva'];
-
-const STYLE_PAGES = {
-    spacex: 'spacex.html',
-    eva: 'eva.html',
-    editorial: 'minimal.html',
-    apple: 'apple.html',
-};
-
-function initStyle() {
-    const saved = localStorage.getItem('ui-style');
-    if (STYLE_PAGES[saved]) {
-        window.location.replace(STYLE_PAGES[saved]);
-        return;
-    }
-    const style = STYLE_OPTIONS.includes(saved) ? saved : 'classic';
-    if (STYLE_PAGES[style]) {
-        window.location.replace(STYLE_PAGES[style]);
-        return;
-    }
-    applyStyle(style);
-
-    const select = document.getElementById('style-select');
-    if (!select) return;
-    select.value = style;
-    select.addEventListener('change', () => {
-        const next = select.value;
-        if (STYLE_PAGES[next]) {
-            localStorage.setItem('ui-style', next);
-            window.location.href = STYLE_PAGES[next];
-            return;
-        }
-        applyStyle(next);
-        localStorage.setItem('ui-style', next);
-        syncThemeColor();
-    });
-}
-
-function applyStyle(style) {
-    const next = STYLE_OPTIONS.includes(style) ? style : 'classic';
-    document.documentElement.setAttribute('data-style', next);
-    const select = document.getElementById('style-select');
-    if (select && select.value !== next) select.value = next;
-}
-
 function syncThemeColor() {
     const meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) return;
-    const style = document.documentElement.getAttribute('data-style') || 'classic';
-    const theme = document.documentElement.getAttribute('data-theme') || 'dark';
-    const colors = {
-        spacex: { dark: '#000000', light: '#f0f0fa' },
-        editorial: { dark: '#0a0a0b', light: '#f7f7f8' },
-        classic: { dark: '#0b0f19', light: '#f8fafc' },
-        apple: { dark: '#000000', light: '#f5f5f7' },
-        eva: { dark: '#0a0612', light: '#f2ebe3' },
-    };
-    meta.content = colors[style]?.[theme] || '#0b0f19';
+    const theme = document.documentElement.getAttribute('data-theme') || 'light';
+    meta.content = theme === 'dark' ? '#111418' : '#FAF8F4';
 }
 
 function initMinChannelPriceToggle() {
@@ -513,8 +479,8 @@ function updateScoringDisplay() {
     }
     if (elements.formulaDetail) {
         elements.formulaDetail.textContent = lang === 'zh'
-            ? `f(x)=(${avgText}+(x-${avgText})²)²（x≥${avgText}）；f(x)=(${avgText}-(${avgText}-x)²)²（x<${avgText}，内层≤0排除）`
-            : `f(x)=(${avgText}+(x-${avgText})²)² if x≥${avgText}; f(x)=(${avgText}-(${avgText}-x)²)² if x<${avgText} (excluded when inner ≤0)`;
+            ? '指数能力权重：AA 能力分每提升 4 分，能力价值翻倍；速度取 0.45 次方避免极端吞吐主导'
+            : 'Exponential capability: every +4 AA points doubles value; speed^0.45 tempers throughput outliers';
     }
 }
 
@@ -539,30 +505,49 @@ function populateProviders() {
 
 // Filter and Sort
 function filterAndSort() {
-    let filtered = state.models.filter(m => m.rank != null);
-    
+    const allRanked = state.models.filter(m => m.rank != null);
+
+    // Always compute global min-channel ranks & log-normalized display scores across all ranked models
+    if (state.useMinChannelPrice) {
+        const rankedByChannel = [...allRanked].sort(
+            (a, b) => getAdjustedRawValueScore(b) - getAdjustedRawValueScore(a)
+        );
+        const rawLogs = rankedByChannel
+            .map((m) => getAdjustedRawValueScore(m))
+            .filter((v) => v > 0)
+            .map((v) => Math.log10(v));
+        const logMax = rawLogs.length ? Math.max(...rawLogs) : 0;
+        const logMin = rawLogs.length ? Math.min(...rawLogs) : 0;
+        const span = logMax - logMin;
+
+        rankedByChannel.forEach((model, index) => {
+            model.displayRank = index + 1;
+            const raw = getAdjustedRawValueScore(model);
+            if (raw > 0 && span > 0) {
+                const norm = 15 + 85 * ((Math.log10(raw) - logMin) / span);
+                model.displayValueScore = Math.round(norm * 10) / 10;
+            } else {
+                model.displayValueScore = raw > 0 ? 100.0 : null;
+            }
+        });
+    }
+
+    let filtered = [...allRanked];
+
     // Search filter
     if (state.searchQuery) {
         const query = state.searchQuery.toLowerCase();
-        filtered = filtered.filter(m => 
+        filtered = filtered.filter(m =>
             m.name.toLowerCase().includes(query) ||
             m.id.toLowerCase().includes(query)
         );
     }
-    
+
     // Sort by value score (OpenRouter) or lowest channel price
     if (state.useMinChannelPrice) {
-        filtered.sort((a, b) => getAdjustedRawValueScore(b) - getAdjustedRawValueScore(a));
-        const maxScore = Math.max(...filtered.map(getAdjustedRawValueScore), 0);
-        filtered.forEach((model, index) => {
-            model.displayRank = index + 1;
-            const raw = getAdjustedRawValueScore(model);
-            model.displayValueScore = maxScore > 0
-                ? Math.round((raw / maxScore * 100) * 10) / 10
-                : null;
-        });
+        filtered.sort((a, b) => (a.displayRank || 9999) - (b.displayRank || 9999));
     } else {
-        filtered.sort((a, b) => (b.value_score || 0) - (a.value_score || 0));
+        filtered.sort((a, b) => (a.rank || 9999) - (b.rank || 9999));
     }
     
     state.filteredModels = filtered;
@@ -575,7 +560,10 @@ function filterAndSort() {
 
 function refreshParetoChart() {
     try {
-        window.ParetoChart?.render?.(state.models, { useMinChannelPrice: state.useMinChannelPrice });
+        window.ParetoChart?.render?.(state.models, {
+            useMinChannelPrice: state.useMinChannelPrice,
+            updatedAt: state.scoringMeta?.updated_at,
+        });
     } catch (err) {
         console.error('Pareto chart render failed:', err);
     }
@@ -605,9 +593,13 @@ function buildChannelStats(plansData) {
         }
     }
 
-    const providers = CHANNEL_PROVIDER_ORDER
+    const ordered = CHANNEL_PROVIDER_ORDER
         .filter((key) => byProvider.has(key))
         .map((key) => byProvider.get(key));
+    const extras = [...byProvider.entries()]
+        .filter(([key]) => !CHANNEL_PROVIDER_ORDER.includes(key))
+        .map(([, val]) => val);
+    const providers = [...ordered, ...extras];
 
     providers.push({
         provider: 'openrouter',
@@ -824,7 +816,22 @@ function getDisplayPriceUsd(model) {
 
 function formatSupplierChannelLabel(entry) {
     if (!entry) return null;
-    return [entry.provider_display, entry.plan].filter(Boolean).join(' · ');
+    const parts = [];
+    if (entry.provider_display) parts.push(entry.provider_display);
+    if (entry.plan && entry.plan.toLowerCase() !== String(entry.provider_display || '').toLowerCase()) {
+        parts.push(entry.plan);
+    }
+    return parts.join(' · ') || null;
+}
+
+function formatConfidenceBadgeHtml(entry) {
+    const conf = String(entry?.confidence || '').toLowerCase();
+    if (!conf || !['high', 'medium', 'low'].includes(conf)) return '';
+    const label = window.i18n.t(`confidence_${conf}`);
+    const tipParts = [window.i18n.t(`confidence_tip_${conf}`)];
+    if (entry.data_date) tipParts.push(entry.data_date);
+    if (entry.note) tipParts.push(entry.note);
+    return `<span class="conf-badge conf-${conf}" title="${escapeAttr(tipParts.join(' · '))}">${escapeHtml(label)}</span>`;
 }
 
 function getCheapestSupplierEntry(model) {
@@ -864,14 +871,21 @@ function getChartPriceSupplierLabel(model, useMinChannelPrice = state.useMinChan
     return model.pricing?.pricing_source || 'OpenRouter';
 }
 
-function getAdjustedRawValueScore(model) {
-    if (!model?.value_score) return 0;
-    if (!state.useMinChannelPrice) return model.value_score;
+function computeRawValueScore(intel, speed, priceUsd) {
+    if (intel == null || intel < 25 || !speed || speed <= 0 || !priceUsd || priceUsd <= 0) {
+        return 0;
+    }
+    return (2 ** ((Number(intel) - 30) / 4)) * (Number(speed) ** 0.45) / Number(priceUsd);
+}
 
-    const blended = model.pricing?.blended;
-    const minUsd = getMinChannelPriceUsd(model);
-    if (!blended || !minUsd || minUsd <= 0) return model.value_score;
-    return model.value_score * (blended / minUsd);
+function getAdjustedRawValueScore(model) {
+    if (!model) return 0;
+    const priceUsd = state.useMinChannelPrice
+        ? getMinChannelPriceUsd(model)
+        : model.pricing?.blended;
+    const direct = computeRawValueScore(model.intelligence_score, model.speed, priceUsd);
+    if (direct > 0) return direct;
+    return model.raw_value_score || model.value_score || 0;
 }
 
 function getDisplayRank(model) {
@@ -1030,9 +1044,6 @@ function renderTable() {
         return;
     }
     
-    // Find max value for bar scaling
-    const maxValue = Math.max(...state.filteredModels.map((m) => getDisplayValueScore(m) || 0));
-    
     elements.rankingsBody.innerHTML = pageModels.map((model, idx) => {
         const rank = getDisplayRank(model) || '-';
         const rankClass = rank <= 3 ? `rank-${rank}` : 'rank-other';
@@ -1048,7 +1059,7 @@ function renderTable() {
         const priceClass = getPriceClass(price);
         
         const valueScore = getDisplayValueScore(model);
-        const valueBarWidth = maxValue > 0 ? (valueScore / maxValue * 100) : 0;
+        const valueBarWidth = Math.min(100, Math.max(0, Number(valueScore) || 0));
         const topRowClass = rank <= 3 ? 'top-row' : '';
 
         return `
@@ -1238,15 +1249,16 @@ function showModelDetail(modelId) {
                     </thead>
                     <tbody>
                         ${suppliers.map((entry) => {
-                            const label = [entry.provider_display, entry.plan].filter(Boolean).join(' · ');
+                            const label = formatSupplierChannelLabel(entry) || entry.provider_display || '';
                             const badge = entry.badge ? `<span class="supplier-badge">${escapeHtml(entry.badge)}</span>` : '';
+                            const confBadge = formatConfidenceBadgeHtml(entry);
                             const link = entry.url
                                 ? `<a class="supplier-pricing-link" href="${escapeAttr(entry.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(window.i18n.t('supplier_visit'))}</a>`
                                 : '';
                             return `
                                 <tr class="supplier-pricing-row${entry.rank === 1 ? ' supplier-rank-best' : ''}">
                                     <td class="supplier-col-rank">${entry.rank}</td>
-                                    <td class="supplier-col-channel"><span class="supplier-channel-name">${escapeHtml(label)}</span>${badge}</td>
+                                    <td class="supplier-col-channel"><span class="supplier-channel-name">${escapeHtml(label)}</span>${badge}${confBadge}</td>
                                     <td class="supplier-col-price">${formatSupplierCost(entry.cost)}</td>
                                     <td class="supplier-col-link">${link}</td>
                                 </tr>
@@ -1255,6 +1267,10 @@ function showModelDetail(modelId) {
                     </tbody>
                 </table>
             </div>
+            <p class="supplier-attribution">
+                <span>${window.i18n.t('supplier_rap_attribution')}</span>
+                <a href="https://github.com/Fei-Craft/real-api-pricing" target="_blank" rel="noopener noreferrer">Fei-Craft/real-api-pricing</a>
+            </p>
         </div>` : '';
 
     elements.modalBody.innerHTML = `
@@ -1418,6 +1434,7 @@ window.getMinChannelPriceUsd = getMinChannelPriceUsd;
 window.getAdjustedRawValueScore = getAdjustedRawValueScore;
 window.getChartPriceSupplierLabel = getChartPriceSupplierLabel;
 window.getChartPriceSupplierShortLabel = getChartPriceSupplierShortLabel;
+window.getCheapestSupplierEntry = getCheapestSupplierEntry;
 window.getPriceUnitScale = getPriceUnitScale;
 window.getPriceUnitSuffix = getPriceUnitSuffix;
 window.getPriceUnitChartAxisLabel = getPriceUnitChartAxisLabel;
