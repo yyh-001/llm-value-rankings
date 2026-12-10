@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T02:24:09.466606Z",
+  "updated_at": "2026-12-10T05:22:25.970546Z",
   "methodology": {
     "unit": "effective blended price (¥/M tokens, coding-agent token mix)",
     "cache_hit_rate": 0.95,
@@ -11,6 +11,7 @@
     "codex_plus": "5h rolling window max msgs × (168h/5h windows per week) × weeks/month; additional weekly caps per OpenAI docs are not public",
     "minimax_token_plan": "individual monthly Plus ¥49 / Max ¥119 / Ultra ¥469 amortized over official M3 token pool; M3 and M2.7 share quota",
     "mimo_token_plan": "individual monthly Lite/Standard/Pro/Max CNY amortized over Credit quota; Credits/token differ by model and cache/output, converted with agent mix; night 0.8x and promo discounts excluded",
+    "iteracompute_api": "public keyless GET /v1/models USD per-1M text token pricing (input, cached_input, output) converted via USD_TO_CNY and agent_token_weights; vendor prefixes/versions normalized and aliases deduplicated per model family",
     "target_scope": "all ranked leaderboard models",
     "match_strategy": "vendor plan model slugs/labels matched to live ranked model ids",
     "excluded_plans": "Zhipu GLM Coding Plan; Kimi membership/API official plans (not comparable on this leaderboard)",
@@ -23,9 +24,10 @@
     "codex_pricing": "https://developers.openai.com/codex/pricing.md",
     "minimax_token_plan": "https://platform.minimaxi.com/subscribe/token-plan?tab=individual__monthly",
     "mimo_token_plan": "https://platform.xiaomimimo.com/token-plan",
-    "mimo_token_plan_docs": "https://mimo.mi.com/docs/zh-CN/price/token-plan"
+    "mimo_token_plan_docs": "https://mimo.mi.com/docs/zh-CN/price/token-plan",
+    "iteracompute": "https://api.iteracompute.com/v1/models"
   },
-  "total_plans": 85,
+  "total_plans": 109,
   "by_model": {
     "deepseek/deepseek-v4.1-flash-1017": [
       {
@@ -39,6 +41,18 @@
         "url": "https://commandcode.ai/docs/plans/goat",
         "pricing_source": "Command Code GOAT 官方文档",
         "rank": 1
+      },
+      {
+        "id": "iteracompute-api-deepseek-deepseek-v4.1-flash",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "DeepSeek V4.1 Flash 1017",
+        "type": "api",
+        "badge": null,
+        "cost": 0.074,
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
+        "rank": 2
       }
     ],
     "xiaomi/mimo-v2.6-flash": [
@@ -67,6 +81,18 @@
         "url": "https://commandcode.ai/docs/plans/goat",
         "pricing_source": "Command Code GOAT 官方文档",
         "rank": 1
+      },
+      {
+        "id": "iteracompute-api-z-ai-glm-5.3-flash",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "GLM 5.3 Flash",
+        "type": "api",
+        "badge": null,
+        "cost": 0.1805,
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
+        "rank": 2
       }
     ],
     "meta/muse-ember": [
@@ -95,6 +121,18 @@
         "url": "https://commandcode.ai/docs/plans/goat",
         "pricing_source": "Command Code GOAT 官方文档",
         "rank": 1
+      },
+      {
+        "id": "iteracompute-api-openai-gpt-6-luna",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "GPT-6 Luna",
+        "type": "api",
+        "badge": null,
+        "cost": 0.0964,
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
+        "rank": 2
       }
     ],
     "anthropic/claude-haiku-5.5": [
@@ -109,6 +147,18 @@
         "url": "https://commandcode.ai/docs/plans/goat",
         "pricing_source": "Command Code GOAT 官方文档",
         "rank": 1
+      },
+      {
+        "id": "iteracompute-api-anthropic-claude-haiku-5.5",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "Claude Haiku 5.5",
+        "type": "api",
+        "badge": null,
+        "cost": 0.0964,
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
+        "rank": 2
       }
     ],
     "inclusionai/ling-3.1-flash": [
@@ -187,6 +237,18 @@
         "url": "https://platform.minimaxi.com/subscribe/token-plan?tab=individual__monthly",
         "pricing_source": "MiniMax Token Plan 官方额度",
         "rank": 4
+      },
+      {
+        "id": "iteracompute-api-minimax-minimax-m3.1-flash",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "MiniMax M3.1 Flash",
+        "type": "api",
+        "badge": null,
+        "cost": 0.132,
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
+        "rank": 5
       }
     ],
     "qwen/qwen3.8-flash": [
@@ -257,6 +319,18 @@
         "url": "https://commandcode.ai/docs/plans/goat",
         "pricing_source": "Command Code GOAT 官方文档",
         "rank": 1
+      },
+      {
+        "id": "iteracompute-api-minimax-minimax-m4",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "MiniMax M4",
+        "type": "api",
+        "badge": null,
+        "cost": 0.5343,
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
+        "rank": 2
       }
     ],
     "z-ai/glm-5.3": [
@@ -271,6 +345,18 @@
         "url": "https://commandcode.ai/docs/plans/goat",
         "pricing_source": "Command Code GOAT 官方文档",
         "rank": 1
+      },
+      {
+        "id": "iteracompute-api-z-ai-glm-5.3",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "GLM 5.3",
+        "type": "api",
+        "badge": null,
+        "cost": 1.5645,
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
+        "rank": 2
       }
     ],
     "google/gemini-3.8-flash": [
@@ -285,6 +371,18 @@
         "url": "https://commandcode.ai/docs/plans/goat",
         "pricing_source": "Command Code GOAT 官方文档",
         "rank": 1
+      },
+      {
+        "id": "iteracompute-api-google-gemini-3.8-flash",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "Gemini 3.8 Flash",
+        "type": "api",
+        "badge": null,
+        "cost": 0.725,
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
+        "rank": 2
       }
     ],
     "stepfun/step-5": [
@@ -312,6 +410,32 @@
         "cost": 0.5553,
         "url": "https://commandcode.ai/docs/plans/goat",
         "pricing_source": "Command Code GOAT 官方文档",
+        "rank": 1
+      },
+      {
+        "id": "iteracompute-api-qwen-qwen4-max",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "Qwen4 Max",
+        "type": "api",
+        "badge": null,
+        "cost": 0.8316,
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
+        "rank": 2
+      }
+    ],
+    "openai/gpt-6.1-terra": [
+      {
+        "id": "iteracompute-api-openai-gpt-6.1-terra",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "GPT-6.1 Terra",
+        "type": "api",
+        "badge": null,
+        "cost": 0.6112,
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
         "rank": 1
       }
     ],
@@ -343,6 +467,20 @@
         "rank": 1
       }
     ],
+    "google/gemini-4-hydrogen": [
+      {
+        "id": "iteracompute-api-google-gemini-4-hydrogen",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "Gemini 4 Hydrogen",
+        "type": "api",
+        "badge": null,
+        "cost": 0.9171,
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
+        "rank": 1
+      }
+    ],
     "moonshotai/kimi-k3.1-pro": [
       {
         "id": "commandcode-goat-kimi-k3.1-pro",
@@ -355,6 +493,18 @@
         "url": "https://commandcode.ai/docs/plans/goat",
         "pricing_source": "Command Code GOAT 官方文档",
         "rank": 1
+      },
+      {
+        "id": "iteracompute-api-moonshotai-kimi-k3.1-pro",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "Kimi K3.1 Pro",
+        "type": "api",
+        "badge": null,
+        "cost": 1.5196,
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
+        "rank": 2
       }
     ],
     "qwen/qwen3.8-max-0902": [
@@ -394,6 +544,46 @@
         "cost": 1.1946,
         "url": "https://commandcode.ai/docs/plans/goat",
         "pricing_source": "Command Code GOAT 官方文档",
+        "rank": 1
+      },
+      {
+        "id": "iteracompute-api-anthropic-claude-sonnet-5.5",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "Claude Sonnet 5.5",
+        "type": "api",
+        "badge": null,
+        "cost": 1.2224,
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
+        "rank": 2
+      }
+    ],
+    "openai/gpt-6.1-sol": [
+      {
+        "id": "iteracompute-api-openai-gpt-6.1-sol",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "GPT-6.1 Sol",
+        "type": "api",
+        "badge": null,
+        "cost": 1.2224,
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
+        "rank": 1
+      }
+    ],
+    "openai/gpt-6.2-sol": [
+      {
+        "id": "iteracompute-api-openai-gpt-6.2-sol",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "GPT-6.2 Sol",
+        "type": "api",
+        "badge": null,
+        "cost": 1.2224,
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
         "rank": 1
       }
     ],
@@ -436,6 +626,90 @@
         "cost": 1.9771,
         "url": "https://commandcode.ai/docs/plans/goat",
         "pricing_source": "Command Code GOAT 官方文档",
+        "rank": 1
+      }
+    ],
+    "anthropic/claude-opus-5.5": [
+      {
+        "id": "iteracompute-api-anthropic-claude-opus-5.5",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "Claude Opus 5.5",
+        "type": "api",
+        "badge": null,
+        "cost": 2.4454,
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
+        "rank": 1
+      }
+    ],
+    "google/gemini-4-argon": [
+      {
+        "id": "iteracompute-api-google-gemini-4-argon",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "Gemini 4 Argon",
+        "type": "api",
+        "badge": null,
+        "cost": 2.4454,
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
+        "rank": 1
+      }
+    ],
+    "anthropic/claude-fable-5.2": [
+      {
+        "id": "iteracompute-api-anthropic-claude-fable-5.2",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "Claude Fable 5.2",
+        "type": "api",
+        "badge": null,
+        "cost": 3.4684,
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
+        "rank": 1
+      }
+    ],
+    "anthropic/claude-fable-5.1": [
+      {
+        "id": "iteracompute-api-anthropic-claude-fable-5.1",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "Claude Fable 5.1",
+        "type": "api",
+        "badge": null,
+        "cost": 4.3355,
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
+        "rank": 1
+      }
+    ],
+    "openai/gpt-6.2-astra": [
+      {
+        "id": "iteracompute-api-openai-gpt-6.2-astra",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "GPT-6.2 Astra",
+        "type": "api",
+        "badge": null,
+        "cost": 4.8901,
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
+        "rank": 1
+      }
+    ],
+    "openai/gpt-6-astra": [
+      {
+        "id": "iteracompute-api-openai-gpt-6-astra",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "GPT-6 Astra",
+        "type": "api",
+        "badge": null,
+        "cost": 9.6664,
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
         "rank": 1
       }
     ]
@@ -1431,6 +1705,27 @@
       ]
     },
     {
+      "id": "iteracompute-api-deepseek-deepseek-v4.1-flash",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "DeepSeek V4.1 Flash 1017",
+      "cost": 0.074,
+      "source_model_id": "deepseek/deepseek-v4.1-flash",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $0.14 / 缓存 $0.006 / 输出 $0.55 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $0.14 / cache $0.006 / out $0.55 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "deepseek/deepseek-v4.1-flash"
+      },
+      "rank": 36,
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1017"
+      ]
+    },
+    {
       "id": "commandcode-goat-step-3.5-flash",
       "type": "subscription",
       "provider": "commandcode",
@@ -1456,7 +1751,7 @@
         "vendor_slug": "step-3.5-flash",
         "vendor_label": "Step 3.5 Flash"
       },
-      "rank": 36,
+      "rank": 37,
       "target_models": []
     },
     {
@@ -1484,7 +1779,7 @@
           "^minimax-m2\\.7"
         ]
       },
-      "rank": 37,
+      "rank": 38,
       "target_models": [
         "minimax/minimax-m3.1-flash"
       ]
@@ -1515,7 +1810,7 @@
         "vendor_slug": "inkling-2-mini",
         "vendor_label": "Inkling 2 Mini"
       },
-      "rank": 38,
+      "rank": 39,
       "target_models": []
     },
     {
@@ -1544,7 +1839,7 @@
         "vendor_slug": "ornith-1.5-122b",
         "vendor_label": "Ornith 1.5 122B"
       },
-      "rank": 39,
+      "rank": 40,
       "target_models": []
     },
     {
@@ -1573,8 +1868,50 @@
         "vendor_slug": "gpt-5.6-luna",
         "vendor_label": "GPT-5.6 Luna"
       },
-      "rank": 40,
+      "rank": 41,
       "target_models": []
+    },
+    {
+      "id": "iteracompute-api-anthropic-claude-haiku-5.5",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "Claude Haiku 5.5",
+      "cost": 0.0964,
+      "source_model_id": "anthropic/claude-haiku-5-5",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $0.1 / 缓存 $0.01 / 输出 $0.5 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $0.1 / cache $0.01 / out $0.5 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "anthropic/claude-haiku-5.5"
+      },
+      "rank": 42,
+      "target_models": [
+        "anthropic/claude-haiku-5.5"
+      ]
+    },
+    {
+      "id": "iteracompute-api-openai-gpt-6-luna",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "GPT-6 Luna",
+      "cost": 0.0964,
+      "source_model_id": "openai/gpt-6-luna",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $0.1 / 缓存 $0.01 / 输出 $0.5 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $0.1 / cache $0.01 / out $0.5 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "openai/gpt-6-luna"
+      },
+      "rank": 43,
+      "target_models": [
+        "openai/gpt-6-luna"
+      ]
     },
     {
       "id": "deepseek-api-deepseek-v4-flash",
@@ -1589,7 +1926,7 @@
       "match": {
         "model_family": "deepseek/deepseek-v4-flash"
       },
-      "rank": 41,
+      "rank": 44,
       "target_models": []
     },
     {
@@ -1618,8 +1955,29 @@
         "vendor_slug": "minimax-m3",
         "vendor_label": "MiniMax M3"
       },
-      "rank": 42,
+      "rank": 45,
       "target_models": []
+    },
+    {
+      "id": "iteracompute-api-minimax-minimax-m3.1-flash",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "MiniMax M3.1 Flash",
+      "cost": 0.132,
+      "source_model_id": "minimax/minimax-m3.1-flash",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $0.15 / 缓存 $0.015 / 输出 $0.6 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $0.15 / cache $0.015 / out $0.6 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "minimax/minimax-m3.1-flash"
+      },
+      "rank": 46,
+      "target_models": [
+        "minimax/minimax-m3.1-flash"
+      ]
     },
     {
       "id": "commandcode-goat-inkling-2-small",
@@ -1647,7 +2005,7 @@
         "vendor_slug": "inkling-2-small",
         "vendor_label": "Inkling 2 Small"
       },
-      "rank": 43,
+      "rank": 47,
       "target_models": [
         "thinkingmachines/inkling-2-small"
       ]
@@ -1678,7 +2036,7 @@
         "vendor_slug": "nemotron-3.5-super-vl",
         "vendor_label": "Nemotron 3.5 Super VL"
       },
-      "rank": 44,
+      "rank": 48,
       "target_models": []
     },
     {
@@ -1707,8 +2065,29 @@
         "vendor_slug": "step-3.7-flash",
         "vendor_label": "Step 3.7 Flash"
       },
-      "rank": 45,
+      "rank": 49,
       "target_models": []
+    },
+    {
+      "id": "iteracompute-api-z-ai-glm-5.3-flash",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "GLM 5.3 Flash",
+      "cost": 0.1805,
+      "source_model_id": "z-ai/glm-5.3-flash",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $0.08 / 缓存 $0.023 / 输出 $0.28 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $0.08 / cache $0.023 / out $0.28 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "z-ai/glm-5.3-flash"
+      },
+      "rank": 50,
+      "target_models": [
+        "z-ai/glm-5.3-flash"
+      ]
     },
     {
       "id": "commandcode-goat-qwen-3.7-plus",
@@ -1736,7 +2115,7 @@
         "vendor_slug": "qwen-3.7-plus",
         "vendor_label": "Qwen 3.7 Plus"
       },
-      "rank": 46,
+      "rank": 51,
       "target_models": []
     },
     {
@@ -1765,7 +2144,7 @@
         "vendor_slug": "ergo-1.0",
         "vendor_label": "Ergo 1.0"
       },
-      "rank": 47,
+      "rank": 52,
       "target_models": [
         "amazon/ergo-1.0"
       ]
@@ -1796,7 +2175,7 @@
         "vendor_slug": "deepseek-v4-pro",
         "vendor_label": "DeepSeek V4 Pro (latest)"
       },
-      "rank": 48,
+      "rank": 53,
       "target_models": []
     },
     {
@@ -1825,7 +2204,7 @@
         "vendor_slug": "hy4-preview",
         "vendor_label": "Tencent Hy4 Preview"
       },
-      "rank": 49,
+      "rank": 54,
       "target_models": []
     },
     {
@@ -1854,7 +2233,7 @@
         "vendor_slug": "hy4",
         "vendor_label": "Tencent Hy4"
       },
-      "rank": 50,
+      "rank": 55,
       "target_models": [
         "tencent/hy4"
       ]
@@ -1885,7 +2264,7 @@
         "vendor_slug": "minimax-m4",
         "vendor_label": "MiniMax M4"
       },
-      "rank": 51,
+      "rank": 56,
       "target_models": [
         "minimax/minimax-m4"
       ]
@@ -1916,7 +2295,7 @@
         "vendor_slug": "qwen-3.6-plus",
         "vendor_label": "Qwen 3.6 Plus"
       },
-      "rank": 52,
+      "rank": 57,
       "target_models": []
     },
     {
@@ -1945,7 +2324,7 @@
         "vendor_slug": "kimi-k2.7-code",
         "vendor_label": "Kimi K2.7 Code"
       },
-      "rank": 53,
+      "rank": 58,
       "target_models": []
     },
     {
@@ -1974,7 +2353,7 @@
         "vendor_slug": "glm-5.2",
         "vendor_label": "GLM-5.2"
       },
-      "rank": 54,
+      "rank": 59,
       "target_models": []
     },
     {
@@ -2003,7 +2382,7 @@
         "vendor_slug": "glm-5.3",
         "vendor_label": "GLM-5.3"
       },
-      "rank": 55,
+      "rank": 60,
       "target_models": [
         "z-ai/glm-5.3"
       ]
@@ -2034,7 +2413,7 @@
         "vendor_slug": "glm-5.3-flashx",
         "vendor_label": "GLM-5.3 FlashX"
       },
-      "rank": 56,
+      "rank": 61,
       "target_models": []
     },
     {
@@ -2050,7 +2429,7 @@
       "match": {
         "model_family": "deepseek/deepseek-v4-pro"
       },
-      "rank": 57,
+      "rank": 62,
       "target_models": []
     },
     {
@@ -2079,7 +2458,7 @@
         "vendor_slug": "gemini-3.8-flash",
         "vendor_label": "Gemini 3.8 Flash"
       },
-      "rank": 58,
+      "rank": 63,
       "target_models": [
         "google/gemini-3.8-flash"
       ]
@@ -2110,7 +2489,26 @@
         "vendor_slug": "gemini-3.7-flash",
         "vendor_label": "Gemini 3.7 Flash"
       },
-      "rank": 59,
+      "rank": 64,
+      "target_models": []
+    },
+    {
+      "id": "iteracompute-api-deepseek-deepseek-v4-pro",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "DeepSeek V4 Pro 0813",
+      "cost": 0.3995,
+      "source_model_id": "deepseek/deepseek-v4-pro-0813",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $0.6 / 缓存 $0.044 / 输出 $1.79 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $0.6 / cache $0.044 / out $1.79 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "deepseek/deepseek-v4-pro"
+      },
+      "rank": 65,
       "target_models": []
     },
     {
@@ -2139,7 +2537,7 @@
         "vendor_slug": "inkling-small",
         "vendor_label": "Inkling Small"
       },
-      "rank": 60,
+      "rank": 66,
       "target_models": []
     },
     {
@@ -2168,7 +2566,7 @@
         "vendor_slug": "deepseek-v4-flash-fast",
         "vendor_label": "DeepSeek V4 Flash Fast"
       },
-      "rank": 61,
+      "rank": 67,
       "target_models": []
     },
     {
@@ -2197,7 +2595,7 @@
         "vendor_slug": "step-5",
         "vendor_label": "Step 5"
       },
-      "rank": 62,
+      "rank": 68,
       "target_models": [
         "stepfun/step-5"
       ]
@@ -2228,8 +2626,29 @@
         "vendor_slug": "nemotron-3-ultra",
         "vendor_label": "Nemotron 3 Ultra"
       },
-      "rank": 63,
+      "rank": 69,
       "target_models": []
+    },
+    {
+      "id": "iteracompute-api-minimax-minimax-m4",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "MiniMax M4",
+      "cost": 0.5343,
+      "source_model_id": "minimax/minimax-m4",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $0.8 / 缓存 $0.05 / 输出 $3.1 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $0.8 / cache $0.05 / out $3.1 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "minimax/minimax-m4"
+      },
+      "rank": 70,
+      "target_models": [
+        "minimax/minimax-m4"
+      ]
     },
     {
       "id": "commandcode-goat-qwen-4-max",
@@ -2257,9 +2676,49 @@
         "vendor_slug": "qwen-4-max",
         "vendor_label": "Qwen 4 Max"
       },
-      "rank": 64,
+      "rank": 71,
       "target_models": [
         "qwen/qwen4-max"
+      ]
+    },
+    {
+      "id": "iteracompute-api-qwen-qwen3.7-plus",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "Qwen3.7 Plus",
+      "cost": 0.6025,
+      "source_model_id": "qwen/qwen3.7-plus",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $0.384 / 缓存 $0.0768 / 输出 $1.536 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $0.384 / cache $0.0768 / out $1.536 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "qwen/qwen3.7-plus"
+      },
+      "rank": 72,
+      "target_models": []
+    },
+    {
+      "id": "iteracompute-api-openai-gpt-6.1-terra",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "GPT-6.1 Terra",
+      "cost": 0.6112,
+      "source_model_id": "openai/gpt-6.1-terra",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $1 / 缓存 $0.05 / 输出 $5 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $1 / cache $0.05 / out $5 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "openai/gpt-6.1-terra"
+      },
+      "rank": 73,
+      "target_models": [
+        "openai/gpt-6.1-terra"
       ]
     },
     {
@@ -2288,7 +2747,7 @@
         "vendor_slug": "mistral-large-4",
         "vendor_label": "Mistral Large 4"
       },
-      "rank": 65,
+      "rank": 74,
       "target_models": []
     },
     {
@@ -2317,7 +2776,7 @@
         "vendor_slug": "deepseek-v4.1-flash-ultrafast",
         "vendor_label": "DeepSeek V4.1 Flash Ultrafast"
       },
-      "rank": 66,
+      "rank": 75,
       "target_models": []
     },
     {
@@ -2346,7 +2805,7 @@
         "vendor_slug": "muse-spark-1.3",
         "vendor_label": "Muse Spark 1.3"
       },
-      "rank": 67,
+      "rank": 76,
       "target_models": [
         "meta/muse-spark-1.3"
       ]
@@ -2377,7 +2836,7 @@
         "vendor_slug": "muse-spark-1.2",
         "vendor_label": "Muse Spark 1.2"
       },
-      "rank": 68,
+      "rank": 77,
       "target_models": []
     },
     {
@@ -2406,7 +2865,7 @@
         "vendor_slug": "muse-spark-open",
         "vendor_label": "Muse Spark Open"
       },
-      "rank": 69,
+      "rank": 78,
       "target_models": [
         "meta/muse-spark-open"
       ]
@@ -2437,8 +2896,71 @@
         "vendor_slug": "inkling",
         "vendor_label": "Inkling"
       },
-      "rank": 70,
+      "rank": 79,
       "target_models": []
+    },
+    {
+      "id": "iteracompute-api-google-gemini-3.8-flash",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "Gemini 3.8 Flash",
+      "cost": 0.725,
+      "source_model_id": "gemini/gemini-3.8-flash",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $0.75 / 缓存 $0.075 / 输出 $3.75 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $0.75 / cache $0.075 / out $3.75 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "google/gemini-3.8-flash"
+      },
+      "rank": 80,
+      "target_models": [
+        "google/gemini-3.8-flash"
+      ]
+    },
+    {
+      "id": "iteracompute-api-qwen-qwen4-max",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "Qwen4 Max",
+      "cost": 0.8316,
+      "source_model_id": "qwen/qwen4-max",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $1.5 / 缓存 $0.075 / 输出 $4.5 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $1.5 / cache $0.075 / out $4.5 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "qwen/qwen4-max"
+      },
+      "rank": 81,
+      "target_models": [
+        "qwen/qwen4-max"
+      ]
+    },
+    {
+      "id": "iteracompute-api-google-gemini-4-hydrogen",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "Gemini 4 Hydrogen",
+      "cost": 0.9171,
+      "source_model_id": "gemini/gemini-4-hydrogen",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $1.5 / 缓存 $0.075 / 输出 $7.5 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $1.5 / cache $0.075 / out $7.5 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "google/gemini-4-hydrogen"
+      },
+      "rank": 82,
+      "target_models": [
+        "google/gemini-4-hydrogen"
+      ]
     },
     {
       "id": "commandcode-goat-kimi-k3.1-pro",
@@ -2466,7 +2988,7 @@
         "vendor_slug": "kimi-k3.1-pro",
         "vendor_label": "Kimi K3.1 Pro"
       },
-      "rank": 71,
+      "rank": 83,
       "target_models": [
         "moonshotai/kimi-k3.1-pro"
       ]
@@ -2497,7 +3019,7 @@
         "vendor_slug": "mimo-v2.6-pro-ultraspeed",
         "vendor_label": "MiMo V2.6 Pro UltraSpeed"
       },
-      "rank": 72,
+      "rank": 84,
       "target_models": []
     },
     {
@@ -2526,7 +3048,7 @@
         "vendor_slug": "qwen-3.8-max",
         "vendor_label": "Qwen 3.8 Max"
       },
-      "rank": 73,
+      "rank": 85,
       "target_models": [
         "qwen/qwen3.8-max-0902"
       ]
@@ -2557,7 +3079,7 @@
         "vendor_slug": "qwen-3.8-max-0902",
         "vendor_label": "Qwen 3.8 Max 0902"
       },
-      "rank": 74,
+      "rank": 86,
       "target_models": [
         "qwen/qwen3.8-max-0902"
       ]
@@ -2588,9 +3110,72 @@
         "vendor_slug": "claude-sonnet-5.5",
         "vendor_label": "Claude Sonnet 5.5"
       },
-      "rank": 75,
+      "rank": 87,
       "target_models": [
         "anthropic/claude-sonnet-5.5"
+      ]
+    },
+    {
+      "id": "iteracompute-api-anthropic-claude-sonnet-5.5",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "Claude Sonnet 5.5",
+      "cost": 1.2224,
+      "source_model_id": "anthropic/claude-sonnet-5-5",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $2 / 缓存 $0.1 / 输出 $10 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $2 / cache $0.1 / out $10 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "anthropic/claude-sonnet-5.5"
+      },
+      "rank": 88,
+      "target_models": [
+        "anthropic/claude-sonnet-5.5"
+      ]
+    },
+    {
+      "id": "iteracompute-api-openai-gpt-6.1-sol",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "GPT-6.1 Sol",
+      "cost": 1.2224,
+      "source_model_id": "openai/gpt-6.1-sol",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $2 / 缓存 $0.1 / 输出 $10 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $2 / cache $0.1 / out $10 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "openai/gpt-6.1-sol"
+      },
+      "rank": 89,
+      "target_models": [
+        "openai/gpt-6.1-sol"
+      ]
+    },
+    {
+      "id": "iteracompute-api-openai-gpt-6.2-sol",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "GPT-6.2 Sol",
+      "cost": 1.2224,
+      "source_model_id": "openai/gpt-6.2-sol",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $2 / 缓存 $0.1 / 输出 $10 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $2 / cache $0.1 / out $10 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "openai/gpt-6.2-sol"
+      },
+      "rank": 90,
+      "target_models": [
+        "openai/gpt-6.2-sol"
       ]
     },
     {
@@ -2619,7 +3204,7 @@
         "vendor_slug": "qwen-3.7-max",
         "vendor_label": "Qwen 3.7 Max"
       },
-      "rank": 76,
+      "rank": 91,
       "target_models": []
     },
     {
@@ -2648,7 +3233,7 @@
         "vendor_slug": "glm-5.4",
         "vendor_label": "GLM-5.4"
       },
-      "rank": 77,
+      "rank": 92,
       "target_models": [
         "z-ai/glm-5.4"
       ]
@@ -2679,8 +3264,50 @@
         "vendor_slug": "kimi-k3",
         "vendor_label": "Kimi K3"
       },
-      "rank": 78,
+      "rank": 93,
       "target_models": []
+    },
+    {
+      "id": "iteracompute-api-moonshotai-kimi-k3.1-pro",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "Kimi K3.1 Pro",
+      "cost": 1.5196,
+      "source_model_id": "moonshotai/kimi-k3.1-pro",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $1.6 / 缓存 $0.16 / 输出 $8 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $1.6 / cache $0.16 / out $8 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "moonshotai/kimi-k3.1-pro"
+      },
+      "rank": 94,
+      "target_models": [
+        "moonshotai/kimi-k3.1-pro"
+      ]
+    },
+    {
+      "id": "iteracompute-api-z-ai-glm-5.3",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "GLM 5.3",
+      "cost": 1.5645,
+      "source_model_id": "z-ai/glm-5.3",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $0.82 / 缓存 $0.2 / 输出 $2.88 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $0.82 / cache $0.2 / out $2.88 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "z-ai/glm-5.3"
+      },
+      "rank": 95,
+      "target_models": [
+        "z-ai/glm-5.3"
+      ]
     },
     {
       "id": "commandcode-goat-kimi-k2.7-code-highspeed",
@@ -2708,7 +3335,7 @@
         "vendor_slug": "kimi-k2.7-code-highspeed",
         "vendor_label": "Kimi K2.7 Code HighSpeed"
       },
-      "rank": 79,
+      "rank": 96,
       "target_models": []
     },
     {
@@ -2737,7 +3364,7 @@
         "vendor_slug": "grok-4.5",
         "vendor_label": "Grok 4.5"
       },
-      "rank": 80,
+      "rank": 97,
       "target_models": []
     },
     {
@@ -2766,7 +3393,7 @@
         "vendor_slug": "grok-4.6",
         "vendor_label": "Grok 4.6"
       },
-      "rank": 81,
+      "rank": 98,
       "target_models": [
         "x-ai/grok-4.6"
       ]
@@ -2797,7 +3424,7 @@
         "vendor_slug": "grok-4.7",
         "vendor_label": "Grok 4.7"
       },
-      "rank": 82,
+      "rank": 99,
       "target_models": [
         "x-ai/grok-4.7"
       ]
@@ -2828,7 +3455,7 @@
         "vendor_slug": "glm-5.2-fast",
         "vendor_label": "GLM-5.2 Fast"
       },
-      "rank": 83,
+      "rank": 100,
       "target_models": []
     },
     {
@@ -2857,7 +3484,26 @@
         "vendor_slug": "qwen-3.8-max-prime",
         "vendor_label": "Qwen 3.8 Max Prime"
       },
-      "rank": 84,
+      "rank": 101,
+      "target_models": []
+    },
+    {
+      "id": "iteracompute-api-moonshotai-kimi-k3",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "Kimi K3",
+      "cost": 2.1967,
+      "source_model_id": "moonshotai/kimi-k3",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $2.35 / 缓存 $0.23 / 输出 $11.76 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $2.35 / cache $0.23 / out $11.76 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "moonshotai/kimi-k3"
+      },
+      "rank": 102,
       "target_models": []
     },
     {
@@ -2886,8 +3532,134 @@
         "vendor_slug": "gpt-5.6-sol",
         "vendor_label": "GPT-5.6 Sol"
       },
-      "rank": 85,
+      "rank": 103,
       "target_models": []
+    },
+    {
+      "id": "iteracompute-api-anthropic-claude-opus-5.5",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "Claude Opus 5.5",
+      "cost": 2.4454,
+      "source_model_id": "anthropic/claude-opus-5-5",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $4 / 缓存 $0.2 / 输出 $20 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $4 / cache $0.2 / out $20 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "anthropic/claude-opus-5.5"
+      },
+      "rank": 104,
+      "target_models": [
+        "anthropic/claude-opus-5.5"
+      ]
+    },
+    {
+      "id": "iteracompute-api-google-gemini-4-argon",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "Gemini 4 Argon",
+      "cost": 2.4454,
+      "source_model_id": "gemini/gemini-4-argon",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $4 / 缓存 $0.2 / 输出 $20 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $4 / cache $0.2 / out $20 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "google/gemini-4-argon"
+      },
+      "rank": 105,
+      "target_models": [
+        "google/gemini-4-argon"
+      ]
+    },
+    {
+      "id": "iteracompute-api-anthropic-claude-fable-5.2",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "Claude Fable 5.2",
+      "cost": 3.4684,
+      "source_model_id": "anthropic/claude-fable-5-2",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $8 / 缓存 $0.2 / 输出 $40 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $8 / cache $0.2 / out $40 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "anthropic/claude-fable-5.2"
+      },
+      "rank": 106,
+      "target_models": [
+        "anthropic/claude-fable-5.2"
+      ]
+    },
+    {
+      "id": "iteracompute-api-anthropic-claude-fable-5.1",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "Claude Fable 5.1",
+      "cost": 4.3355,
+      "source_model_id": "anthropic/claude-fable-5-1",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $10 / 缓存 $0.25 / 输出 $50 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $10 / cache $0.25 / out $50 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "anthropic/claude-fable-5.1"
+      },
+      "rank": 107,
+      "target_models": [
+        "anthropic/claude-fable-5.1"
+      ]
+    },
+    {
+      "id": "iteracompute-api-openai-gpt-6.2-astra",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "GPT-6.2 Astra",
+      "cost": 4.8901,
+      "source_model_id": "openai/gpt-6.2-astra",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $8 / 缓存 $0.4 / 输出 $40 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $8 / cache $0.4 / out $40 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "openai/gpt-6.2-astra"
+      },
+      "rank": 108,
+      "target_models": [
+        "openai/gpt-6.2-astra"
+      ]
+    },
+    {
+      "id": "iteracompute-api-openai-gpt-6-astra",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "GPT-6 Astra",
+      "cost": 9.6664,
+      "source_model_id": "openai/gpt-6-astra",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "note_zh": "来自公开 GET /v1/models（输入 $10 / 缓存 $1 / 输出 $50 per 1M USD），按 USD_TO_CNY 与 Agent mix 折算",
+      "note_en": "From public GET /v1/models (in $10 / cache $1 / out $50 per 1M USD), converted with USD_TO_CNY and agent mix",
+      "match": {
+        "model_family": "openai/gpt-6-astra"
+      },
+      "rank": 109,
+      "target_models": [
+        "openai/gpt-6-astra"
+      ]
     }
   ]
 }

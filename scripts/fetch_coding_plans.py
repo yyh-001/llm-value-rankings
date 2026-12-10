@@ -60,6 +60,7 @@ VENDOR_SOURCES = {
     "minimax_token_plan": "https://platform.minimaxi.com/subscribe/token-plan?tab=individual__monthly",
     "mimo_token_plan": "https://platform.xiaomimimo.com/token-plan",
     "mimo_token_plan_docs": "https://mimo.mi.com/docs/zh-CN/price/token-plan",
+    "iteracompute_models": "https://api.iteracompute.com/v1/models",
 }
 
 # MiniMax Token Plan (individual monthly). Official M3 token pool; coding ~50K tokens/call.
@@ -101,6 +102,15 @@ PROVIDER_EQUIV = {
     "moonshot": {"moonshot", "moonshotai"},
     "zhipu": {"zhipu", "z-ai", "zai"},
     "openai": {"openai"},
+}
+
+ITERACOMPUTE_PROVIDER_MAP = {
+    "gemini": "google",
+    "zai": "z-ai",
+    "zhipu": "z-ai",
+    "moonshot": "moonshotai",
+    "xai": "x-ai",
+    "mistral": "mistralai",
 }
 
 
@@ -918,6 +928,155 @@ def build_deepseek_api_plans() -> List[Dict[str, Any]]:
     return plans
 
 
+def _parse_optional_float(value: Any) -> Optional[float]:
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, str):
+        value = value.strip()
+        if not value:
+            return None
+    try:
+        parsed = float(value)
+    except (TypeError, ValueError):
+        return None
+    if parsed != parsed or parsed in (float("inf"), float("-inf")):
+        return None
+    return parsed
+
+
+def normalize_iteracompute_model_id(raw_id: str) -> Optional[str]:
+    """Map IteraCompute model IDs to main leaderboard vendor/slug conventions."""
+    if not raw_id or "/" not in raw_id:
+        return None
+    provider, slug = raw_id.strip().split("/", 1)
+    provider = provider.strip().lower()
+    slug = slug.strip().lower()
+    if not provider or not slug:
+        return None
+    provider = ITERACOMPUTE_PROVIDER_MAP.get(provider, provider)
+    if provider == "anthropic":
+        slug = re.sub(r"-(\d{1,2})-(\d{1,2})(?=$|-)", r"-\1.\2", slug)
+    return f"{provider}/{slug}"
+
+
+def is_iteracompute_text_model(
+    entry: Dict[str, Any],
+    prompt_usd: float,
+    completion_usd: float,
+) -> bool:
+    """Return True if an IteraCompute /v1/models item has valid text-token pricing."""
+    if prompt_usd < 0 or completion_usd <= 0:
+        return False
+    pricing = entry.get("pricing") or {}
+    unit = pricing.get("unit")
+    if unit and unit != "per_1m_tokens":
+        return False
+    currency = pricing.get("currency")
+    if currency and str(currency).upper() != "USD":
+        return False
+    params = pricing.get("parameters") or {}
+    if any(k in params for k in ("output_cost_per_image", "output_cost_per_image_token")):
+        return False
+    return True
+
+
+def build_iteracompute_api_plans(
+    payload_text: str,
+    models: Optional[List[Dict[str, Any]]] = None,
+) -> List[Dict[str, Any]]:
+    """Parse IteraCompute keyless GET /v1/models JSON into pay-as-you-go API plans."""
+    if not payload_text:
+        return []
+    try:
+        payload = json.loads(payload_text)
+    except json.JSONDecodeError as exc:
+        print(f"  Warning: failed to parse IteraCompute /v1/models JSON ({exc})")
+        return []
+
+    display_by_family: Dict[Tuple[str, str], str] = {}
+    for model in models or []:
+        mid = model.get("id")
+        if not mid:
+            continue
+        key = (model_provider_key(mid), core_slug(mid))
+        if key not in display_by_family:
+            raw_name = model.get("name") or model_slug(mid)
+            display_by_family[key] = re.sub(r"^[^:]+:\s*", "", raw_name)
+
+    deduped: Dict[Tuple[str, str], Tuple[Tuple[float, int, int, str], Dict[str, Any]]] = {}
+
+    for entry in payload.get("data") or []:
+        if not isinstance(entry, dict):
+            continue
+        raw_id = entry.get("id")
+        if not isinstance(raw_id, str):
+            continue
+        normalized_id = normalize_iteracompute_model_id(raw_id)
+        if not normalized_id:
+            continue
+
+        pricing = entry.get("pricing") or {}
+        if not isinstance(pricing, dict):
+            continue
+        prompt_usd = _parse_optional_float(pricing.get("input"))
+        completion_usd = _parse_optional_float(pricing.get("output"))
+        if prompt_usd is None or completion_usd is None:
+            continue
+        if not is_iteracompute_text_model(entry, prompt_usd, completion_usd):
+            continue
+
+        cache_usd = _parse_optional_float(pricing.get("cached_input"))
+        if cache_usd is not None and cache_usd < 0:
+            cache_usd = None
+
+        provider = model_provider_key(normalized_id)
+        family_core = core_slug(normalized_id)
+        family_id = f"{provider}/{family_core}"
+        family_key = (provider, family_core)
+
+        cost = blended_cost_cny_per_m_from_usd_rates(
+            prompt_usd, cache_usd, completion_usd, family_id
+        )
+        is_dated = 0 if model_slug(normalized_id) == family_core else 1
+        rank_tuple = (cost, is_dated, len(raw_id), raw_id)
+
+        existing = deduped.get(family_key)
+        if existing is not None and existing[0] <= rank_tuple:
+            continue
+
+        display_label = display_by_family.get(family_key) or family_core
+        cache_note_zh = (
+            f"缓存 ${cache_usd:g}" if cache_usd is not None else "无缓存价（按输入价计）"
+        )
+        cache_note_en = (
+            f"cache ${cache_usd:g}" if cache_usd is not None else "no cache rate (billed at input)"
+        )
+        plan = {
+            "id": f"iteracompute-api-{slugify_plan_id(family_id)}",
+            "type": "api",
+            "provider": "iteracompute",
+            "provider_display": "IteraCompute",
+            "plan": display_label,
+            "cost": cost,
+            "source_model_id": raw_id,
+            "url": "https://iteracompute.com/models/",
+            "pricing_source": "IteraCompute API",
+            "source_url": VENDOR_SOURCES["iteracompute_models"],
+            "note_zh": (
+                f"来自公开 GET /v1/models（输入 ${prompt_usd:g} / {cache_note_zh} / "
+                f"输出 ${completion_usd:g} per 1M USD），按 USD_TO_CNY 与 Agent mix 折算"
+            ),
+            "note_en": (
+                f"From public GET /v1/models (in ${prompt_usd:g} / {cache_note_en} / "
+                f"out ${completion_usd:g} per 1M USD), converted with USD_TO_CNY and agent mix"
+            ),
+            "match": make_match(model_family=family_id),
+        }
+        deduped[family_key] = (rank_tuple, plan)
+
+    return [item[1] for _, item in sorted(deduped.items(), key=lambda kv: kv[0])]
+
+
 def sort_key(plan: Dict[str, Any]) -> float:
     return cost_sort_value(plan.get("cost"))
 
@@ -1003,6 +1162,16 @@ def build_coding_plans(models: Optional[List[Dict[str, Any]]] = None) -> Dict[st
     sources["mimo_token_plan"] = VENDOR_SOURCES["mimo_token_plan"]
     sources["mimo_token_plan_docs"] = VENDOR_SOURCES["mimo_token_plan_docs"]
 
+    try:
+        iteracompute_json, sources["iteracompute"] = fetch_text(
+            VENDOR_SOURCES["iteracompute_models"], session
+        )
+    except Exception as exc:
+        print(f"  Warning: IteraCompute models fetch failed ({exc}); skipping")
+        iteracompute_json = ""
+        sources["iteracompute"] = "unavailable"
+    plans.extend(build_iteracompute_api_plans(iteracompute_json, models))
+
     plans.sort(key=sort_key)
     for idx, plan in enumerate(plans, start=1):
         plan["rank"] = idx
@@ -1022,6 +1191,7 @@ def build_coding_plans(models: Optional[List[Dict[str, Any]]] = None) -> Dict[st
             "codex_plus": "5h rolling window max msgs × (168h/5h windows per week) × weeks/month; additional weekly caps per OpenAI docs are not public",
             "minimax_token_plan": "individual monthly Plus ¥49 / Max ¥119 / Ultra ¥469 amortized over official M3 token pool; M3 and M2.7 share quota",
             "mimo_token_plan": "individual monthly Lite/Standard/Pro/Max CNY amortized over Credit quota; Credits/token differ by model and cache/output, converted with agent mix; night 0.8x and promo discounts excluded",
+            "iteracompute_api": "public keyless GET /v1/models USD per-1M text token pricing (input, cached_input, output) converted via USD_TO_CNY and agent_token_weights; vendor prefixes/versions normalized and aliases deduplicated per model family",
             "target_scope": "all ranked leaderboard models",
             "match_strategy": "vendor plan model slugs/labels matched to live ranked model ids",
             "excluded_plans": "Zhipu GLM Coding Plan; Kimi membership/API official plans (not comparable on this leaderboard)",
