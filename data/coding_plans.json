@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T06:59:41.825237Z",
+  "updated_at": "2026-12-15T13:14:20.182037Z",
   "upstream_snapshot": "2026-12-08",
   "methodology": {
     "unit": "effective blended price (¥/M tokens, coding-agent token mix)",
@@ -158,7 +158,7 @@
         "rank": 8
       }
     ],
-    "deepseek/deepseek-v4.1-flash-1017": [
+    "deepseek/deepseek-v4.1-flash-1214": [
       {
         "id": "rap-opencodego-deepseek-v4.1-flash",
         "provider": "opencode",
@@ -350,7 +350,7 @@
         "id": "iteracompute-api-deepseek-deepseek-v4.1-flash",
         "provider": "iteracompute",
         "provider_display": "IteraCompute",
-        "plan": "DeepSeek V4.1 Flash 1017",
+        "plan": "DeepSeek V4.1 Flash 1214",
         "type": "api",
         "badge": "API",
         "cost": 0.07395,
@@ -4382,7 +4382,7 @@
         "vendor_slug": "deepseek-v4.1-flash"
       },
       "target_models": [
-        "deepseek/deepseek-v4.1-flash-1017"
+        "deepseek/deepseek-v4.1-flash-1214"
       ],
       "rank": 4
     },
@@ -4432,7 +4432,7 @@
         "vendor_slug": "deepseek-v4.1-flash"
       },
       "target_models": [
-        "deepseek/deepseek-v4.1-flash-1017"
+        "deepseek/deepseek-v4.1-flash-1214"
       ],
       "rank": 6
     },
@@ -4457,7 +4457,7 @@
         "vendor_slug": "deepseek-v4.1-flash"
       },
       "target_models": [
-        "deepseek/deepseek-v4.1-flash-1017"
+        "deepseek/deepseek-v4.1-flash-1214"
       ],
       "rank": 7
     },
@@ -4707,7 +4707,7 @@
         "vendor_slug": "deepseek-v4.1-flash"
       },
       "target_models": [
-        "deepseek/deepseek-v4.1-flash-1017"
+        "deepseek/deepseek-v4.1-flash-1214"
       ],
       "rank": 17
     },
@@ -4807,7 +4807,7 @@
         "vendor_slug": "deepseek-v4.1-flash"
       },
       "target_models": [
-        "deepseek/deepseek-v4.1-flash-1017"
+        "deepseek/deepseek-v4.1-flash-1214"
       ],
       "rank": 21
     },
@@ -4832,7 +4832,7 @@
         "vendor_slug": "deepseek-v4.1-flash"
       },
       "target_models": [
-        "deepseek/deepseek-v4.1-flash-1017"
+        "deepseek/deepseek-v4.1-flash-1214"
       ],
       "rank": 22
     },
@@ -4857,7 +4857,7 @@
         "vendor_slug": "deepseek-v4.1-flash"
       },
       "target_models": [
-        "deepseek/deepseek-v4.1-flash-1017"
+        "deepseek/deepseek-v4.1-flash-1214"
       ],
       "rank": 23
     },
@@ -4882,7 +4882,7 @@
         "vendor_slug": "deepseek-v4.1-flash"
       },
       "target_models": [
-        "deepseek/deepseek-v4.1-flash-1017"
+        "deepseek/deepseek-v4.1-flash-1214"
       ],
       "rank": 24
     },
@@ -5007,7 +5007,7 @@
         "vendor_slug": "deepseek-v4.1-flash"
       },
       "target_models": [
-        "deepseek/deepseek-v4.1-flash-1017"
+        "deepseek/deepseek-v4.1-flash-1214"
       ],
       "rank": 29
     },
@@ -5507,7 +5507,7 @@
         "vendor_slug": "deepseek-v4.1-flash"
       },
       "target_models": [
-        "deepseek/deepseek-v4.1-flash-1017"
+        "deepseek/deepseek-v4.1-flash-1214"
       ],
       "rank": 49
     },
@@ -6082,7 +6082,7 @@
         "vendor_slug": "deepseek-v4.1-flash"
       },
       "target_models": [
-        "deepseek/deepseek-v4.1-flash-1017"
+        "deepseek/deepseek-v4.1-flash-1214"
       ],
       "rank": 72
     },
@@ -6191,7 +6191,7 @@
       "type": "api",
       "provider": "iteracompute",
       "provider_display": "IteraCompute",
-      "plan": "DeepSeek V4.1 Flash 1017",
+      "plan": "DeepSeek V4.1 Flash 1214",
       "badge": "API",
       "cost": 0.07395,
       "cost_usd": 0.0102,
@@ -6205,7 +6205,7 @@
         "model_family": "deepseek/deepseek-v4.1-flash"
       },
       "target_models": [
-        "deepseek/deepseek-v4.1-flash-1017"
+        "deepseek/deepseek-v4.1-flash-1214"
       ],
       "rank": 77
     },
@@ -7274,7 +7274,7 @@
         "vendor_slug": "deepseek-v4.1-flash"
       },
       "target_models": [
-        "deepseek/deepseek-v4.1-flash-1017"
+        "deepseek/deepseek-v4.1-flash-1214"
       ],
       "rank": 120
     },
