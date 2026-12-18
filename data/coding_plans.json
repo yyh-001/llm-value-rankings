@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T23:22:23.403546Z",
+  "updated_at": "2026-12-18T21:00:08.151154Z",
   "upstream_snapshot": "2026-12-08",
   "methodology": {
     "unit": "effective blended price (¥/M tokens, coding-agent token mix)",
@@ -18,7 +18,7 @@
     "real_api_pricing": "https://cdn.jsdelivr.net/gh/Fei-Craft/real-api-pricing@main/derived/points.json",
     "iteracompute": "https://api.iteracompute.com/v1/models"
   },
-  "total_plans": 247,
+  "total_plans": 248,
   "by_model": {
     "anthropic/claude-haiku-5.5": [
       {
@@ -4282,6 +4282,25 @@
         "pricing_source": "real-api-pricing",
         "source_url": "https://github.com/Fei-Craft/real-api-pricing",
         "rank": 2
+      }
+    ],
+    "openai/gpt-6.3-astra": [
+      {
+        "id": "iteracompute-api-openai-gpt-6.3-astra",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "GPT-6.3 Astra",
+        "type": "api",
+        "badge": "API",
+        "cost": 4.89013,
+        "cost_usd": 0.674501,
+        "confidence": "high",
+        "data_date": null,
+        "note": "IteraCompute /v1/models (in $8 / cache $0.4 / out $40 USD/1M)",
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
+        "source_url": "https://api.iteracompute.com/v1/models",
+        "rank": 1
       }
     ]
   },
@@ -10322,6 +10341,29 @@
       "rank": 243
     },
     {
+      "id": "iteracompute-api-openai-gpt-6.3-astra",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "GPT-6.3 Astra",
+      "badge": "API",
+      "cost": 4.89013,
+      "cost_usd": 0.674501,
+      "confidence": "high",
+      "source_model_id": "openai/gpt-6.3-astra",
+      "note": "IteraCompute /v1/models (in $8 / cache $0.4 / out $40 USD/1M)",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "match": {
+        "model_family": "openai/gpt-6.3-astra"
+      },
+      "target_models": [
+        "openai/gpt-6.3-astra"
+      ],
+      "rank": 244
+    },
+    {
       "id": "rap-anthropicopus5api-claude-opus-5",
       "type": "api",
       "provider": "anthropic",
@@ -10344,7 +10386,7 @@
       "target_models": [
         "anthropic/claude-opus-5"
       ],
-      "rank": 244
+      "rank": 245
     },
     {
       "id": "rap-openaiastra62api-gpt-6.2-astra",
@@ -10369,7 +10411,7 @@
       "target_models": [
         "openai/gpt-6.2-astra"
       ],
-      "rank": 245
+      "rank": 246
     },
     {
       "id": "rap-anthropicfable51api-claude-fable-5.1",
@@ -10394,7 +10436,7 @@
       "target_models": [
         "anthropic/claude-fable-5.1"
       ],
-      "rank": 246
+      "rank": 247
     },
     {
       "id": "iteracompute-api-openai-gpt-6-astra",
@@ -10417,7 +10459,7 @@
       "target_models": [
         "openai/gpt-6-astra"
       ],
-      "rank": 247
+      "rank": 248
     }
   ]
 }
