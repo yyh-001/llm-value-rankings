@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19T20:08:53.383480Z",
-  "upstream_snapshot": "2026-12-08",
+  "updated_at": "2026-12-20T20:30:11.367475Z",
+  "upstream_snapshot": "2026-12-20",
   "methodology": {
     "unit": "effective blended price (¥/M tokens, coding-agent token mix)",
     "cache_hit_rate": 0.97,
@@ -8,7 +8,7 @@
     "sort_by": "effective blended cost ascending",
     "upstream": "Fei-Craft/real-api-pricing (MIT code; third-party measurements include CC BY 4.0 awesome-coding-plan)",
     "upstream_url": "https://github.com/Fei-Craft/real-api-pricing",
-    "upstream_snapshot": "2026-12-08",
+    "upstream_snapshot": "2026-12-20",
     "iteracompute_api": "public keyless GET /v1/models USD per-1M text token pricing converted via USD_TO_CNY and agent_token_weights; aliases deduplicated per model family",
     "confidence_note": "Each entry retains upstream confidence (high / medium / low) and data_date",
     "target_scope": "all ranked leaderboard models",
@@ -1358,6 +1358,110 @@
         "rank": 11
       }
     ],
+    "google/gemini-4-neon": [
+      {
+        "id": "rap-googleaiultra20xus-gemini-4-neon",
+        "provider": "google",
+        "provider_display": "Google AI",
+        "plan": "Ultra 20x",
+        "type": "subscription",
+        "badge": "$199.99/月",
+        "cost": 0.06043,
+        "cost_usd": 0.008335,
+        "confidence": "high",
+        "data_date": "2026-12-05~2026-12-19",
+        "note": "183.91→239.95亿（2026-12-20 切换至 2026-12-05 换池后连续两整周 100% 打空 200pp 实测，Gemini 94% 负载档，medium→high；12-05 前 #258 39pp 旧池 94% 档 183.91亿与 90% 档 141.55亿留作历史）：12-05 换池后 Ultra 20x 由 #258 旧池 $1,751.72 显著跃升 +30.5% 至 $2,285.53/周，与同期 Ultra 5x $567.33/周之比由旧池 3.27× 精准回归官方 4.03×，故不与 12-05 前 #258 及 round6 样本混池。两整周 100% 打空合池，总 worth $4,571.065034（W1 100pp $2,244.707304；W2 100pp $2,326.357730，两周差 3.6%；Neon 占 98.69%、Helium 1.18%、Hydrogen 0.12%、Carbon 与 3.5 Flash-Lite 合计 <0.01%）÷200pp＝$2,285.53252/周（4.03× 同期 Ultra 5x 周 $567.33，26.00× 12-05 前 Pro Neon 周 $87.89）。Gemini 94% 负载档混合价 $0.381/MTok（0.94×$0.15＋0.055×$3＋0.005×$15）。周 5,998,773,011 token（59.988亿）×4周＝23,995,092,042 token，未舍入 239.951亿，round(..., 2) 存 239.95亿。精确浮点 API 同步旁证（12-20 00:04:51–00:29:51 PT，25 分钟零报错 227 次调用 $22.48 含 27.4% Helium）：5h +3.830540pp / Weekly +0.957638pp（精确 3.999987×）推 $586.78/5h / $2,347.10/周（同期 Ultra 5x $592.98/周的 3.96×），完整 5h 4.934388pp 推 $589.74/5h / $2,358.95/周。敏感性对照不采：并入 W3 进行中 8.140147pp（208.14pp，前段因 voice_chat 及 33 次未入 gen_metadata 的流式请求少记约 $23）238.99亿、剔除报错调用（696 次 / $57.67）236.92亿、计入 W2 429 尾单（97 次 / $13.51）240.66亿、raw 周 6,366,721,128（月 254.67亿）。连续两整周 100% HTTP 429 打空（200pp、54,207 次调用、127.3亿 raw，两周差 3.6%），辅以精确浮点 API 增量及与 Ultra 5x 精确 4.0× 闭合 → high。证据：local-samples-round8-2026-12-20.json；gemini-token-mix-round2-2026-11-27.json。",
+        "url": "https://one.google.com/about/google-ai-plans/",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 1
+      },
+      {
+        "id": "rap-googleaiultra5xus-gemini-4-neon",
+        "provider": "google",
+        "provider_display": "Google AI",
+        "plan": "Ultra 5x",
+        "type": "subscription",
+        "badge": "$99.99/月",
+        "cost": 0.12171,
+        "cost_usd": 0.016788,
+        "confidence": "high",
+        "data_date": "2026-12-05~2026-12-19",
+        "note": "56.29→59.56亿（2026-12-20 切换至 2026-12-05 换池后四段 352.39pp 合池，Gemini 94% 负载档，high；12-05 前旧池 208pp 56.29亿与早期 #263 90% 档 43.06亿留作历史）：12-05 01:06–13:51 PT 间三个本地账号周重置点同步重锚，Ultra 5x 由旧池 $536.15 升至 $567.33/周（+5.8%）、Ultra 20x 升至 $2,285.53/周（+30.5%），两档比值回归精确 4.03×，故新池不与 12-05 前样本混池。四段完成周窗按百分点合池，总 worth $1,999.229702（B W1 100pp $570.50；A W1 100pp $557.31；B W2 52.392972pp $303.95 → 周 $580.13；A W2 100pp $567.47；Neon 占 98.37%、Helium 1.61%、Hydrogen 0.03%，段间 CV 1.6%）÷352.392972pp＝$567.32962/周（1/4.03 倍 Ultra 20x，6.45× 12-05 前 Pro Neon 周 $87.89）。Gemini 94% 负载档混合价 $0.381/MTok（0.94×$0.15＋0.055×$3＋0.005×$15）。周 1,489,054,115 token（14.891亿）×4周＝5,956,216,461 token，未舍入 59.562亿，round(..., 2) 存 59.56亿。按美元计池实证：Account A W1 命中 95.99% 跑出 16.74亿 raw、W2 命中 90.60% 仅 10.39亿 raw（raw 差 38%），而周 API 等价仅差 1.8%（$557.31 vs $567.47）。精确浮点 API 旁证（12-20 00:04:45–00:29:45 PT，25 分钟零报错 274 次调用 $18.78）：5h +12.669504pp / Weekly +3.167379pp（精确 4.000000×）推 $148.25/5h / $592.98/周，同窗 5h 满段 16.090858pp 推 $148.47/5h / $593.90/周，W3 进行中 11.590803pp 推 $596.05/周（不入主值）。敏感性对照不采：并入 W3 进行中（363.98pp）59.66亿、剔除报错调用（200 次 / $27.76）58.73亿、计入 A W2 429 尾单（21 次 / $3.81）59.68亿、raw 周 1,441,122,614（月 57.64亿）。跨两账号四段 352.39pp（含三次 100pp 完整打空）、段间收敛 CV 1.6% 且经精确浮点 API 增量复核 → high。证据：local-samples-round8-2026-12-20.json；local-samples-round7-2026-12-19.json；gemini-token-mix-round2-2026-11-27.json。",
+        "url": "https://one.google.com/about/google-ai-plans/",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 2
+      },
+      {
+        "id": "rap-googleaiprous-gemini-4-neon",
+        "provider": "google",
+        "provider_display": "Google AI",
+        "plan": "Pro",
+        "type": "subscription",
+        "badge": "$19.99/月",
+        "cost": 0.15702,
+        "cost_usd": 0.021658,
+        "confidence": "medium",
+        "data_date": "2026-11-20~2026-12-03",
+        "note": "8.98→9.23亿（2026-12-07 合并社区样本 #279 72pp 与维护者 #248 37pp 至 109pp，Gemini 94% 负载档，medium；原 #248 单段 94% 档 8.98亿、90% 档 6.91亿与低缓存 85% 档 5.36亿留作历史）：两段独立账号按百分点合池，总 worth $95.802838（#248 37pp $31.631193 → 周 $85.49；#279 72pp $64.171645 → 周 $89.13，差 4.2%）÷109pp＝$87.89251/周（与 2026-12-05 前同口径 Ultra 20x #258 实测 $1,751.72/周吻合至 19.93×、Ultra 5x 208pp $536.15/周为 6.10×；12-05 后 Ultra 5x/20x 切至新池 $567.33 / $2,285.53/周，Pro 尚无 12-05 后新样本，先维持原值待复核）。Gemini 94% 负载档混合价 $0.381/MTok（0.94×$0.15＋0.055×$3＋0.005×$15；High 与 XHigh 同价，缓存写 0）。周 230,689,007 token（2.307亿）×4周＝922,756,028 token，未舍入 9.228亿，round(..., 2) 存 9.23亿。单段对照：仅 #248 为 8.98亿、仅 #279 为 9.36亿；#279 起点两次读数 72%/71%（按 71pp 合池 108pp 为 9.31亿），合池 ±1pp 对应 9.14~9.31亿。不替换 google_ai_pro_us × gemini-4-argon（1.11亿）。Ultra 5x × Neon（round8 352.39pp）与 Ultra 20x × Neon（round8 200pp）均另由独立实测采用。raw 周 229,602,301（月 9.18亿）留作对照不采。50% 周帽不套。#279 终点跑至 0%（在途请求可能略抬高 token）、无中间轮询曲线且无截图入库 → 维持 medium。证据：local-samples-round2-2026-11-20.json；google-ai-pro-neon-community-issue279-2026-12-02.json；gemini-token-mix-round2-2026-11-27.json；local-samples-round8-2026-12-20.json；issue #248；issue #279。",
+        "url": "https://one.google.com/about/google-ai-plans/",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 3
+      },
+      {
+        "id": "rap-devinmax-gemini-4-neon",
+        "provider": "devin",
+        "provider_display": "Devin",
+        "plan": "Max",
+        "type": "subscription",
+        "badge": "$200/月",
+        "cost": 0.69048,
+        "cost_usd": 0.095238,
+        "confidence": "low",
+        "data_date": "2026-11-20~2026-11-21",
+        "note": "16.16→21亿（2026-11-27/12-05 上调至 Gemini 94% 负载档，low；原 90% 档 16.16亿与低缓存 85% 档 12.55亿留作对照）：由 Devin Max 共享周池 $200/周 × 4周＝月 $800 ÷ Gemini 4 Neon Gemini 94% 档混合价 $0.381/MTok（0.94×$0.15＋0.055×$3＋0.005×$15；docs.devin.ai/desktop/models TEAMS_TIER_PRO 与 Gemini Developer API 核对）派生，round(..., 2) 存 21亿。假设共享池按 1× API 标价扣减、非本模型独立实测 → low；同套餐各模型共享周池不可相加；不改 google_ai_pro_us 与 devin_pro。证据：local-samples-round3-2026-11-21.json；gemini-token-mix-round2-2026-11-27.json；issue #251。",
+        "url": "https://devin.ai/pricing",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 4
+      },
+      {
+        "id": "rap-devinpro-gemini-4-neon",
+        "provider": "devin",
+        "provider_display": "Devin",
+        "plan": "Pro",
+        "type": "subscription",
+        "badge": "$20/月",
+        "cost": 0.71782,
+        "cost_usd": 0.09901,
+        "confidence": "medium",
+        "data_date": "2026-11-26",
+        "note": "1.55→2.02亿（2026-11-27/12-05 上调至 Gemini 94% 负载档，medium；原 90% 档 1.55亿与低缓存 85% 档 1.21亿留作对照）：两段同周窗样本按百分点合并，list-worth 合计 $7.503308（①读1.914M×$0.15＋入0.233M×$3＋出0.014M×$15＝$1.190242/6pp；②读13.567M×$0.15＋入0.792M×$3＋出0.127M×$15＝$6.313066/33pp）÷39pp×4周＝月$76.96 ÷ Gemini 94% 档混合价$0.381/MTok；每 pp 两段 $0.19837 与 $0.19131（差3.6%），合并池 worth $19.24/周、两段可复现；周窗 42%→48%→81%（39pp），未舍入原值 ±1pp 对应约1.97~2.07亿；Daily 0%→12%→76%（76pp）反推日池×7=周池×3.59，与既有四段（3.23/3.50/3.50/3.64）同结构→周池绑定；两段合并缓存读取 93.0%（88.6% 与 93.7%），归入 Gemini 94% 负载档；第二段 Compactor (Luna) 95k（0.66%）按 Neon 价计入，对结果影响<0.7%；池 worth 仍低于同账号 Anthropic 四段 $29.44~33.73/周（约0.6~0.65×），指向 Devin 对 Gemini 折扣扣减或另有模型权重，按标价折算是保守下限，待官方费率确认；raw total 口径 1.71亿留作对照；两段连续、约 99.4% Neon（含 95k Luna 压缩）、非零起点 39pp 且存在池 worth 差异 → medium",
+        "url": "https://devin.ai/pricing",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 5
+      },
+      {
+        "id": "rap-googleaineonapi-gemini-4-neon",
+        "provider": "google",
+        "provider_display": "Google Gemini API",
+        "plan": "Gemini 4 Neon API",
+        "type": "api",
+        "badge": "API",
+        "cost": 2.14237,
+        "cost_usd": 0.2955,
+        "confidence": "high",
+        "data_date": "2026-11-18",
+        "note": "标价 cached 0.15/in 3.0/out 15.0 × 项目统一标准负载 97.0%/2.50%/0.50%",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 6
+      }
+    ],
     "xiaomi/mimo-v2.6-pro": [
       {
         "id": "rap-commandcodegoat-mimo-v2.6-pro",
@@ -1562,110 +1666,6 @@
         "pricing_source": "real-api-pricing",
         "source_url": "https://github.com/Fei-Craft/real-api-pricing",
         "rank": 12
-      }
-    ],
-    "google/gemini-4-neon": [
-      {
-        "id": "rap-googleaiultra20xus-gemini-4-neon",
-        "provider": "google",
-        "provider_display": "Google AI",
-        "plan": "Ultra 20x",
-        "type": "subscription",
-        "badge": "$199.99/月",
-        "cost": 0.07884,
-        "cost_usd": 0.010874,
-        "confidence": "medium",
-        "data_date": "2026-11-23~2026-11-25",
-        "note": "141.55→183.91亿（2026-11-27/12-05 上调至 Gemini 94% 负载档，medium；原 90% 档 39pp 141.55亿留作对照）：首个 Google AI Ultra 20x × Gemini 4 Neon 独立实测采用点。段 worth $683.172576（读 1535.286038M×$0.15＋入 103.568240M×$3＋出 9.478330M×$15；Gemini Developer API 2026-11-18 公布，High 与 XHigh 同价，缓存写 0）÷39pp＝$1,751.72455/周（19.93× Pro Neon 周 $87.89）。Gemini 94% 负载档混合价 $0.381/MTok（0.94×$0.15＋0.055×$3＋0.005×$15）。周 4,597,702,239 token（45.977亿）×4周＝18,390,808,956 token，未舍入 183.908亿，round(..., 2) 存 183.91亿。39pp 整数读数 ±0.5pp 对应 181.58~186.30亿/月。不含 37 次 SYSTEM/CHECKPOINT 压缩调用（若计入 +$9.43，周 $1,775.91 / 月 186.45亿）；主端与 T3Code ACP 去重无重复；四段 5h 窗独立实测 #2 29pp 推 $521.36/5h（20.04× Pro 5h）、#3 13pp 推 $464.51/5h（17.86× Pro 5h）、#4 12pp 推 $485.68/5h（18.67× Pro 5h）、#5 11pp 推 $525.11/5h（20.19× Pro 5h），合并 65pp 推 $504.04/5h（19.38× Pro 5h），均作旁证不入主值。Ultra 5x 另由 issue #263 与 round6 合并 208pp 独立实测采用；round6 Ultra 20x 62pp 另作未缩水佐证（见 local-samples-round6-2026-12-05.json）不入权。对照不采：原低缓存 85% 口径 109.91亿、raw 周 4,226,493,867（月 169.06亿）、标准 97% 口径 237.12亿。n=1 单账号、5 次整数读数 39pp → medium。证据：local-samples-round4-2026-11-23.json；gemini-token-mix-round2-2026-11-27.json；issue #258。",
-        "url": "https://one.google.com/about/google-ai-plans/",
-        "pricing_source": "real-api-pricing",
-        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
-        "rank": 1
-      },
-      {
-        "id": "rap-googleaiultra5xus-gemini-4-neon",
-        "provider": "google",
-        "provider_display": "Google AI",
-        "plan": "Ultra 5x",
-        "type": "subscription",
-        "badge": "$99.99/月",
-        "cost": 0.12878,
-        "cost_usd": 0.017763,
-        "confidence": "high",
-        "data_date": "2026-11-23~2026-12-05",
-        "note": "43.06→56.29亿（2026-12-05 合并 round6 两个独立账号 100pp+72pp 至 208pp 并上调至 Gemini 94% 负载档，medium→high；原 #263 单段 36pp 90% 档 43.06亿与 208pp 90% 档 43.32亿留作历史）：三段截屏核验样本按百分点加权合池，总 worth $1,115.184542（#263 36pp $191.835760 → 周 $532.88；round6 样本 A 打空 100pp $529.317607 → 周 $529.32，已按 429 重置倒计时剔除重置前 30 分钟 $22.30；round6 样本 B 72pp $394.031176 → 周 $547.27）÷208pp＝$536.14641/周（6.10× Pro Neon 周 $87.89）。Gemini 94% 负载档混合价 $0.381/MTok（0.94×$0.15＋0.055×$3＋0.005×$15）。周 1,407,208,437 token（14.072亿）×4周＝5,628,833,749 token，未舍入 56.288亿，round(..., 2) 存 56.29亿。三段整数读数合并误差 ±1pp 对应 56.02~56.56亿/月。按美元计池实证：样本 A 命中 96.68% 跑出 17.51亿 raw、样本 B 命中 92.08% 折整周仅 11.36亿 raw（raw 差 +54%），但周 API 等价仅差 3.4%（$529.32 vs $547.27）。不含 43 次 SYSTEM/CHECKPOINT 压缩调用（若计入 +$9.83，周 $540.87 / 月 56.78亿）；5h 旁证：#263 4pp 推 $141.67/5h，round6 样本 A 两次完整 5h 打空实测 $125.38 与 $142.11/5h（4.82×/5.46× Pro 5h），均不入主值。对照不采：仅 round6 172pp 56.36亿、补入 11-29~30 无截屏 100pp 打空（$502.38/周）308pp 合池 55.14亿、原低缓存 85% 口径 33.64亿、raw 周 1,450,112,287（月 58.00亿）、标准 97% 口径 72.57亿。跨两账号三段 208pp（含 100pp 完整打空）、段间收敛 CV < 2% → high。证据：local-samples-round5-2026-11-25.json；local-samples-round6-2026-12-05.json；gemini-token-mix-round2-2026-11-27.json；issue #263。",
-        "url": "https://one.google.com/about/google-ai-plans/",
-        "pricing_source": "real-api-pricing",
-        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
-        "rank": 2
-      },
-      {
-        "id": "rap-googleaiprous-gemini-4-neon",
-        "provider": "google",
-        "provider_display": "Google AI",
-        "plan": "Pro",
-        "type": "subscription",
-        "badge": "$19.99/月",
-        "cost": 0.15702,
-        "cost_usd": 0.021658,
-        "confidence": "medium",
-        "data_date": "2026-11-20~2026-12-03",
-        "note": "8.98→9.23亿（2026-12-07 合并社区样本 #279 72pp 与维护者 #248 37pp 至 109pp，Gemini 94% 负载档，medium；原 #248 单段 94% 档 8.98亿、90% 档 6.91亿与低缓存 85% 档 5.36亿留作历史）：两段独立账号按百分点合池，总 worth $95.802838（#248 37pp $31.631193 → 周 $85.49；#279 72pp $64.171645 → 周 $89.13，差 4.2%）÷109pp＝$87.89251/周（与 Ultra 20x 实测 $1,751.72/周吻合至 19.93×，Ultra 5x 为 6.10×）。Gemini 94% 负载档混合价 $0.381/MTok（0.94×$0.15＋0.055×$3＋0.005×$15；High 与 XHigh 同价，缓存写 0）。周 230,689,007 token（2.307亿）×4周＝922,756,028 token，未舍入 9.228亿，round(..., 2) 存 9.23亿。单段对照：仅 #248 为 8.98亿、仅 #279 为 9.36亿；#279 起点两次读数 72%/71%（按 71pp 合池 108pp 为 9.31亿），合池 ±1pp 对应 9.14~9.31亿。不替换 google_ai_pro_us × gemini-4-argon（1.11亿）。Ultra 5x × Neon（#263+round6）与 Ultra 20x × Neon（#258）均另由独立实测采用。raw 周 229,602,301（月 9.18亿）留作对照不采。50% 周帽不套。#279 终点跑至 0%（在途请求可能略抬高 token）、无中间轮询曲线且无截图入库 → 维持 medium。证据：local-samples-round2-2026-11-20.json；google-ai-pro-neon-community-issue279-2026-12-02.json；gemini-token-mix-round2-2026-11-27.json；issue #248；issue #279。",
-        "url": "https://one.google.com/about/google-ai-plans/",
-        "pricing_source": "real-api-pricing",
-        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
-        "rank": 3
-      },
-      {
-        "id": "rap-devinmax-gemini-4-neon",
-        "provider": "devin",
-        "provider_display": "Devin",
-        "plan": "Max",
-        "type": "subscription",
-        "badge": "$200/月",
-        "cost": 0.69048,
-        "cost_usd": 0.095238,
-        "confidence": "low",
-        "data_date": "2026-11-20~2026-11-21",
-        "note": "16.16→21亿（2026-11-27/12-05 上调至 Gemini 94% 负载档，low；原 90% 档 16.16亿与低缓存 85% 档 12.55亿留作对照）：由 Devin Max 共享周池 $200/周 × 4周＝月 $800 ÷ Gemini 4 Neon Gemini 94% 档混合价 $0.381/MTok（0.94×$0.15＋0.055×$3＋0.005×$15；docs.devin.ai/desktop/models TEAMS_TIER_PRO 与 Gemini Developer API 核对）派生，round(..., 2) 存 21亿。假设共享池按 1× API 标价扣减、非本模型独立实测 → low；同套餐各模型共享周池不可相加；不改 google_ai_pro_us 与 devin_pro。证据：local-samples-round3-2026-11-21.json；gemini-token-mix-round2-2026-11-27.json；issue #251。",
-        "url": "https://devin.ai/pricing",
-        "pricing_source": "real-api-pricing",
-        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
-        "rank": 4
-      },
-      {
-        "id": "rap-devinpro-gemini-4-neon",
-        "provider": "devin",
-        "provider_display": "Devin",
-        "plan": "Pro",
-        "type": "subscription",
-        "badge": "$20/月",
-        "cost": 0.71782,
-        "cost_usd": 0.09901,
-        "confidence": "medium",
-        "data_date": "2026-11-26",
-        "note": "1.55→2.02亿（2026-11-27/12-05 上调至 Gemini 94% 负载档，medium；原 90% 档 1.55亿与低缓存 85% 档 1.21亿留作对照）：两段同周窗样本按百分点合并，list-worth 合计 $7.503308（①读1.914M×$0.15＋入0.233M×$3＋出0.014M×$15＝$1.190242/6pp；②读13.567M×$0.15＋入0.792M×$3＋出0.127M×$15＝$6.313066/33pp）÷39pp×4周＝月$76.96 ÷ Gemini 94% 档混合价$0.381/MTok；每 pp 两段 $0.19837 与 $0.19131（差3.6%），合并池 worth $19.24/周、两段可复现；周窗 42%→48%→81%（39pp），未舍入原值 ±1pp 对应约1.97~2.07亿；Daily 0%→12%→76%（76pp）反推日池×7=周池×3.59，与既有四段（3.23/3.50/3.50/3.64）同结构→周池绑定；两段合并缓存读取 93.0%（88.6% 与 93.7%），归入 Gemini 94% 负载档；第二段 Compactor (Luna) 95k（0.66%）按 Neon 价计入，对结果影响<0.7%；池 worth 仍低于同账号 Anthropic 四段 $29.44~33.73/周（约0.6~0.65×），指向 Devin 对 Gemini 折扣扣减或另有模型权重，按标价折算是保守下限，待官方费率确认；raw total 口径 1.71亿留作对照；两段连续、约 99.4% Neon（含 95k Luna 压缩）、非零起点 39pp 且存在池 worth 差异 → medium",
-        "url": "https://devin.ai/pricing",
-        "pricing_source": "real-api-pricing",
-        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
-        "rank": 5
-      },
-      {
-        "id": "rap-googleaineonapi-gemini-4-neon",
-        "provider": "google",
-        "provider_display": "Google Gemini API",
-        "plan": "Gemini 4 Neon API",
-        "type": "api",
-        "badge": "API",
-        "cost": 2.14237,
-        "cost_usd": 0.2955,
-        "confidence": "high",
-        "data_date": "2026-11-18",
-        "note": "标价 cached 0.15/in 3.0/out 15.0 × 项目统一标准负载 97.0%/2.50%/0.50%",
-        "url": "https://ai.google.dev/gemini-api/docs/pricing",
-        "pricing_source": "real-api-pricing",
-        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
-        "rank": 6
       }
     ],
     "tencent/hy4": [
@@ -3322,6 +3322,31 @@
       "rank": 39
     },
     {
+      "id": "rap-googleaiultra20xus-gemini-4-neon",
+      "type": "subscription",
+      "provider": "google",
+      "provider_display": "Google AI",
+      "plan": "Ultra 20x",
+      "plan_raw": "Google AI Ultra 20x",
+      "badge": "$199.99/月",
+      "cost": 0.06043,
+      "cost_usd": 0.008335,
+      "confidence": "high",
+      "monthly_yi": 239.95,
+      "data_date": "2026-12-05~2026-12-19",
+      "note": "183.91→239.95亿（2026-12-20 切换至 2026-12-05 换池后连续两整周 100% 打空 200pp 实测，Gemini 94% 负载档，medium→high；12-05 前 #258 39pp 旧池 94% 档 183.91亿与 90% 档 141.55亿留作历史）：12-05 换池后 Ultra 20x 由 #258 旧池 $1,751.72 显著跃升 +30.5% 至 $2,285.53/周，与同期 Ultra 5x $567.33/周之比由旧池 3.27× 精准回归官方 4.03×，故不与 12-05 前 #258 及 round6 样本混池。两整周 100% 打空合池，总 worth $4,571.065034（W1 100pp $2,244.707304；W2 100pp $2,326.357730，两周差 3.6%；Neon 占 98.69%、Helium 1.18%、Hydrogen 0.12%、Carbon 与 3.5 Flash-Lite 合计 <0.01%）÷200pp＝$2,285.53252/周（4.03× 同期 Ultra 5x 周 $567.33，26.00× 12-05 前 Pro Neon 周 $87.89）。Gemini 94% 负载档混合价 $0.381/MTok（0.94×$0.15＋0.055×$3＋0.005×$15）。周 5,998,773,011 token（59.988亿）×4周＝23,995,092,042 token，未舍入 239.951亿，round(..., 2) 存 239.95亿。精确浮点 API 同步旁证（12-20 00:04:51–00:29:51 PT，25 分钟零报错 227 次调用 $22.48 含 27.4% Helium）：5h +3.830540pp / Weekly +0.957638pp（精确 3.999987×）推 $586.78/5h / $2,347.10/周（同期 Ultra 5x $592.98/周的 3.96×），完整 5h 4.934388pp 推 $589.74/5h / $2,358.95/周。敏感性对照不采：并入 W3 进行中 8.140147pp（208.14pp，前段因 voice_chat 及 33 次未入 gen_metadata 的流式请求少记约 $23）238.99亿、剔除报错调用（696 次 / $57.67）236.92亿、计入 W2 429 尾单（97 次 / $13.51）240.66亿、raw 周 6,366,721,128（月 254.67亿）。连续两整周 100% HTTP 429 打空（200pp、54,207 次调用、127.3亿 raw，两周差 3.6%），辅以精确浮点 API 增量及与 Ultra 5x 精确 4.0× 闭合 → high。证据：local-samples-round8-2026-12-20.json；gemini-token-mix-round2-2026-11-27.json。",
+      "url": "https://one.google.com/about/google-ai-plans/",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "gemini-4-neon"
+      },
+      "target_models": [
+        "google/gemini-4-neon"
+      ],
+      "rank": 40
+    },
+    {
       "id": "rap-stepfunpluscnoffpeak-step-5",
       "type": "subscription",
       "provider": "stepfun",
@@ -3344,7 +3369,7 @@
       "target_models": [
         "stepfun/step-5"
       ],
-      "rank": 40
+      "rank": 41
     },
     {
       "id": "rap-glmcodingmaxcnnewoffpeak-glm-5.3-flash",
@@ -3369,7 +3394,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 41
+      "rank": 42
     },
     {
       "id": "rap-commandcodegoat-mimo-v2.6-pro",
@@ -3394,7 +3419,7 @@
       "target_models": [
         "xiaomi/mimo-v2.6-pro"
       ],
-      "rank": 42
+      "rank": 43
     },
     {
       "id": "rap-deepseekv41flashoffpeak-deepseek-v4.1-flash",
@@ -3419,7 +3444,7 @@
       "target_models": [
         "deepseek/deepseek-v4.1-flash-1214"
       ],
-      "rank": 43
+      "rank": 44
     },
     {
       "id": "rap-opencodego-claude-haiku-5.5",
@@ -3444,7 +3469,7 @@
       "target_models": [
         "anthropic/claude-haiku-5.5"
       ],
-      "rank": 44
+      "rank": 45
     },
     {
       "id": "rap-claudeteam-claude-opus-5.5",
@@ -3469,7 +3494,7 @@
       "target_models": [
         "anthropic/claude-opus-5.5"
       ],
-      "rank": 45
+      "rank": 46
     },
     {
       "id": "iteracompute-api-deepseek-deepseek-v4.1-flash",
@@ -3492,7 +3517,7 @@
       "target_models": [
         "deepseek/deepseek-v4.1-flash-1214"
       ],
-      "rank": 46
+      "rank": 47
     },
     {
       "id": "rap-glmcodingprocnnewoffpeak-glm-5.3-flash",
@@ -3516,31 +3541,6 @@
       },
       "target_models": [
         "z-ai/glm-5.3-flash"
-      ],
-      "rank": 47
-    },
-    {
-      "id": "rap-googleaiultra20xus-gemini-4-neon",
-      "type": "subscription",
-      "provider": "google",
-      "provider_display": "Google AI",
-      "plan": "Ultra 20x",
-      "plan_raw": "Google AI Ultra 20x",
-      "badge": "$199.99/月",
-      "cost": 0.07884,
-      "cost_usd": 0.010874,
-      "confidence": "medium",
-      "monthly_yi": 183.91,
-      "data_date": "2026-11-23~2026-11-25",
-      "note": "141.55→183.91亿（2026-11-27/12-05 上调至 Gemini 94% 负载档，medium；原 90% 档 39pp 141.55亿留作对照）：首个 Google AI Ultra 20x × Gemini 4 Neon 独立实测采用点。段 worth $683.172576（读 1535.286038M×$0.15＋入 103.568240M×$3＋出 9.478330M×$15；Gemini Developer API 2026-11-18 公布，High 与 XHigh 同价，缓存写 0）÷39pp＝$1,751.72455/周（19.93× Pro Neon 周 $87.89）。Gemini 94% 负载档混合价 $0.381/MTok（0.94×$0.15＋0.055×$3＋0.005×$15）。周 4,597,702,239 token（45.977亿）×4周＝18,390,808,956 token，未舍入 183.908亿，round(..., 2) 存 183.91亿。39pp 整数读数 ±0.5pp 对应 181.58~186.30亿/月。不含 37 次 SYSTEM/CHECKPOINT 压缩调用（若计入 +$9.43，周 $1,775.91 / 月 186.45亿）；主端与 T3Code ACP 去重无重复；四段 5h 窗独立实测 #2 29pp 推 $521.36/5h（20.04× Pro 5h）、#3 13pp 推 $464.51/5h（17.86× Pro 5h）、#4 12pp 推 $485.68/5h（18.67× Pro 5h）、#5 11pp 推 $525.11/5h（20.19× Pro 5h），合并 65pp 推 $504.04/5h（19.38× Pro 5h），均作旁证不入主值。Ultra 5x 另由 issue #263 与 round6 合并 208pp 独立实测采用；round6 Ultra 20x 62pp 另作未缩水佐证（见 local-samples-round6-2026-12-05.json）不入权。对照不采：原低缓存 85% 口径 109.91亿、raw 周 4,226,493,867（月 169.06亿）、标准 97% 口径 237.12亿。n=1 单账号、5 次整数读数 39pp → medium。证据：local-samples-round4-2026-11-23.json；gemini-token-mix-round2-2026-11-27.json；issue #258。",
-      "url": "https://one.google.com/about/google-ai-plans/",
-      "pricing_source": "real-api-pricing",
-      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
-      "match": {
-        "vendor_slug": "gemini-4-neon"
-      },
-      "target_models": [
-        "google/gemini-4-neon"
       ],
       "rank": 48
     },
@@ -3918,6 +3918,31 @@
       "rank": 63
     },
     {
+      "id": "rap-googleaiultra5xus-gemini-4-neon",
+      "type": "subscription",
+      "provider": "google",
+      "provider_display": "Google AI",
+      "plan": "Ultra 5x",
+      "plan_raw": "Google AI Ultra 5x",
+      "badge": "$99.99/月",
+      "cost": 0.12171,
+      "cost_usd": 0.016788,
+      "confidence": "high",
+      "monthly_yi": 59.56,
+      "data_date": "2026-12-05~2026-12-19",
+      "note": "56.29→59.56亿（2026-12-20 切换至 2026-12-05 换池后四段 352.39pp 合池，Gemini 94% 负载档，high；12-05 前旧池 208pp 56.29亿与早期 #263 90% 档 43.06亿留作历史）：12-05 01:06–13:51 PT 间三个本地账号周重置点同步重锚，Ultra 5x 由旧池 $536.15 升至 $567.33/周（+5.8%）、Ultra 20x 升至 $2,285.53/周（+30.5%），两档比值回归精确 4.03×，故新池不与 12-05 前样本混池。四段完成周窗按百分点合池，总 worth $1,999.229702（B W1 100pp $570.50；A W1 100pp $557.31；B W2 52.392972pp $303.95 → 周 $580.13；A W2 100pp $567.47；Neon 占 98.37%、Helium 1.61%、Hydrogen 0.03%，段间 CV 1.6%）÷352.392972pp＝$567.32962/周（1/4.03 倍 Ultra 20x，6.45× 12-05 前 Pro Neon 周 $87.89）。Gemini 94% 负载档混合价 $0.381/MTok（0.94×$0.15＋0.055×$3＋0.005×$15）。周 1,489,054,115 token（14.891亿）×4周＝5,956,216,461 token，未舍入 59.562亿，round(..., 2) 存 59.56亿。按美元计池实证：Account A W1 命中 95.99% 跑出 16.74亿 raw、W2 命中 90.60% 仅 10.39亿 raw（raw 差 38%），而周 API 等价仅差 1.8%（$557.31 vs $567.47）。精确浮点 API 旁证（12-20 00:04:45–00:29:45 PT，25 分钟零报错 274 次调用 $18.78）：5h +12.669504pp / Weekly +3.167379pp（精确 4.000000×）推 $148.25/5h / $592.98/周，同窗 5h 满段 16.090858pp 推 $148.47/5h / $593.90/周，W3 进行中 11.590803pp 推 $596.05/周（不入主值）。敏感性对照不采：并入 W3 进行中（363.98pp）59.66亿、剔除报错调用（200 次 / $27.76）58.73亿、计入 A W2 429 尾单（21 次 / $3.81）59.68亿、raw 周 1,441,122,614（月 57.64亿）。跨两账号四段 352.39pp（含三次 100pp 完整打空）、段间收敛 CV 1.6% 且经精确浮点 API 增量复核 → high。证据：local-samples-round8-2026-12-20.json；local-samples-round7-2026-12-19.json；gemini-token-mix-round2-2026-11-27.json。",
+      "url": "https://one.google.com/about/google-ai-plans/",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "gemini-4-neon"
+      },
+      "target_models": [
+        "google/gemini-4-neon"
+      ],
+      "rank": 64
+    },
+    {
       "id": "rap-mimotokenproday-mimo-v2.6-pro",
       "type": "subscription",
       "provider": "xiaomi",
@@ -3940,7 +3965,7 @@
       "target_models": [
         "xiaomi/mimo-v2.6-pro"
       ],
-      "rank": 64
+      "rank": 65
     },
     {
       "id": "rap-stepfunminicnoffpeak-step-5",
@@ -3965,7 +3990,7 @@
       "target_models": [
         "stepfun/step-5"
       ],
-      "rank": 65
+      "rank": 66
     },
     {
       "id": "rap-stepfunpluscnpeak-step-5",
@@ -3989,31 +4014,6 @@
       },
       "target_models": [
         "stepfun/step-5"
-      ],
-      "rank": 66
-    },
-    {
-      "id": "rap-googleaiultra5xus-gemini-4-neon",
-      "type": "subscription",
-      "provider": "google",
-      "provider_display": "Google AI",
-      "plan": "Ultra 5x",
-      "plan_raw": "Google AI Ultra 5x",
-      "badge": "$99.99/月",
-      "cost": 0.12878,
-      "cost_usd": 0.017763,
-      "confidence": "high",
-      "monthly_yi": 56.29,
-      "data_date": "2026-11-23~2026-12-05",
-      "note": "43.06→56.29亿（2026-12-05 合并 round6 两个独立账号 100pp+72pp 至 208pp 并上调至 Gemini 94% 负载档，medium→high；原 #263 单段 36pp 90% 档 43.06亿与 208pp 90% 档 43.32亿留作历史）：三段截屏核验样本按百分点加权合池，总 worth $1,115.184542（#263 36pp $191.835760 → 周 $532.88；round6 样本 A 打空 100pp $529.317607 → 周 $529.32，已按 429 重置倒计时剔除重置前 30 分钟 $22.30；round6 样本 B 72pp $394.031176 → 周 $547.27）÷208pp＝$536.14641/周（6.10× Pro Neon 周 $87.89）。Gemini 94% 负载档混合价 $0.381/MTok（0.94×$0.15＋0.055×$3＋0.005×$15）。周 1,407,208,437 token（14.072亿）×4周＝5,628,833,749 token，未舍入 56.288亿，round(..., 2) 存 56.29亿。三段整数读数合并误差 ±1pp 对应 56.02~56.56亿/月。按美元计池实证：样本 A 命中 96.68% 跑出 17.51亿 raw、样本 B 命中 92.08% 折整周仅 11.36亿 raw（raw 差 +54%），但周 API 等价仅差 3.4%（$529.32 vs $547.27）。不含 43 次 SYSTEM/CHECKPOINT 压缩调用（若计入 +$9.83，周 $540.87 / 月 56.78亿）；5h 旁证：#263 4pp 推 $141.67/5h，round6 样本 A 两次完整 5h 打空实测 $125.38 与 $142.11/5h（4.82×/5.46× Pro 5h），均不入主值。对照不采：仅 round6 172pp 56.36亿、补入 11-29~30 无截屏 100pp 打空（$502.38/周）308pp 合池 55.14亿、原低缓存 85% 口径 33.64亿、raw 周 1,450,112,287（月 58.00亿）、标准 97% 口径 72.57亿。跨两账号三段 208pp（含 100pp 完整打空）、段间收敛 CV < 2% → high。证据：local-samples-round5-2026-11-25.json；local-samples-round6-2026-12-05.json；gemini-token-mix-round2-2026-11-27.json；issue #263。",
-      "url": "https://one.google.com/about/google-ai-plans/",
-      "pricing_source": "real-api-pricing",
-      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
-      "match": {
-        "vendor_slug": "gemini-4-neon"
-      },
-      "target_models": [
-        "google/gemini-4-neon"
       ],
       "rank": 67
     },
@@ -4280,7 +4280,7 @@
       "confidence": "medium",
       "monthly_yi": 9.23,
       "data_date": "2026-11-20~2026-12-03",
-      "note": "8.98→9.23亿（2026-12-07 合并社区样本 #279 72pp 与维护者 #248 37pp 至 109pp，Gemini 94% 负载档，medium；原 #248 单段 94% 档 8.98亿、90% 档 6.91亿与低缓存 85% 档 5.36亿留作历史）：两段独立账号按百分点合池，总 worth $95.802838（#248 37pp $31.631193 → 周 $85.49；#279 72pp $64.171645 → 周 $89.13，差 4.2%）÷109pp＝$87.89251/周（与 Ultra 20x 实测 $1,751.72/周吻合至 19.93×，Ultra 5x 为 6.10×）。Gemini 94% 负载档混合价 $0.381/MTok（0.94×$0.15＋0.055×$3＋0.005×$15；High 与 XHigh 同价，缓存写 0）。周 230,689,007 token（2.307亿）×4周＝922,756,028 token，未舍入 9.228亿，round(..., 2) 存 9.23亿。单段对照：仅 #248 为 8.98亿、仅 #279 为 9.36亿；#279 起点两次读数 72%/71%（按 71pp 合池 108pp 为 9.31亿），合池 ±1pp 对应 9.14~9.31亿。不替换 google_ai_pro_us × gemini-4-argon（1.11亿）。Ultra 5x × Neon（#263+round6）与 Ultra 20x × Neon（#258）均另由独立实测采用。raw 周 229,602,301（月 9.18亿）留作对照不采。50% 周帽不套。#279 终点跑至 0%（在途请求可能略抬高 token）、无中间轮询曲线且无截图入库 → 维持 medium。证据：local-samples-round2-2026-11-20.json；google-ai-pro-neon-community-issue279-2026-12-02.json；gemini-token-mix-round2-2026-11-27.json；issue #248；issue #279。",
+      "note": "8.98→9.23亿（2026-12-07 合并社区样本 #279 72pp 与维护者 #248 37pp 至 109pp，Gemini 94% 负载档，medium；原 #248 单段 94% 档 8.98亿、90% 档 6.91亿与低缓存 85% 档 5.36亿留作历史）：两段独立账号按百分点合池，总 worth $95.802838（#248 37pp $31.631193 → 周 $85.49；#279 72pp $64.171645 → 周 $89.13，差 4.2%）÷109pp＝$87.89251/周（与 2026-12-05 前同口径 Ultra 20x #258 实测 $1,751.72/周吻合至 19.93×、Ultra 5x 208pp $536.15/周为 6.10×；12-05 后 Ultra 5x/20x 切至新池 $567.33 / $2,285.53/周，Pro 尚无 12-05 后新样本，先维持原值待复核）。Gemini 94% 负载档混合价 $0.381/MTok（0.94×$0.15＋0.055×$3＋0.005×$15；High 与 XHigh 同价，缓存写 0）。周 230,689,007 token（2.307亿）×4周＝922,756,028 token，未舍入 9.228亿，round(..., 2) 存 9.23亿。单段对照：仅 #248 为 8.98亿、仅 #279 为 9.36亿；#279 起点两次读数 72%/71%（按 71pp 合池 108pp 为 9.31亿），合池 ±1pp 对应 9.14~9.31亿。不替换 google_ai_pro_us × gemini-4-argon（1.11亿）。Ultra 5x × Neon（round8 352.39pp）与 Ultra 20x × Neon（round8 200pp）均另由独立实测采用。raw 周 229,602,301（月 9.18亿）留作对照不采。50% 周帽不套。#279 终点跑至 0%（在途请求可能略抬高 token）、无中间轮询曲线且无截图入库 → 维持 medium。证据：local-samples-round2-2026-11-20.json；google-ai-pro-neon-community-issue279-2026-12-02.json；gemini-token-mix-round2-2026-11-27.json；local-samples-round8-2026-12-20.json；issue #248；issue #279。",
       "url": "https://one.google.com/about/google-ai-plans/",
       "pricing_source": "real-api-pricing",
       "source_url": "https://github.com/Fei-Craft/real-api-pricing",
