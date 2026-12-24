@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T21:52:21.277585Z",
+  "updated_at": "2026-12-24T21:53:39.114535Z",
   "upstream_snapshot": "2026-12-20",
   "methodology": {
     "unit": "effective blended price (¥/M tokens, coding-agent token mix)",
@@ -18,7 +18,7 @@
     "real_api_pricing": "https://cdn.jsdelivr.net/gh/Fei-Craft/real-api-pricing@main/derived/points.json",
     "iteracompute": "https://api.iteracompute.com/v1/models"
   },
-  "total_plans": 136,
+  "total_plans": 137,
   "by_model": {
     "anthropic/claude-haiku-5.5": [
       {
@@ -2342,6 +2342,23 @@
         "pricing_source": "real-api-pricing",
         "source_url": "https://github.com/Fei-Craft/real-api-pricing",
         "rank": 2
+      },
+      {
+        "id": "iteracompute-api-z-ai-glm-5.4",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "GLM 5.4",
+        "type": "api",
+        "badge": "API",
+        "cost": 1.91907,
+        "cost_usd": 0.264699,
+        "confidence": "high",
+        "data_date": null,
+        "note": "IteraCompute /v1/models (in $1.26 / cache $0.234 / out $3.96 USD/1M)",
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
+        "source_url": "https://api.iteracompute.com/v1/models",
+        "rank": 3
       }
     ],
     "anthropic/claude-opus-5.6": [
@@ -5488,6 +5505,29 @@
       "rank": 125
     },
     {
+      "id": "iteracompute-api-z-ai-glm-5.4",
+      "type": "api",
+      "provider": "iteracompute",
+      "provider_display": "IteraCompute",
+      "plan": "GLM 5.4",
+      "badge": "API",
+      "cost": 1.91907,
+      "cost_usd": 0.264699,
+      "confidence": "high",
+      "source_model_id": "z-ai/glm-5.4",
+      "note": "IteraCompute /v1/models (in $1.26 / cache $0.234 / out $3.96 USD/1M)",
+      "url": "https://iteracompute.com/models/",
+      "pricing_source": "IteraCompute API",
+      "source_url": "https://api.iteracompute.com/v1/models",
+      "match": {
+        "model_family": "z-ai/glm-5.4"
+      },
+      "target_models": [
+        "z-ai/glm-5.4"
+      ],
+      "rank": 126
+    },
+    {
       "id": "rap-commandcodegoat-grok-4.7",
       "type": "subscription",
       "provider": "commandcode",
@@ -5510,7 +5550,7 @@
       "target_models": [
         "x-ai/grok-4.7"
       ],
-      "rank": 126
+      "rank": 127
     },
     {
       "id": "rap-googleaineonapi-gemini-4-neon",
@@ -5535,7 +5575,7 @@
       "target_models": [
         "google/gemini-4-neon"
       ],
-      "rank": 127
+      "rank": 128
     },
     {
       "id": "iteracompute-api-anthropic-claude-opus-5.5",
@@ -5558,7 +5598,7 @@
       "target_models": [
         "anthropic/claude-opus-5.5"
       ],
-      "rank": 128
+      "rank": 129
     },
     {
       "id": "iteracompute-api-anthropic-claude-opus-5.6",
@@ -5581,7 +5621,7 @@
       "target_models": [
         "anthropic/claude-opus-5.6"
       ],
-      "rank": 129
+      "rank": 130
     },
     {
       "id": "rap-opencodego-grok-4.7",
@@ -5606,7 +5646,7 @@
       "target_models": [
         "x-ai/grok-4.7"
       ],
-      "rank": 130
+      "rank": 131
     },
     {
       "id": "rap-googleaicarbonapi-gemini-4-carbon",
@@ -5631,7 +5671,7 @@
       "target_models": [
         "google/gemini-4-carbon"
       ],
-      "rank": 131
+      "rank": 132
     },
     {
       "id": "rap-anthropicopus55api-claude-opus-5.5",
@@ -5656,7 +5696,7 @@
       "target_models": [
         "anthropic/claude-opus-5.5"
       ],
-      "rank": 132
+      "rank": 133
     },
     {
       "id": "iteracompute-api-anthropic-claude-fable-5.2",
@@ -5679,7 +5719,7 @@
       "target_models": [
         "anthropic/claude-fable-5.2"
       ],
-      "rank": 133
+      "rank": 134
     },
     {
       "id": "rap-xaigrok47api-grok-4.7",
@@ -5704,7 +5744,7 @@
       "target_models": [
         "x-ai/grok-4.7"
       ],
-      "rank": 134
+      "rank": 135
     },
     {
       "id": "rap-anthropicfable52api-claude-fable-5.2",
@@ -5729,7 +5769,7 @@
       "target_models": [
         "anthropic/claude-fable-5.2"
       ],
-      "rank": 135
+      "rank": 136
     },
     {
       "id": "iteracompute-api-openai-gpt-6.3-astra",
@@ -5752,7 +5792,7 @@
       "target_models": [
         "openai/gpt-6.3-astra"
       ],
-      "rank": 136
+      "rank": 137
     }
   ]
 }
