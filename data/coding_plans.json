@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-24T21:53:39.114535Z",
-  "upstream_snapshot": "2026-12-20",
+  "updated_at": "2026-12-25T21:53:12.376049Z",
+  "upstream_snapshot": "2026-12-25",
   "methodology": {
     "unit": "effective blended price (¥/M tokens, coding-agent token mix)",
     "cache_hit_rate": 0.97,
@@ -8,7 +8,7 @@
     "sort_by": "effective blended cost ascending",
     "upstream": "Fei-Craft/real-api-pricing (MIT code; third-party measurements include CC BY 4.0 awesome-coding-plan)",
     "upstream_url": "https://github.com/Fei-Craft/real-api-pricing",
-    "upstream_snapshot": "2026-12-20",
+    "upstream_snapshot": "2026-12-25",
     "iteracompute_api": "public keyless GET /v1/models USD per-1M text token pricing converted via USD_TO_CNY and agent_token_weights; aliases deduplicated per model family",
     "confidence_note": "Each entry retains upstream confidence (high / medium / low) and data_date",
     "target_scope": "all ranked leaderboard models",
@@ -18,7 +18,7 @@
     "real_api_pricing": "https://cdn.jsdelivr.net/gh/Fei-Craft/real-api-pricing@main/derived/points.json",
     "iteracompute": "https://api.iteracompute.com/v1/models"
   },
-  "total_plans": 137,
+  "total_plans": 163,
   "by_model": {
     "anthropic/claude-haiku-5.5": [
       {
@@ -211,6 +211,57 @@
         "rank": 3
       },
       {
+        "id": "rap-stepfunmaxoldcnoffpeak-deepseek-v4.1-flash",
+        "provider": "stepfun",
+        "provider_display": "Step Plan",
+        "plan": "Max (老客 ¥699) 闲时",
+        "type": "subscription",
+        "badge": "$103.12/月",
+        "cost": 0.01204,
+        "cost_usd": 0.00166,
+        "confidence": "medium",
+        "data_date": "2026-12-23",
+        "note": "新增621.118亿（2026-12-23 官方）：Step Plan 国内站月度 40000M Credit（2026-11-20 停止新购，老客续期保留原价与原额度），DeepSeek V4.1 Flash 独立月上限为总 Credit 的 10% = 4000M Credit（与 Step 模型共用余额但该模型上限独立，不跨模型相加）；1M Credit=¥1，开放平台闲时三段价 cached/input/output=¥0.02/1/4/M，标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M，闲时 1× 扣减（非工作日或工作日非 09:00–12:00 / 14:00–18:00 北京时间）；4000M ÷ ¥0.0644/M = 621.118亿/月。全部 Credit 套餐均实行峰谷 2×/1×、无老客豁免；本模型无独立面板实测，按官方绝对 Credit 与价表，置信 medium。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.stepfun.com/",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 4
+      },
+      {
+        "id": "rap-stepfunmaxcnoffpeak-deepseek-v4.1-flash",
+        "provider": "stepfun",
+        "provider_display": "Step Plan",
+        "plan": "Max (¥399) 闲时",
+        "type": "subscription",
+        "badge": "$58.86/月",
+        "cost": 0.01374,
+        "cost_usd": 0.001895,
+        "confidence": "medium",
+        "data_date": "2026-12-23",
+        "note": "新增310.559亿（2026-12-23 官方）：Step Plan 国内站月度 20000M Credit，DeepSeek V4.1 Flash 独立月上限为总 Credit 的 10% = 2000M Credit（与 Step 模型共用余额但该模型上限独立，不跨模型相加）；1M Credit=¥1，开放平台闲时三段价 cached/input/output=¥0.02/1/4/M，标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M，闲时 1× 扣减（非工作日或工作日非 09:00–12:00 / 14:00–18:00 北京时间）；2000M ÷ ¥0.0644/M = 310.559亿/月。全部 Credit 套餐均实行峰谷 2×/1×、无老客豁免；本模型无独立面板实测，按官方绝对 Credit 与价表，置信 medium。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.stepfun.com/",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 5
+      },
+      {
+        "id": "rap-stepfunprocnoffpeak-deepseek-v4.1-flash",
+        "provider": "stepfun",
+        "provider_display": "Step Plan",
+        "plan": "Pro (¥199) 闲时",
+        "type": "subscription",
+        "badge": "$29.36/月",
+        "cost": 0.01713,
+        "cost_usd": 0.002363,
+        "confidence": "medium",
+        "data_date": "2026-12-23",
+        "note": "新增124.224亿（2026-12-23 官方）：Step Plan 国内站月度 8000M Credit，DeepSeek V4.1 Flash 独立月上限为总 Credit 的 10% = 800M Credit（与 Step 模型共用余额但该模型上限独立，不跨模型相加）；1M Credit=¥1，开放平台闲时三段价 cached/input/output=¥0.02/1/4/M，标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M，闲时 1× 扣减（非工作日或工作日非 09:00–12:00 / 14:00–18:00 北京时间）；800M ÷ ¥0.0644/M = 124.224亿/月。全部 Credit 套餐均实行峰谷 2×/1×、无老客豁免；本模型无独立面板实测，按官方绝对 Credit 与价表，置信 medium。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.stepfun.com/",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 6
+      },
+      {
         "id": "rap-aliyuntokenprocn-deepseek-v4.1-flash",
         "provider": "alibaba",
         "provider_display": "阿里云百炼",
@@ -225,7 +276,7 @@
         "url": "https://bailian.console.aliyun.com/",
         "pricing_source": "real-api-pricing",
         "source_url": "https://github.com/Fei-Craft/real-api-pricing",
-        "rank": 4
+        "rank": 7
       },
       {
         "id": "rap-ollamapro-deepseek-v4.1-flash",
@@ -242,7 +293,7 @@
         "url": "https://ollama.com/pricing",
         "pricing_source": "real-api-pricing",
         "source_url": "https://github.com/Fei-Craft/real-api-pricing",
-        "rank": 5
+        "rank": 8
       },
       {
         "id": "rap-ollamamax-deepseek-v4.1-flash",
@@ -259,7 +310,7 @@
         "url": "https://ollama.com/pricing",
         "pricing_source": "real-api-pricing",
         "source_url": "https://github.com/Fei-Craft/real-api-pricing",
-        "rank": 6
+        "rank": 9
       },
       {
         "id": "rap-aliyuntokenstandardcn-deepseek-v4.1-flash",
@@ -276,7 +327,24 @@
         "url": "https://bailian.console.aliyun.com/",
         "pricing_source": "real-api-pricing",
         "source_url": "https://github.com/Fei-Craft/real-api-pricing",
-        "rank": 7
+        "rank": 10
+      },
+      {
+        "id": "rap-stepfunmaxoldcnpeak-deepseek-v4.1-flash",
+        "provider": "stepfun",
+        "provider_display": "Step Plan",
+        "plan": "Max (老客 ¥699) 忙时",
+        "type": "subscription",
+        "badge": "$103.12/月",
+        "cost": 0.02407,
+        "cost_usd": 0.00332,
+        "confidence": "medium",
+        "data_date": "2026-12-23",
+        "note": "新增310.559亿（2026-12-23 官方）：Step Plan 国内站月度 40000M Credit（2026-11-20 停止新购，老客续期保留原价与原额度），DeepSeek V4.1 Flash 独立月上限为总 Credit 的 10% = 4000M Credit（与 Step 模型共用余额但该模型上限独立，不跨模型相加）；1M Credit=¥1，开放平台忙时三段价 cached/input/output=¥0.04/2/8/M，标准负载 97%/2.5%/0.5% 混合价 ¥0.1288/M，忙时 2× 扣减（周一至周五 09:00–12:00、14:00–18:00 北京时间，节假日除外）；4000M ÷ ¥0.1288/M = 310.559亿/月。全部 Credit 套餐均实行峰谷 2×/1×、无老客豁免；本模型无独立面板实测，按官方绝对 Credit 与价表，置信 medium。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.stepfun.com/",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 11
       },
       {
         "id": "rap-aliyuntokenessentialcn-deepseek-v4.1-flash",
@@ -293,7 +361,7 @@
         "url": "https://bailian.console.aliyun.com/",
         "pricing_source": "real-api-pricing",
         "source_url": "https://github.com/Fei-Craft/real-api-pricing",
-        "rank": 8
+        "rank": 12
       },
       {
         "id": "rap-aliyuntokenlitecn-deepseek-v4.1-flash",
@@ -310,7 +378,177 @@
         "url": "https://bailian.console.aliyun.com/",
         "pricing_source": "real-api-pricing",
         "source_url": "https://github.com/Fei-Craft/real-api-pricing",
-        "rank": 9
+        "rank": 13
+      },
+      {
+        "id": "rap-stepfunmaxcnpeak-deepseek-v4.1-flash",
+        "provider": "stepfun",
+        "provider_display": "Step Plan",
+        "plan": "Max (¥399) 忙时",
+        "type": "subscription",
+        "badge": "$58.86/月",
+        "cost": 0.02748,
+        "cost_usd": 0.003791,
+        "confidence": "medium",
+        "data_date": "2026-12-23",
+        "note": "新增155.28亿（2026-12-23 官方）：Step Plan 国内站月度 20000M Credit，DeepSeek V4.1 Flash 独立月上限为总 Credit 的 10% = 2000M Credit（与 Step 模型共用余额但该模型上限独立，不跨模型相加）；1M Credit=¥1，开放平台忙时三段价 cached/input/output=¥0.04/2/8/M，标准负载 97%/2.5%/0.5% 混合价 ¥0.1288/M，忙时 2× 扣减（周一至周五 09:00–12:00、14:00–18:00 北京时间，节假日除外）；2000M ÷ ¥0.1288/M = 155.28亿/月。全部 Credit 套餐均实行峰谷 2×/1×、无老客豁免；本模型无独立面板实测，按官方绝对 Credit 与价表，置信 medium。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.stepfun.com/",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 14
+      },
+      {
+        "id": "rap-minimaxmplanbuildcnannualoffpeak-deepseek-v4.1-flash",
+        "provider": "minimax",
+        "provider_display": "MiniMax Token Plan",
+        "plan": "MiniMax M Plan Build (CN Annual) 闲时",
+        "type": "subscription",
+        "badge": "$57.66/月",
+        "cost": 0.0287,
+        "cost_usd": 0.003958,
+        "confidence": "low",
+        "data_date": "2026-12-13",
+        "note": "新增145.652亿（2026-12-13 社区实测+维护者口径）：M Plan Build 月付¥469 / 年付¥4690，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 12/12 = ¥938（约为本档月费 2.00×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），闲时 1×（工作日 09:00–12:00、14:00–18:00 北京时间之外，节假日除外） → ¥0.0644/M；月 ¥938 ÷ ¥0.0644/M = 145.652亿/月。年付¥4690，月比较费=年费/12；需整年预付，不是按月售价；假设同档年付与月付周池相同，不是一次发放全年 token。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.minimaxi.com/subscribe/token-plan",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 15
+      },
+      {
+        "id": "rap-minimaxmplanscalecnannualoffpeak-deepseek-v4.1-flash",
+        "provider": "minimax",
+        "provider_display": "MiniMax Token Plan",
+        "plan": "MiniMax M Plan Scale (CN Annual) 闲时",
+        "type": "subscription",
+        "badge": "$159.69/月",
+        "cost": 0.0289,
+        "cost_usd": 0.003987,
+        "confidence": "low",
+        "data_date": "2026-12-13",
+        "note": "新增400.543亿（2026-12-13 社区实测+维护者口径）：M Plan Scale 月付¥1299 / 年付¥12990，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 33/12 = ¥2579.5（约为本档月费 1.99×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），闲时 1×（工作日 09:00–12:00、14:00–18:00 北京时间之外，节假日除外） → ¥0.0644/M；月 ¥2579.5 ÷ ¥0.0644/M = 400.543亿/月。年付¥12990，月比较费=年费/12；需整年预付，不是按月售价；假设同档年付与月付周池相同，不是一次发放全年 token。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.minimaxi.com/subscribe/token-plan",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 16
+      },
+      {
+        "id": "rap-minimaxmplanexplorecnannualoffpeak-deepseek-v4.1-flash",
+        "provider": "minimax",
+        "provider_display": "MiniMax Token Plan",
+        "plan": "MiniMax M Plan Explore (CN Annual) 闲时",
+        "type": "subscription",
+        "badge": "$14.63/月",
+        "cost": 0.02913,
+        "cost_usd": 0.004018,
+        "confidence": "low",
+        "data_date": "2026-12-13",
+        "note": "新增36.413亿（2026-12-13 社区实测+维护者口径）：M Plan Explore 月付¥119 / 年付¥1190，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 3/12 = ¥234.5（约为本档月费 1.97×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），闲时 1×（工作日 09:00–12:00、14:00–18:00 北京时间之外，节假日除外） → ¥0.0644/M；月 ¥234.5 ÷ ¥0.0644/M = 36.413亿/月。年付¥1190，月比较费=年费/12；需整年预付，不是按月售价；假设同档年付与月付周池相同，不是一次发放全年 token。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.minimaxi.com/subscribe/token-plan",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 17
+      },
+      {
+        "id": "rap-stepfunprocnpeak-deepseek-v4.1-flash",
+        "provider": "stepfun",
+        "provider_display": "Step Plan",
+        "plan": "Pro (¥199) 忙时",
+        "type": "subscription",
+        "badge": "$29.36/月",
+        "cost": 0.03427,
+        "cost_usd": 0.004726,
+        "confidence": "medium",
+        "data_date": "2026-12-23",
+        "note": "新增62.112亿（2026-12-23 官方）：Step Plan 国内站月度 8000M Credit，DeepSeek V4.1 Flash 独立月上限为总 Credit 的 10% = 800M Credit（与 Step 模型共用余额但该模型上限独立，不跨模型相加）；1M Credit=¥1，开放平台忙时三段价 cached/input/output=¥0.04/2/8/M，标准负载 97%/2.5%/0.5% 混合价 ¥0.1288/M，忙时 2× 扣减（周一至周五 09:00–12:00、14:00–18:00 北京时间，节假日除外）；800M ÷ ¥0.1288/M = 62.112亿/月。全部 Credit 套餐均实行峰谷 2×/1×、无老客豁免；本模型无独立面板实测，按官方绝对 Credit 与价表，置信 medium。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.stepfun.com/",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 18
+      },
+      {
+        "id": "rap-minimaxmplanbuildcnoffpeak-deepseek-v4.1-flash",
+        "provider": "minimax",
+        "provider_display": "MiniMax Token Plan",
+        "plan": "MiniMax M Plan Build (CN) 闲时",
+        "type": "subscription",
+        "badge": "$69.19/月",
+        "cost": 0.03444,
+        "cost_usd": 0.00475,
+        "confidence": "medium",
+        "data_date": "2026-12-13",
+        "note": "新增145.652亿（2026-12-13 社区实测+维护者口径）：M Plan Build 月付¥469 / 年付¥4690，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 12/12 = ¥938（约为本档月费 2.00×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），闲时 1×（工作日 09:00–12:00、14:00–18:00 北京时间之外，节假日除外） → ¥0.0644/M；月 ¥938 ÷ ¥0.0644/M = 145.652亿/月。月付常规价¥469。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.minimaxi.com/subscribe/token-plan",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 19
+      },
+      {
+        "id": "rap-minimaxmplanscalecnoffpeak-deepseek-v4.1-flash",
+        "provider": "minimax",
+        "provider_display": "MiniMax Token Plan",
+        "plan": "MiniMax M Plan Scale (CN) 闲时",
+        "type": "subscription",
+        "badge": "$191.63/月",
+        "cost": 0.03469,
+        "cost_usd": 0.004784,
+        "confidence": "low",
+        "data_date": "2026-12-13",
+        "note": "新增400.543亿（2026-12-13 社区实测+维护者口径）：M Plan Scale 月付¥1299 / 年付¥12990，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 33/12 = ¥2579.5（约为本档月费 1.99×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），闲时 1×（工作日 09:00–12:00、14:00–18:00 北京时间之外，节假日除外） → ¥0.0644/M；月 ¥2579.5 ÷ ¥0.0644/M = 400.543亿/月。月付常规价¥1299。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.minimaxi.com/subscribe/token-plan",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 20
+      },
+      {
+        "id": "rap-minimaxmplanexplorecnoffpeak-deepseek-v4.1-flash",
+        "provider": "minimax",
+        "provider_display": "MiniMax Token Plan",
+        "plan": "MiniMax M Plan Explore (CN) 闲时",
+        "type": "subscription",
+        "badge": "$17.55/月",
+        "cost": 0.03495,
+        "cost_usd": 0.004821,
+        "confidence": "low",
+        "data_date": "2026-12-13",
+        "note": "新增36.413亿（2026-12-13 社区实测+维护者口径）：M Plan Explore 月付¥119 / 年付¥1190，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 3/12 = ¥234.5（约为本档月费 1.97×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），闲时 1×（工作日 09:00–12:00、14:00–18:00 北京时间之外，节假日除外） → ¥0.0644/M；月 ¥234.5 ÷ ¥0.0644/M = 36.413亿/月。月付常规价¥119。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.minimaxi.com/subscribe/token-plan",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 21
+      },
+      {
+        "id": "rap-minimaxmplangocnannualoffpeak-deepseek-v4.1-flash",
+        "provider": "minimax",
+        "provider_display": "MiniMax Token Plan",
+        "plan": "MiniMax M Plan Go (CN Annual) 闲时",
+        "type": "subscription",
+        "badge": "$6.02/月",
+        "cost": 0.03598,
+        "cost_usd": 0.004963,
+        "confidence": "low",
+        "data_date": "2026-12-13",
+        "note": "新增12.138亿（2026-12-13 社区实测+维护者口径）：M Plan Go 月付¥49 / 年付¥490，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 1/12 = ¥78.1667（约为本档月费 1.60×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），闲时 1×（工作日 09:00–12:00、14:00–18:00 北京时间之外，节假日除外） → ¥0.0644/M；月 ¥78.1667 ÷ ¥0.0644/M = 12.138亿/月。年付¥490，月比较费=年费/12；需整年预付，不是按月售价；假设同档年付与月付周池相同，不是一次发放全年 token。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.minimaxi.com/subscribe/token-plan",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 22
+      },
+      {
+        "id": "rap-stepfunpluscnoffpeak-deepseek-v4.1-flash",
+        "provider": "stepfun",
+        "provider_display": "Step Plan",
+        "plan": "Plus (¥99) 闲时",
+        "type": "subscription",
+        "badge": "$14.6/月",
+        "cost": 0.04262,
+        "cost_usd": 0.005878,
+        "confidence": "medium",
+        "data_date": "2026-12-23",
+        "note": "新增24.845亿（2026-12-23 官方）：Step Plan 国内站月度 1600M Credit，DeepSeek V4.1 Flash 独立月上限为总 Credit 的 10% = 160M Credit（与 Step 模型共用余额但该模型上限独立，不跨模型相加）；1M Credit=¥1，开放平台闲时三段价 cached/input/output=¥0.02/1/4/M，标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M，闲时 1× 扣减（非工作日或工作日非 09:00–12:00 / 14:00–18:00 北京时间）；160M ÷ ¥0.0644/M = 24.845亿/月。全部 Credit 套餐均实行峰谷 2×/1×、无老客豁免；本模型无独立面板实测，按官方绝对 Credit 与价表，置信 medium。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.stepfun.com/",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 23
       },
       {
         "id": "rap-droidmax-deepseek-v4.1-flash",
@@ -327,7 +565,126 @@
         "url": "https://factory.ai/pricing",
         "pricing_source": "real-api-pricing",
         "source_url": "https://github.com/Fei-Craft/real-api-pricing",
-        "rank": 10
+        "rank": 24
+      },
+      {
+        "id": "rap-minimaxmplangocnoffpeak-deepseek-v4.1-flash",
+        "provider": "minimax",
+        "provider_display": "MiniMax Token Plan",
+        "plan": "MiniMax M Plan Go (CN) 闲时",
+        "type": "subscription",
+        "badge": "$7.23/月",
+        "cost": 0.04318,
+        "cost_usd": 0.005955,
+        "confidence": "low",
+        "data_date": "2026-12-13",
+        "note": "新增12.138亿（2026-12-13 社区实测+维护者口径）：M Plan Go 月付¥49 / 年付¥490，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 1/12 = ¥78.1667（约为本档月费 1.60×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），闲时 1×（工作日 09:00–12:00、14:00–18:00 北京时间之外，节假日除外） → ¥0.0644/M；月 ¥78.1667 ÷ ¥0.0644/M = 12.138亿/月。月付常规价¥49。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.minimaxi.com/subscribe/token-plan",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 25
+      },
+      {
+        "id": "rap-minimaxmplanbuildcnannualpeak-deepseek-v4.1-flash",
+        "provider": "minimax",
+        "provider_display": "MiniMax Token Plan",
+        "plan": "MiniMax M Plan Build (CN Annual) 忙时",
+        "type": "subscription",
+        "badge": "$57.66/月",
+        "cost": 0.0574,
+        "cost_usd": 0.007917,
+        "confidence": "low",
+        "data_date": "2026-12-13",
+        "note": "新增72.826亿（2026-12-13 社区实测+维护者口径）：M Plan Build 月付¥469 / 年付¥4690，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 12/12 = ¥938（约为本档月费 2.00×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），忙时 2×（工作日 09:00–12:00、14:00–18:00 北京时间，节假日除外） → ¥0.1288/M；月 ¥938 ÷ ¥0.1288/M = 72.826亿/月。年付¥4690，月比较费=年费/12；需整年预付，不是按月售价；假设同档年付与月付周池相同，不是一次发放全年 token。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.minimaxi.com/subscribe/token-plan",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 26
+      },
+      {
+        "id": "rap-minimaxmplanscalecnannualpeak-deepseek-v4.1-flash",
+        "provider": "minimax",
+        "provider_display": "MiniMax Token Plan",
+        "plan": "MiniMax M Plan Scale (CN Annual) 忙时",
+        "type": "subscription",
+        "badge": "$159.69/月",
+        "cost": 0.05781,
+        "cost_usd": 0.007974,
+        "confidence": "low",
+        "data_date": "2026-12-13",
+        "note": "新增200.272亿（2026-12-13 社区实测+维护者口径）：M Plan Scale 月付¥1299 / 年付¥12990，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 33/12 = ¥2579.5（约为本档月费 1.99×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），忙时 2×（工作日 09:00–12:00、14:00–18:00 北京时间，节假日除外） → ¥0.1288/M；月 ¥2579.5 ÷ ¥0.1288/M = 200.272亿/月。年付¥12990，月比较费=年费/12；需整年预付，不是按月售价；假设同档年付与月付周池相同，不是一次发放全年 token。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.minimaxi.com/subscribe/token-plan",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 27
+      },
+      {
+        "id": "rap-minimaxmplanexplorecnannualpeak-deepseek-v4.1-flash",
+        "provider": "minimax",
+        "provider_display": "MiniMax Token Plan",
+        "plan": "MiniMax M Plan Explore (CN Annual) 忙时",
+        "type": "subscription",
+        "badge": "$14.63/月",
+        "cost": 0.05825,
+        "cost_usd": 0.008035,
+        "confidence": "low",
+        "data_date": "2026-12-13",
+        "note": "新增18.207亿（2026-12-13 社区实测+维护者口径）：M Plan Explore 月付¥119 / 年付¥1190，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 3/12 = ¥234.5（约为本档月费 1.97×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），忙时 2×（工作日 09:00–12:00、14:00–18:00 北京时间，节假日除外） → ¥0.1288/M；月 ¥234.5 ÷ ¥0.1288/M = 18.207亿/月。年付¥1190，月比较费=年费/12；需整年预付，不是按月售价；假设同档年付与月付周池相同，不是一次发放全年 token。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.minimaxi.com/subscribe/token-plan",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 28
+      },
+      {
+        "id": "rap-minimaxmplanbuildcnpeak-deepseek-v4.1-flash",
+        "provider": "minimax",
+        "provider_display": "MiniMax Token Plan",
+        "plan": "MiniMax M Plan Build (CN) 忙时",
+        "type": "subscription",
+        "badge": "$69.19/月",
+        "cost": 0.06888,
+        "cost_usd": 0.0095,
+        "confidence": "medium",
+        "data_date": "2026-12-13",
+        "note": "新增72.826亿（2026-12-13 社区实测+维护者口径）：M Plan Build 月付¥469 / 年付¥4690，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 12/12 = ¥938（约为本档月费 2.00×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），忙时 2×（工作日 09:00–12:00、14:00–18:00 北京时间，节假日除外） → ¥0.1288/M；月 ¥938 ÷ ¥0.1288/M = 72.826亿/月。月付常规价¥469。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.minimaxi.com/subscribe/token-plan",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 29
+      },
+      {
+        "id": "rap-minimaxmplanscalecnpeak-deepseek-v4.1-flash",
+        "provider": "minimax",
+        "provider_display": "MiniMax Token Plan",
+        "plan": "MiniMax M Plan Scale (CN) 忙时",
+        "type": "subscription",
+        "badge": "$191.63/月",
+        "cost": 0.06937,
+        "cost_usd": 0.009568,
+        "confidence": "low",
+        "data_date": "2026-12-13",
+        "note": "新增200.272亿（2026-12-13 社区实测+维护者口径）：M Plan Scale 月付¥1299 / 年付¥12990，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 33/12 = ¥2579.5（约为本档月费 1.99×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），忙时 2×（工作日 09:00–12:00、14:00–18:00 北京时间，节假日除外） → ¥0.1288/M；月 ¥2579.5 ÷ ¥0.1288/M = 200.272亿/月。月付常规价¥1299。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.minimaxi.com/subscribe/token-plan",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 30
+      },
+      {
+        "id": "rap-minimaxmplanexplorecnpeak-deepseek-v4.1-flash",
+        "provider": "minimax",
+        "provider_display": "MiniMax Token Plan",
+        "plan": "MiniMax M Plan Explore (CN) 忙时",
+        "type": "subscription",
+        "badge": "$17.55/月",
+        "cost": 0.0699,
+        "cost_usd": 0.009642,
+        "confidence": "low",
+        "data_date": "2026-12-13",
+        "note": "新增18.207亿（2026-12-13 社区实测+维护者口径）：M Plan Explore 月付¥119 / 年付¥1190，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 3/12 = ¥234.5（约为本档月费 1.97×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），忙时 2×（工作日 09:00–12:00、14:00–18:00 北京时间，节假日除外） → ¥0.1288/M；月 ¥234.5 ÷ ¥0.1288/M = 18.207亿/月。月付常规价¥119。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.minimaxi.com/subscribe/token-plan",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 31
       },
       {
         "id": "rap-deepseekv41flashoffpeak-deepseek-v4.1-flash",
@@ -344,7 +701,24 @@
         "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
         "pricing_source": "real-api-pricing",
         "source_url": "https://github.com/Fei-Craft/real-api-pricing",
-        "rank": 11
+        "rank": 32
+      },
+      {
+        "id": "rap-minimaxmplangocnannualpeak-deepseek-v4.1-flash",
+        "provider": "minimax",
+        "provider_display": "MiniMax Token Plan",
+        "plan": "MiniMax M Plan Go (CN Annual) 忙时",
+        "type": "subscription",
+        "badge": "$6.02/月",
+        "cost": 0.07196,
+        "cost_usd": 0.009925,
+        "confidence": "low",
+        "data_date": "2026-12-13",
+        "note": "新增6.069亿（2026-12-13 社区实测+维护者口径）：M Plan Go 月付¥49 / 年付¥490，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 1/12 = ¥78.1667（约为本档月费 1.60×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），忙时 2×（工作日 09:00–12:00、14:00–18:00 北京时间，节假日除外） → ¥0.1288/M；月 ¥78.1667 ÷ ¥0.1288/M = 6.069亿/月。年付¥490，月比较费=年费/12；需整年预付，不是按月售价；假设同档年付与月付周池相同，不是一次发放全年 token。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.minimaxi.com/subscribe/token-plan",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 33
       },
       {
         "id": "iteracompute-api-deepseek-deepseek-v4.1-flash",
@@ -361,7 +735,58 @@
         "url": "https://iteracompute.com/models/",
         "pricing_source": "IteraCompute API",
         "source_url": "https://api.iteracompute.com/v1/models",
-        "rank": 12
+        "rank": 34
+      },
+      {
+        "id": "rap-stepfunminicnoffpeak-deepseek-v4.1-flash",
+        "provider": "stepfun",
+        "provider_display": "Step Plan",
+        "plan": "Mini (老客 ¥49) 闲时",
+        "type": "subscription",
+        "badge": "$7.23/月",
+        "cost": 0.08438,
+        "cost_usd": 0.011638,
+        "confidence": "medium",
+        "data_date": "2026-12-23",
+        "note": "新增6.211亿（2026-12-23 官方）：Step Plan 国内站月度 400M Credit（2026-11-20 停止新购，老客续期保留原价与原额度），DeepSeek V4.1 Flash 独立月上限为总 Credit 的 10% = 40M Credit（与 Step 模型共用余额但该模型上限独立，不跨模型相加）；1M Credit=¥1，开放平台闲时三段价 cached/input/output=¥0.02/1/4/M，标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M，闲时 1× 扣减（非工作日或工作日非 09:00–12:00 / 14:00–18:00 北京时间）；40M ÷ ¥0.0644/M = 6.211亿/月。全部 Credit 套餐均实行峰谷 2×/1×、无老客豁免；本模型无独立面板实测，按官方绝对 Credit 与价表，置信 medium。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.stepfun.com/",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 35
+      },
+      {
+        "id": "rap-stepfunpluscnpeak-deepseek-v4.1-flash",
+        "provider": "stepfun",
+        "provider_display": "Step Plan",
+        "plan": "Plus (¥99) 忙时",
+        "type": "subscription",
+        "badge": "$14.6/月",
+        "cost": 0.08524,
+        "cost_usd": 0.011757,
+        "confidence": "medium",
+        "data_date": "2026-12-23",
+        "note": "新增12.422亿（2026-12-23 官方）：Step Plan 国内站月度 1600M Credit，DeepSeek V4.1 Flash 独立月上限为总 Credit 的 10% = 160M Credit（与 Step 模型共用余额但该模型上限独立，不跨模型相加）；1M Credit=¥1，开放平台忙时三段价 cached/input/output=¥0.04/2/8/M，标准负载 97%/2.5%/0.5% 混合价 ¥0.1288/M，忙时 2× 扣减（周一至周五 09:00–12:00、14:00–18:00 北京时间，节假日除外）；160M ÷ ¥0.1288/M = 12.422亿/月。全部 Credit 套餐均实行峰谷 2×/1×、无老客豁免；本模型无独立面板实测，按官方绝对 Credit 与价表，置信 medium。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.stepfun.com/",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 36
+      },
+      {
+        "id": "rap-minimaxmplangocnpeak-deepseek-v4.1-flash",
+        "provider": "minimax",
+        "provider_display": "MiniMax Token Plan",
+        "plan": "MiniMax M Plan Go (CN) 忙时",
+        "type": "subscription",
+        "badge": "$7.23/月",
+        "cost": 0.08635,
+        "cost_usd": 0.011911,
+        "confidence": "low",
+        "data_date": "2026-12-13",
+        "note": "新增6.069亿（2026-12-13 社区实测+维护者口径）：M Plan Go 月付¥49 / 年付¥490，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 1/12 = ¥78.1667（约为本档月费 1.60×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），忙时 2×（工作日 09:00–12:00、14:00–18:00 北京时间，节假日除外） → ¥0.1288/M；月 ¥78.1667 ÷ ¥0.1288/M = 6.069亿/月。月付常规价¥49。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.minimaxi.com/subscribe/token-plan",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 37
       },
       {
         "id": "rap-deepseekv41flashpeak-deepseek-v4.1-flash",
@@ -378,7 +803,24 @@
         "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
         "pricing_source": "real-api-pricing",
         "source_url": "https://github.com/Fei-Craft/real-api-pricing",
-        "rank": 13
+        "rank": 38
+      },
+      {
+        "id": "rap-stepfunminicnpeak-deepseek-v4.1-flash",
+        "provider": "stepfun",
+        "provider_display": "Step Plan",
+        "plan": "Mini (老客 ¥49) 忙时",
+        "type": "subscription",
+        "badge": "$7.23/月",
+        "cost": 0.16873,
+        "cost_usd": 0.023273,
+        "confidence": "medium",
+        "data_date": "2026-12-23",
+        "note": "新增3.106亿（2026-12-23 官方）：Step Plan 国内站月度 400M Credit（2026-11-20 停止新购，老客续期保留原价与原额度），DeepSeek V4.1 Flash 独立月上限为总 Credit 的 10% = 40M Credit（与 Step 模型共用余额但该模型上限独立，不跨模型相加）；1M Credit=¥1，开放平台忙时三段价 cached/input/output=¥0.04/2/8/M，标准负载 97%/2.5%/0.5% 混合价 ¥0.1288/M，忙时 2× 扣减（周一至周五 09:00–12:00、14:00–18:00 北京时间，节假日除外）；40M ÷ ¥0.1288/M = 3.106亿/月。全部 Credit 套餐均实行峰谷 2×/1×、无老客豁免；本模型无独立面板实测，按官方绝对 Credit 与价表，置信 medium。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+        "url": "https://platform.stepfun.com/",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 39
       }
     ],
     "stepfun/step-5": [
@@ -2552,6 +2994,81 @@
       "rank": 6
     },
     {
+      "id": "rap-stepfunmaxoldcnoffpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "stepfun",
+      "provider_display": "Step Plan",
+      "plan": "Max (老客 ¥699) 闲时",
+      "plan_raw": "Step Plan Max (老客 ¥699) 闲时",
+      "badge": "$103.12/月",
+      "cost": 0.01204,
+      "cost_usd": 0.00166,
+      "confidence": "medium",
+      "monthly_yi": 621.118,
+      "data_date": "2026-12-23",
+      "note": "新增621.118亿（2026-12-23 官方）：Step Plan 国内站月度 40000M Credit（2026-11-20 停止新购，老客续期保留原价与原额度），DeepSeek V4.1 Flash 独立月上限为总 Credit 的 10% = 4000M Credit（与 Step 模型共用余额但该模型上限独立，不跨模型相加）；1M Credit=¥1，开放平台闲时三段价 cached/input/output=¥0.02/1/4/M，标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M，闲时 1× 扣减（非工作日或工作日非 09:00–12:00 / 14:00–18:00 北京时间）；4000M ÷ ¥0.0644/M = 621.118亿/月。全部 Credit 套餐均实行峰谷 2×/1×、无老客豁免；本模型无独立面板实测，按官方绝对 Credit 与价表，置信 medium。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.stepfun.com/",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 7
+    },
+    {
+      "id": "rap-stepfunmaxcnoffpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "stepfun",
+      "provider_display": "Step Plan",
+      "plan": "Max (¥399) 闲时",
+      "plan_raw": "Step Plan Max (¥399) 闲时",
+      "badge": "$58.86/月",
+      "cost": 0.01374,
+      "cost_usd": 0.001895,
+      "confidence": "medium",
+      "monthly_yi": 310.559,
+      "data_date": "2026-12-23",
+      "note": "新增310.559亿（2026-12-23 官方）：Step Plan 国内站月度 20000M Credit，DeepSeek V4.1 Flash 独立月上限为总 Credit 的 10% = 2000M Credit（与 Step 模型共用余额但该模型上限独立，不跨模型相加）；1M Credit=¥1，开放平台闲时三段价 cached/input/output=¥0.02/1/4/M，标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M，闲时 1× 扣减（非工作日或工作日非 09:00–12:00 / 14:00–18:00 北京时间）；2000M ÷ ¥0.0644/M = 310.559亿/月。全部 Credit 套餐均实行峰谷 2×/1×、无老客豁免；本模型无独立面板实测，按官方绝对 Credit 与价表，置信 medium。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.stepfun.com/",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 8
+    },
+    {
+      "id": "rap-stepfunprocnoffpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "stepfun",
+      "provider_display": "Step Plan",
+      "plan": "Pro (¥199) 闲时",
+      "plan_raw": "Step Plan Pro (¥199) 闲时",
+      "badge": "$29.36/月",
+      "cost": 0.01713,
+      "cost_usd": 0.002363,
+      "confidence": "medium",
+      "monthly_yi": 124.224,
+      "data_date": "2026-12-23",
+      "note": "新增124.224亿（2026-12-23 官方）：Step Plan 国内站月度 8000M Credit，DeepSeek V4.1 Flash 独立月上限为总 Credit 的 10% = 800M Credit（与 Step 模型共用余额但该模型上限独立，不跨模型相加）；1M Credit=¥1，开放平台闲时三段价 cached/input/output=¥0.02/1/4/M，标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M，闲时 1× 扣减（非工作日或工作日非 09:00–12:00 / 14:00–18:00 北京时间）；800M ÷ ¥0.0644/M = 124.224亿/月。全部 Credit 套餐均实行峰谷 2×/1×、无老客豁免；本模型无独立面板实测，按官方绝对 Credit 与价表，置信 medium。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.stepfun.com/",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 9
+    },
+    {
       "id": "rap-devinpro-claude-haiku-5.5",
       "type": "subscription",
       "provider": "devin",
@@ -2574,7 +3091,7 @@
       "target_models": [
         "anthropic/claude-haiku-5.5"
       ],
-      "rank": 7
+      "rank": 10
     },
     {
       "id": "rap-stepfunmaxoldcnoffpeak-step-5",
@@ -2599,7 +3116,7 @@
       "target_models": [
         "stepfun/step-5"
       ],
-      "rank": 8
+      "rank": 11
     },
     {
       "id": "rap-claudemax5x-claude-sonnet-5.5",
@@ -2624,7 +3141,7 @@
       "target_models": [
         "anthropic/claude-sonnet-5.5"
       ],
-      "rank": 9
+      "rank": 12
     },
     {
       "id": "rap-stepfunmaxcnoffpeak-step-5",
@@ -2649,7 +3166,7 @@
       "target_models": [
         "stepfun/step-5"
       ],
-      "rank": 10
+      "rank": 13
     },
     {
       "id": "rap-glmcodingprocnoldoffpeak-glm-5.3-flash",
@@ -2674,7 +3191,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 11
+      "rank": 14
     },
     {
       "id": "rap-opendesigngo-glm-5.3-flash",
@@ -2699,7 +3216,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 12
+      "rank": 15
     },
     {
       "id": "rap-aliyuntokenprocn-deepseek-v4.1-flash",
@@ -2724,7 +3241,7 @@
       "target_models": [
         "deepseek/deepseek-v4.1-flash-1214"
       ],
-      "rank": 13
+      "rank": 16
     },
     {
       "id": "rap-droidmax-glm-5.3-flash",
@@ -2749,7 +3266,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 14
+      "rank": 17
     },
     {
       "id": "rap-claudemax20x-claude-sonnet-5.5",
@@ -2774,7 +3291,7 @@
       "target_models": [
         "anthropic/claude-sonnet-5.5"
       ],
-      "rank": 15
+      "rank": 18
     },
     {
       "id": "rap-ollamapro-deepseek-v4.1-flash",
@@ -2799,7 +3316,7 @@
       "target_models": [
         "deepseek/deepseek-v4.1-flash-1214"
       ],
-      "rank": 16
+      "rank": 19
     },
     {
       "id": "rap-ollamamax-deepseek-v4.1-flash",
@@ -2824,7 +3341,7 @@
       "target_models": [
         "deepseek/deepseek-v4.1-flash-1214"
       ],
-      "rank": 17
+      "rank": 20
     },
     {
       "id": "rap-aliyuntokenstandardcn-deepseek-v4.1-flash",
@@ -2849,7 +3366,32 @@
       "target_models": [
         "deepseek/deepseek-v4.1-flash-1214"
       ],
-      "rank": 18
+      "rank": 21
+    },
+    {
+      "id": "rap-stepfunmaxoldcnpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "stepfun",
+      "provider_display": "Step Plan",
+      "plan": "Max (老客 ¥699) 忙时",
+      "plan_raw": "Step Plan Max (老客 ¥699) 忙时",
+      "badge": "$103.12/月",
+      "cost": 0.02407,
+      "cost_usd": 0.00332,
+      "confidence": "medium",
+      "monthly_yi": 310.559,
+      "data_date": "2026-12-23",
+      "note": "新增310.559亿（2026-12-23 官方）：Step Plan 国内站月度 40000M Credit（2026-11-20 停止新购，老客续期保留原价与原额度），DeepSeek V4.1 Flash 独立月上限为总 Credit 的 10% = 4000M Credit（与 Step 模型共用余额但该模型上限独立，不跨模型相加）；1M Credit=¥1，开放平台忙时三段价 cached/input/output=¥0.04/2/8/M，标准负载 97%/2.5%/0.5% 混合价 ¥0.1288/M，忙时 2× 扣减（周一至周五 09:00–12:00、14:00–18:00 北京时间，节假日除外）；4000M ÷ ¥0.1288/M = 310.559亿/月。全部 Credit 套餐均实行峰谷 2×/1×、无老客豁免；本模型无独立面板实测，按官方绝对 Credit 与价表，置信 medium。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.stepfun.com/",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 22
     },
     {
       "id": "rap-aliyuntokenessentialcn-deepseek-v4.1-flash",
@@ -2874,7 +3416,7 @@
       "target_models": [
         "deepseek/deepseek-v4.1-flash-1214"
       ],
-      "rank": 19
+      "rank": 23
     },
     {
       "id": "rap-stepfunprocnoffpeak-step-5",
@@ -2899,7 +3441,7 @@
       "target_models": [
         "stepfun/step-5"
       ],
-      "rank": 20
+      "rank": 24
     },
     {
       "id": "rap-aliyuntokenlitecn-deepseek-v4.1-flash",
@@ -2924,7 +3466,32 @@
       "target_models": [
         "deepseek/deepseek-v4.1-flash-1214"
       ],
-      "rank": 21
+      "rank": 25
+    },
+    {
+      "id": "rap-stepfunmaxcnpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "stepfun",
+      "provider_display": "Step Plan",
+      "plan": "Max (¥399) 忙时",
+      "plan_raw": "Step Plan Max (¥399) 忙时",
+      "badge": "$58.86/月",
+      "cost": 0.02748,
+      "cost_usd": 0.003791,
+      "confidence": "medium",
+      "monthly_yi": 155.28,
+      "data_date": "2026-12-23",
+      "note": "新增155.28亿（2026-12-23 官方）：Step Plan 国内站月度 20000M Credit，DeepSeek V4.1 Flash 独立月上限为总 Credit 的 10% = 2000M Credit（与 Step 模型共用余额但该模型上限独立，不跨模型相加）；1M Credit=¥1，开放平台忙时三段价 cached/input/output=¥0.04/2/8/M，标准负载 97%/2.5%/0.5% 混合价 ¥0.1288/M，忙时 2× 扣减（周一至周五 09:00–12:00、14:00–18:00 北京时间，节假日除外）；2000M ÷ ¥0.1288/M = 155.28亿/月。全部 Credit 套餐均实行峰谷 2×/1×、无老客豁免；本模型无独立面板实测，按官方绝对 Credit 与价表，置信 medium。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.stepfun.com/",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 26
     },
     {
       "id": "rap-glmcodingprocnoldmid-glm-5.3-flash",
@@ -2949,7 +3516,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 22
+      "rank": 27
     },
     {
       "id": "rap-glmcodingmaxcnoldoffpeak-glm-5.3-flash",
@@ -2974,7 +3541,182 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 23
+      "rank": 28
+    },
+    {
+      "id": "rap-minimaxmplanbuildcnannualoffpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "minimax",
+      "provider_display": "MiniMax Token Plan",
+      "plan": "MiniMax M Plan Build (CN Annual) 闲时",
+      "plan_raw": "MiniMax M Plan Build (CN Annual) 闲时",
+      "badge": "$57.66/月",
+      "cost": 0.0287,
+      "cost_usd": 0.003958,
+      "confidence": "low",
+      "monthly_yi": 145.652,
+      "data_date": "2026-12-13",
+      "note": "新增145.652亿（2026-12-13 社区实测+维护者口径）：M Plan Build 月付¥469 / 年付¥4690，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 12/12 = ¥938（约为本档月费 2.00×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），闲时 1×（工作日 09:00–12:00、14:00–18:00 北京时间之外，节假日除外） → ¥0.0644/M；月 ¥938 ÷ ¥0.0644/M = 145.652亿/月。年付¥4690，月比较费=年费/12；需整年预付，不是按月售价；假设同档年付与月付周池相同，不是一次发放全年 token。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.minimaxi.com/subscribe/token-plan",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 29
+    },
+    {
+      "id": "rap-minimaxmplanscalecnannualoffpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "minimax",
+      "provider_display": "MiniMax Token Plan",
+      "plan": "MiniMax M Plan Scale (CN Annual) 闲时",
+      "plan_raw": "MiniMax M Plan Scale (CN Annual) 闲时",
+      "badge": "$159.69/月",
+      "cost": 0.0289,
+      "cost_usd": 0.003987,
+      "confidence": "low",
+      "monthly_yi": 400.543,
+      "data_date": "2026-12-13",
+      "note": "新增400.543亿（2026-12-13 社区实测+维护者口径）：M Plan Scale 月付¥1299 / 年付¥12990，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 33/12 = ¥2579.5（约为本档月费 1.99×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），闲时 1×（工作日 09:00–12:00、14:00–18:00 北京时间之外，节假日除外） → ¥0.0644/M；月 ¥2579.5 ÷ ¥0.0644/M = 400.543亿/月。年付¥12990，月比较费=年费/12；需整年预付，不是按月售价；假设同档年付与月付周池相同，不是一次发放全年 token。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.minimaxi.com/subscribe/token-plan",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 30
+    },
+    {
+      "id": "rap-minimaxmplanexplorecnannualoffpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "minimax",
+      "provider_display": "MiniMax Token Plan",
+      "plan": "MiniMax M Plan Explore (CN Annual) 闲时",
+      "plan_raw": "MiniMax M Plan Explore (CN Annual) 闲时",
+      "badge": "$14.63/月",
+      "cost": 0.02913,
+      "cost_usd": 0.004018,
+      "confidence": "low",
+      "monthly_yi": 36.413,
+      "data_date": "2026-12-13",
+      "note": "新增36.413亿（2026-12-13 社区实测+维护者口径）：M Plan Explore 月付¥119 / 年付¥1190，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 3/12 = ¥234.5（约为本档月费 1.97×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），闲时 1×（工作日 09:00–12:00、14:00–18:00 北京时间之外，节假日除外） → ¥0.0644/M；月 ¥234.5 ÷ ¥0.0644/M = 36.413亿/月。年付¥1190，月比较费=年费/12；需整年预付，不是按月售价；假设同档年付与月付周池相同，不是一次发放全年 token。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.minimaxi.com/subscribe/token-plan",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 31
+    },
+    {
+      "id": "rap-stepfunprocnpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "stepfun",
+      "provider_display": "Step Plan",
+      "plan": "Pro (¥199) 忙时",
+      "plan_raw": "Step Plan Pro (¥199) 忙时",
+      "badge": "$29.36/月",
+      "cost": 0.03427,
+      "cost_usd": 0.004726,
+      "confidence": "medium",
+      "monthly_yi": 62.112,
+      "data_date": "2026-12-23",
+      "note": "新增62.112亿（2026-12-23 官方）：Step Plan 国内站月度 8000M Credit，DeepSeek V4.1 Flash 独立月上限为总 Credit 的 10% = 800M Credit（与 Step 模型共用余额但该模型上限独立，不跨模型相加）；1M Credit=¥1，开放平台忙时三段价 cached/input/output=¥0.04/2/8/M，标准负载 97%/2.5%/0.5% 混合价 ¥0.1288/M，忙时 2× 扣减（周一至周五 09:00–12:00、14:00–18:00 北京时间，节假日除外）；800M ÷ ¥0.1288/M = 62.112亿/月。全部 Credit 套餐均实行峰谷 2×/1×、无老客豁免；本模型无独立面板实测，按官方绝对 Credit 与价表，置信 medium。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.stepfun.com/",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 32
+    },
+    {
+      "id": "rap-minimaxmplanbuildcnoffpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "minimax",
+      "provider_display": "MiniMax Token Plan",
+      "plan": "MiniMax M Plan Build (CN) 闲时",
+      "plan_raw": "MiniMax M Plan Build (CN) 闲时",
+      "badge": "$69.19/月",
+      "cost": 0.03444,
+      "cost_usd": 0.00475,
+      "confidence": "medium",
+      "monthly_yi": 145.652,
+      "data_date": "2026-12-13",
+      "note": "新增145.652亿（2026-12-13 社区实测+维护者口径）：M Plan Build 月付¥469 / 年付¥4690，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 12/12 = ¥938（约为本档月费 2.00×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），闲时 1×（工作日 09:00–12:00、14:00–18:00 北京时间之外，节假日除外） → ¥0.0644/M；月 ¥938 ÷ ¥0.0644/M = 145.652亿/月。月付常规价¥469。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.minimaxi.com/subscribe/token-plan",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 33
+    },
+    {
+      "id": "rap-minimaxmplanscalecnoffpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "minimax",
+      "provider_display": "MiniMax Token Plan",
+      "plan": "MiniMax M Plan Scale (CN) 闲时",
+      "plan_raw": "MiniMax M Plan Scale (CN) 闲时",
+      "badge": "$191.63/月",
+      "cost": 0.03469,
+      "cost_usd": 0.004784,
+      "confidence": "low",
+      "monthly_yi": 400.543,
+      "data_date": "2026-12-13",
+      "note": "新增400.543亿（2026-12-13 社区实测+维护者口径）：M Plan Scale 月付¥1299 / 年付¥12990，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 33/12 = ¥2579.5（约为本档月费 1.99×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），闲时 1×（工作日 09:00–12:00、14:00–18:00 北京时间之外，节假日除外） → ¥0.0644/M；月 ¥2579.5 ÷ ¥0.0644/M = 400.543亿/月。月付常规价¥1299。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.minimaxi.com/subscribe/token-plan",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 34
+    },
+    {
+      "id": "rap-minimaxmplanexplorecnoffpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "minimax",
+      "provider_display": "MiniMax Token Plan",
+      "plan": "MiniMax M Plan Explore (CN) 闲时",
+      "plan_raw": "MiniMax M Plan Explore (CN) 闲时",
+      "badge": "$17.55/月",
+      "cost": 0.03495,
+      "cost_usd": 0.004821,
+      "confidence": "low",
+      "monthly_yi": 36.413,
+      "data_date": "2026-12-13",
+      "note": "新增36.413亿（2026-12-13 社区实测+维护者口径）：M Plan Explore 月付¥119 / 年付¥1190，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 3/12 = ¥234.5（约为本档月费 1.97×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），闲时 1×（工作日 09:00–12:00、14:00–18:00 北京时间之外，节假日除外） → ¥0.0644/M；月 ¥234.5 ÷ ¥0.0644/M = 36.413亿/月。月付常规价¥119。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.minimaxi.com/subscribe/token-plan",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 35
     },
     {
       "id": "rap-stepfunmaxoldcnpeak-step-5",
@@ -2999,7 +3741,32 @@
       "target_models": [
         "stepfun/step-5"
       ],
-      "rank": 24
+      "rank": 36
+    },
+    {
+      "id": "rap-minimaxmplangocnannualoffpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "minimax",
+      "provider_display": "MiniMax Token Plan",
+      "plan": "MiniMax M Plan Go (CN Annual) 闲时",
+      "plan_raw": "MiniMax M Plan Go (CN Annual) 闲时",
+      "badge": "$6.02/月",
+      "cost": 0.03598,
+      "cost_usd": 0.004963,
+      "confidence": "low",
+      "monthly_yi": 12.138,
+      "data_date": "2026-12-13",
+      "note": "新增12.138亿（2026-12-13 社区实测+维护者口径）：M Plan Go 月付¥49 / 年付¥490，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 1/12 = ¥78.1667（约为本档月费 1.60×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），闲时 1×（工作日 09:00–12:00、14:00–18:00 北京时间之外，节假日除外） → ¥0.0644/M；月 ¥78.1667 ÷ ¥0.0644/M = 12.138亿/月。年付¥490，月比较费=年费/12；需整年预付，不是按月售价；假设同档年付与月付周池相同，不是一次发放全年 token。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.minimaxi.com/subscribe/token-plan",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 37
     },
     {
       "id": "rap-commandcodegoat-glm-5.3-flash",
@@ -3024,7 +3791,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 25
+      "rank": 38
     },
     {
       "id": "rap-claudepro-claude-sonnet-5.5",
@@ -3049,7 +3816,7 @@
       "target_models": [
         "anthropic/claude-sonnet-5.5"
       ],
-      "rank": 26
+      "rank": 39
     },
     {
       "id": "rap-glmcodingmaxcnoldmid-glm-5.3-flash",
@@ -3074,7 +3841,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 27
+      "rank": 40
     },
     {
       "id": "rap-claudemax5x-claude-opus-5.5",
@@ -3099,7 +3866,7 @@
       "target_models": [
         "anthropic/claude-opus-5.5"
       ],
-      "rank": 28
+      "rank": 41
     },
     {
       "id": "rap-stepfunmaxcnpeak-step-5",
@@ -3124,7 +3891,7 @@
       "target_models": [
         "stepfun/step-5"
       ],
-      "rank": 29
+      "rank": 42
     },
     {
       "id": "rap-glmcodinglitecnoldoffpeak-glm-5.3-flash",
@@ -3149,7 +3916,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 30
+      "rank": 43
     },
     {
       "id": "rap-glmcodingprocnoldpeak-glm-5.3-flash",
@@ -3174,7 +3941,32 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 31
+      "rank": 44
+    },
+    {
+      "id": "rap-stepfunpluscnoffpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "stepfun",
+      "provider_display": "Step Plan",
+      "plan": "Plus (¥99) 闲时",
+      "plan_raw": "Step Plan Plus (¥99) 闲时",
+      "badge": "$14.6/月",
+      "cost": 0.04262,
+      "cost_usd": 0.005878,
+      "confidence": "medium",
+      "monthly_yi": 24.845,
+      "data_date": "2026-12-23",
+      "note": "新增24.845亿（2026-12-23 官方）：Step Plan 国内站月度 1600M Credit，DeepSeek V4.1 Flash 独立月上限为总 Credit 的 10% = 160M Credit（与 Step 模型共用余额但该模型上限独立，不跨模型相加）；1M Credit=¥1，开放平台闲时三段价 cached/input/output=¥0.02/1/4/M，标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M，闲时 1× 扣减（非工作日或工作日非 09:00–12:00 / 14:00–18:00 北京时间）；160M ÷ ¥0.0644/M = 24.845亿/月。全部 Credit 套餐均实行峰谷 2×/1×、无老客豁免；本模型无独立面板实测，按官方绝对 Credit 与价表，置信 medium。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.stepfun.com/",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 45
     },
     {
       "id": "rap-opencodego-glm-5.3-flash",
@@ -3199,7 +3991,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 32
+      "rank": 46
     },
     {
       "id": "rap-droidmax-deepseek-v4.1-flash",
@@ -3224,7 +4016,32 @@
       "target_models": [
         "deepseek/deepseek-v4.1-flash-1214"
       ],
-      "rank": 33
+      "rank": 47
+    },
+    {
+      "id": "rap-minimaxmplangocnoffpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "minimax",
+      "provider_display": "MiniMax Token Plan",
+      "plan": "MiniMax M Plan Go (CN) 闲时",
+      "plan_raw": "MiniMax M Plan Go (CN) 闲时",
+      "badge": "$7.23/月",
+      "cost": 0.04318,
+      "cost_usd": 0.005955,
+      "confidence": "low",
+      "monthly_yi": 12.138,
+      "data_date": "2026-12-13",
+      "note": "新增12.138亿（2026-12-13 社区实测+维护者口径）：M Plan Go 月付¥49 / 年付¥490，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 1/12 = ¥78.1667（约为本档月费 1.60×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），闲时 1×（工作日 09:00–12:00、14:00–18:00 北京时间之外，节假日除外） → ¥0.0644/M；月 ¥78.1667 ÷ ¥0.0644/M = 12.138亿/月。月付常规价¥49。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.minimaxi.com/subscribe/token-plan",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 48
     },
     {
       "id": "rap-claudemax20x-claude-opus-5.5",
@@ -3249,7 +4066,7 @@
       "target_models": [
         "anthropic/claude-opus-5.5"
       ],
-      "rank": 34
+      "rank": 49
     },
     {
       "id": "rap-claudepro-claude-opus-5.5",
@@ -3274,7 +4091,7 @@
       "target_models": [
         "anthropic/claude-opus-5.5"
       ],
-      "rank": 35
+      "rank": 50
     },
     {
       "id": "rap-stepfunprocnpeak-step-5",
@@ -3299,7 +4116,7 @@
       "target_models": [
         "stepfun/step-5"
       ],
-      "rank": 36
+      "rank": 51
     },
     {
       "id": "rap-commandcodegoat-claude-haiku-5.5",
@@ -3324,7 +4141,7 @@
       "target_models": [
         "anthropic/claude-haiku-5.5"
       ],
-      "rank": 37
+      "rank": 52
     },
     {
       "id": "rap-glmcodinglitecnoldmid-glm-5.3-flash",
@@ -3349,7 +4166,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 38
+      "rank": 53
     },
     {
       "id": "rap-glmcodingmaxcnoldpeak-glm-5.3-flash",
@@ -3374,7 +4191,82 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 39
+      "rank": 54
+    },
+    {
+      "id": "rap-minimaxmplanbuildcnannualpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "minimax",
+      "provider_display": "MiniMax Token Plan",
+      "plan": "MiniMax M Plan Build (CN Annual) 忙时",
+      "plan_raw": "MiniMax M Plan Build (CN Annual) 忙时",
+      "badge": "$57.66/月",
+      "cost": 0.0574,
+      "cost_usd": 0.007917,
+      "confidence": "low",
+      "monthly_yi": 72.826,
+      "data_date": "2026-12-13",
+      "note": "新增72.826亿（2026-12-13 社区实测+维护者口径）：M Plan Build 月付¥469 / 年付¥4690，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 12/12 = ¥938（约为本档月费 2.00×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），忙时 2×（工作日 09:00–12:00、14:00–18:00 北京时间，节假日除外） → ¥0.1288/M；月 ¥938 ÷ ¥0.1288/M = 72.826亿/月。年付¥4690，月比较费=年费/12；需整年预付，不是按月售价；假设同档年付与月付周池相同，不是一次发放全年 token。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.minimaxi.com/subscribe/token-plan",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 55
+    },
+    {
+      "id": "rap-minimaxmplanscalecnannualpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "minimax",
+      "provider_display": "MiniMax Token Plan",
+      "plan": "MiniMax M Plan Scale (CN Annual) 忙时",
+      "plan_raw": "MiniMax M Plan Scale (CN Annual) 忙时",
+      "badge": "$159.69/月",
+      "cost": 0.05781,
+      "cost_usd": 0.007974,
+      "confidence": "low",
+      "monthly_yi": 200.272,
+      "data_date": "2026-12-13",
+      "note": "新增200.272亿（2026-12-13 社区实测+维护者口径）：M Plan Scale 月付¥1299 / 年付¥12990，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 33/12 = ¥2579.5（约为本档月费 1.99×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），忙时 2×（工作日 09:00–12:00、14:00–18:00 北京时间，节假日除外） → ¥0.1288/M；月 ¥2579.5 ÷ ¥0.1288/M = 200.272亿/月。年付¥12990，月比较费=年费/12；需整年预付，不是按月售价；假设同档年付与月付周池相同，不是一次发放全年 token。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.minimaxi.com/subscribe/token-plan",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 56
+    },
+    {
+      "id": "rap-minimaxmplanexplorecnannualpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "minimax",
+      "provider_display": "MiniMax Token Plan",
+      "plan": "MiniMax M Plan Explore (CN Annual) 忙时",
+      "plan_raw": "MiniMax M Plan Explore (CN Annual) 忙时",
+      "badge": "$14.63/月",
+      "cost": 0.05825,
+      "cost_usd": 0.008035,
+      "confidence": "low",
+      "monthly_yi": 18.207,
+      "data_date": "2026-12-13",
+      "note": "新增18.207亿（2026-12-13 社区实测+维护者口径）：M Plan Explore 月付¥119 / 年付¥1190，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 3/12 = ¥234.5（约为本档月费 1.97×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），忙时 2×（工作日 09:00–12:00、14:00–18:00 北京时间，节假日除外） → ¥0.1288/M；月 ¥234.5 ÷ ¥0.1288/M = 18.207亿/月。年付¥1190，月比较费=年费/12；需整年预付，不是按月售价；假设同档年付与月付周池相同，不是一次发放全年 token。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.minimaxi.com/subscribe/token-plan",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 57
     },
     {
       "id": "rap-googleaiultra20xus-gemini-4-neon",
@@ -3399,7 +4291,7 @@
       "target_models": [
         "google/gemini-4-neon"
       ],
-      "rank": 40
+      "rank": 58
     },
     {
       "id": "rap-stepfunpluscnoffpeak-step-5",
@@ -3424,7 +4316,7 @@
       "target_models": [
         "stepfun/step-5"
       ],
-      "rank": 41
+      "rank": 59
     },
     {
       "id": "rap-glmcodingmaxcnnewoffpeak-glm-5.3-flash",
@@ -3449,7 +4341,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 42
+      "rank": 60
     },
     {
       "id": "rap-commandcodegoat-mimo-v2.6-pro",
@@ -3474,7 +4366,82 @@
       "target_models": [
         "xiaomi/mimo-v2.6-pro"
       ],
-      "rank": 43
+      "rank": 61
+    },
+    {
+      "id": "rap-minimaxmplanbuildcnpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "minimax",
+      "provider_display": "MiniMax Token Plan",
+      "plan": "MiniMax M Plan Build (CN) 忙时",
+      "plan_raw": "MiniMax M Plan Build (CN) 忙时",
+      "badge": "$69.19/月",
+      "cost": 0.06888,
+      "cost_usd": 0.0095,
+      "confidence": "medium",
+      "monthly_yi": 72.826,
+      "data_date": "2026-12-13",
+      "note": "新增72.826亿（2026-12-13 社区实测+维护者口径）：M Plan Build 月付¥469 / 年付¥4690，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 12/12 = ¥938（约为本档月费 2.00×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），忙时 2×（工作日 09:00–12:00、14:00–18:00 北京时间，节假日除外） → ¥0.1288/M；月 ¥938 ÷ ¥0.1288/M = 72.826亿/月。月付常规价¥469。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.minimaxi.com/subscribe/token-plan",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 62
+    },
+    {
+      "id": "rap-minimaxmplanscalecnpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "minimax",
+      "provider_display": "MiniMax Token Plan",
+      "plan": "MiniMax M Plan Scale (CN) 忙时",
+      "plan_raw": "MiniMax M Plan Scale (CN) 忙时",
+      "badge": "$191.63/月",
+      "cost": 0.06937,
+      "cost_usd": 0.009568,
+      "confidence": "low",
+      "monthly_yi": 200.272,
+      "data_date": "2026-12-13",
+      "note": "新增200.272亿（2026-12-13 社区实测+维护者口径）：M Plan Scale 月付¥1299 / 年付¥12990，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 33/12 = ¥2579.5（约为本档月费 1.99×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），忙时 2×（工作日 09:00–12:00、14:00–18:00 北京时间，节假日除外） → ¥0.1288/M；月 ¥2579.5 ÷ ¥0.1288/M = 200.272亿/月。月付常规价¥1299。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.minimaxi.com/subscribe/token-plan",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 63
+    },
+    {
+      "id": "rap-minimaxmplanexplorecnpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "minimax",
+      "provider_display": "MiniMax Token Plan",
+      "plan": "MiniMax M Plan Explore (CN) 忙时",
+      "plan_raw": "MiniMax M Plan Explore (CN) 忙时",
+      "badge": "$17.55/月",
+      "cost": 0.0699,
+      "cost_usd": 0.009642,
+      "confidence": "low",
+      "monthly_yi": 18.207,
+      "data_date": "2026-12-13",
+      "note": "新增18.207亿（2026-12-13 社区实测+维护者口径）：M Plan Explore 月付¥119 / 年付¥1190，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 3/12 = ¥234.5（约为本档月费 1.97×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），忙时 2×（工作日 09:00–12:00、14:00–18:00 北京时间，节假日除外） → ¥0.1288/M；月 ¥234.5 ÷ ¥0.1288/M = 18.207亿/月。月付常规价¥119。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.minimaxi.com/subscribe/token-plan",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 64
     },
     {
       "id": "rap-deepseekv41flashoffpeak-deepseek-v4.1-flash",
@@ -3499,7 +4466,7 @@
       "target_models": [
         "deepseek/deepseek-v4.1-flash-1214"
       ],
-      "rank": 44
+      "rank": 65
     },
     {
       "id": "rap-opencodego-claude-haiku-5.5",
@@ -3524,7 +4491,7 @@
       "target_models": [
         "anthropic/claude-haiku-5.5"
       ],
-      "rank": 45
+      "rank": 66
     },
     {
       "id": "rap-claudeteam-claude-opus-5.5",
@@ -3549,7 +4516,32 @@
       "target_models": [
         "anthropic/claude-opus-5.5"
       ],
-      "rank": 46
+      "rank": 67
+    },
+    {
+      "id": "rap-minimaxmplangocnannualpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "minimax",
+      "provider_display": "MiniMax Token Plan",
+      "plan": "MiniMax M Plan Go (CN Annual) 忙时",
+      "plan_raw": "MiniMax M Plan Go (CN Annual) 忙时",
+      "badge": "$6.02/月",
+      "cost": 0.07196,
+      "cost_usd": 0.009925,
+      "confidence": "low",
+      "monthly_yi": 6.069,
+      "data_date": "2026-12-13",
+      "note": "新增6.069亿（2026-12-13 社区实测+维护者口径）：M Plan Go 月付¥49 / 年付¥490，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 1/12 = ¥78.1667（约为本档月费 1.60×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），忙时 2×（工作日 09:00–12:00、14:00–18:00 北京时间，节假日除外） → ¥0.1288/M；月 ¥78.1667 ÷ ¥0.1288/M = 6.069亿/月。年付¥490，月比较费=年费/12；需整年预付，不是按月售价；假设同档年付与月付周池相同，不是一次发放全年 token。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.minimaxi.com/subscribe/token-plan",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 68
     },
     {
       "id": "iteracompute-api-deepseek-deepseek-v4.1-flash",
@@ -3572,7 +4564,7 @@
       "target_models": [
         "deepseek/deepseek-v4.1-flash-1214"
       ],
-      "rank": 47
+      "rank": 69
     },
     {
       "id": "rap-glmcodingprocnnewoffpeak-glm-5.3-flash",
@@ -3597,7 +4589,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 48
+      "rank": 70
     },
     {
       "id": "rap-glmcodinglitecnoldpeak-glm-5.3-flash",
@@ -3622,7 +4614,57 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 49
+      "rank": 71
+    },
+    {
+      "id": "rap-stepfunminicnoffpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "stepfun",
+      "provider_display": "Step Plan",
+      "plan": "Mini (老客 ¥49) 闲时",
+      "plan_raw": "Step Plan Mini (老客 ¥49) 闲时",
+      "badge": "$7.23/月",
+      "cost": 0.08438,
+      "cost_usd": 0.011638,
+      "confidence": "medium",
+      "monthly_yi": 6.211,
+      "data_date": "2026-12-23",
+      "note": "新增6.211亿（2026-12-23 官方）：Step Plan 国内站月度 400M Credit（2026-11-20 停止新购，老客续期保留原价与原额度），DeepSeek V4.1 Flash 独立月上限为总 Credit 的 10% = 40M Credit（与 Step 模型共用余额但该模型上限独立，不跨模型相加）；1M Credit=¥1，开放平台闲时三段价 cached/input/output=¥0.02/1/4/M，标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M，闲时 1× 扣减（非工作日或工作日非 09:00–12:00 / 14:00–18:00 北京时间）；40M ÷ ¥0.0644/M = 6.211亿/月。全部 Credit 套餐均实行峰谷 2×/1×、无老客豁免；本模型无独立面板实测，按官方绝对 Credit 与价表，置信 medium。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.stepfun.com/",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 72
+    },
+    {
+      "id": "rap-stepfunpluscnpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "stepfun",
+      "provider_display": "Step Plan",
+      "plan": "Plus (¥99) 忙时",
+      "plan_raw": "Step Plan Plus (¥99) 忙时",
+      "badge": "$14.6/月",
+      "cost": 0.08524,
+      "cost_usd": 0.011757,
+      "confidence": "medium",
+      "monthly_yi": 12.422,
+      "data_date": "2026-12-23",
+      "note": "新增12.422亿（2026-12-23 官方）：Step Plan 国内站月度 1600M Credit，DeepSeek V4.1 Flash 独立月上限为总 Credit 的 10% = 160M Credit（与 Step 模型共用余额但该模型上限独立，不跨模型相加）；1M Credit=¥1，开放平台忙时三段价 cached/input/output=¥0.04/2/8/M，标准负载 97%/2.5%/0.5% 混合价 ¥0.1288/M，忙时 2× 扣减（周一至周五 09:00–12:00、14:00–18:00 北京时间，节假日除外）；160M ÷ ¥0.1288/M = 12.422亿/月。全部 Credit 套餐均实行峰谷 2×/1×、无老客豁免；本模型无独立面板实测，按官方绝对 Credit 与价表，置信 medium。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.stepfun.com/",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 73
     },
     {
       "id": "rap-ollamapro-glm-5.3-flash",
@@ -3647,7 +4689,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 50
+      "rank": 74
     },
     {
       "id": "rap-ollamamax-glm-5.3-flash",
@@ -3672,7 +4714,32 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 51
+      "rank": 75
+    },
+    {
+      "id": "rap-minimaxmplangocnpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "minimax",
+      "provider_display": "MiniMax Token Plan",
+      "plan": "MiniMax M Plan Go (CN) 忙时",
+      "plan_raw": "MiniMax M Plan Go (CN) 忙时",
+      "badge": "$7.23/月",
+      "cost": 0.08635,
+      "cost_usd": 0.011911,
+      "confidence": "low",
+      "monthly_yi": 6.069,
+      "data_date": "2026-12-13",
+      "note": "新增6.069亿（2026-12-13 社区实测+维护者口径）：M Plan Go 月付¥49 / 年付¥490，官方相对用量 Go 1×/Explore 3×/Build 12×/Scale 33×；按 Build ¥469 档周额≈月费一半（¥234.5，4周=2×月费，实测约¥226.5）折算本档月 API-worth：Build 锚月 worth ¥938（¥469×0.5×4周）× 1/12 = ¥78.1667（约为本档月费 1.60×）；M Plan 按 API 标价扣减，DeepSeek V4.1 Flash（1214）四档均支持，Go/Explore/Build 该模型只耗周额度、无 5h 限额，Scale 全模型仅周额度；÷ DeepSeek 标准负载 97%/2.5%/0.5% 混合价 ¥0.0644/M（cached/input/output=¥0.02/¥1/¥4），忙时 2×（工作日 09:00–12:00、14:00–18:00 北京时间，节假日除外） → ¥0.1288/M；月 ¥78.1667 ÷ ¥0.1288/M = 6.069亿/月。月付常规价¥49。旧 M3.1 反推锚（Go 月 worth ¥292.96）与本次实测冲突不采用；既有 M3.1 六行不改。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.minimaxi.com/subscribe/token-plan",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 76
     },
     {
       "id": "rap-glmcodingmaxcnnewmid-glm-5.3-flash",
@@ -3697,7 +4764,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 52
+      "rank": 77
     },
     {
       "id": "rap-opencodego-hy4",
@@ -3722,7 +4789,7 @@
       "target_models": [
         "tencent/hy4"
       ],
-      "rank": 53
+      "rank": 78
     },
     {
       "id": "rap-opendesigngo-mimo-v2.6-pro",
@@ -3747,7 +4814,7 @@
       "target_models": [
         "xiaomi/mimo-v2.6-pro"
       ],
-      "rank": 54
+      "rank": 79
     },
     {
       "id": "rap-opencodego-mimo-v2.6-pro",
@@ -3772,7 +4839,7 @@
       "target_models": [
         "xiaomi/mimo-v2.6-pro"
       ],
-      "rank": 55
+      "rank": 80
     },
     {
       "id": "rap-mimotokenmaxnight-mimo-v2.6-pro",
@@ -3797,7 +4864,7 @@
       "target_models": [
         "xiaomi/mimo-v2.6-pro"
       ],
-      "rank": 56
+      "rank": 81
     },
     {
       "id": "iteracompute-api-anthropic-claude-haiku-5.5",
@@ -3820,7 +4887,7 @@
       "target_models": [
         "anthropic/claude-haiku-5.5"
       ],
-      "rank": 57
+      "rank": 82
     },
     {
       "id": "rap-mimotokenpronight-mimo-v2.6-pro",
@@ -3845,7 +4912,7 @@
       "target_models": [
         "xiaomi/mimo-v2.6-pro"
       ],
-      "rank": 58
+      "rank": 83
     },
     {
       "id": "rap-glmcodinglitecnnewoffpeak-glm-5.3-flash",
@@ -3870,7 +4937,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 59
+      "rank": 84
     },
     {
       "id": "rap-glmcodingprocnnewmid-glm-5.3-flash",
@@ -3895,7 +4962,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 60
+      "rank": 85
     },
     {
       "id": "rap-mimotokenstandardnight-mimo-v2.6-pro",
@@ -3920,7 +4987,7 @@
       "target_models": [
         "xiaomi/mimo-v2.6-pro"
       ],
-      "rank": 61
+      "rank": 86
     },
     {
       "id": "rap-mimotokenlitenight-mimo-v2.6-pro",
@@ -3945,7 +5012,7 @@
       "target_models": [
         "xiaomi/mimo-v2.6-pro"
       ],
-      "rank": 62
+      "rank": 87
     },
     {
       "id": "rap-mimotokenmaxday-mimo-v2.6-pro",
@@ -3970,7 +5037,7 @@
       "target_models": [
         "xiaomi/mimo-v2.6-pro"
       ],
-      "rank": 63
+      "rank": 88
     },
     {
       "id": "rap-googleaiultra5xus-gemini-4-neon",
@@ -3995,7 +5062,7 @@
       "target_models": [
         "google/gemini-4-neon"
       ],
-      "rank": 64
+      "rank": 89
     },
     {
       "id": "rap-mimotokenproday-mimo-v2.6-pro",
@@ -4020,7 +5087,7 @@
       "target_models": [
         "xiaomi/mimo-v2.6-pro"
       ],
-      "rank": 65
+      "rank": 90
     },
     {
       "id": "rap-stepfunminicnoffpeak-step-5",
@@ -4045,7 +5112,7 @@
       "target_models": [
         "stepfun/step-5"
       ],
-      "rank": 66
+      "rank": 91
     },
     {
       "id": "rap-stepfunpluscnpeak-step-5",
@@ -4070,7 +5137,7 @@
       "target_models": [
         "stepfun/step-5"
       ],
-      "rank": 67
+      "rank": 92
     },
     {
       "id": "rap-glmcodingmaxcnnewpeak-glm-5.3-flash",
@@ -4095,7 +5162,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 68
+      "rank": 93
     },
     {
       "id": "rap-glmcodinglitecnnewmid-glm-5.3-flash",
@@ -4120,7 +5187,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 69
+      "rank": 94
     },
     {
       "id": "rap-mimov26proapi-mimo-v2.6-pro",
@@ -4145,7 +5212,7 @@
       "target_models": [
         "xiaomi/mimo-v2.6-pro"
       ],
-      "rank": 70
+      "rank": 95
     },
     {
       "id": "rap-mimotokenstandardday-mimo-v2.6-pro",
@@ -4170,7 +5237,7 @@
       "target_models": [
         "xiaomi/mimo-v2.6-pro"
       ],
-      "rank": 71
+      "rank": 96
     },
     {
       "id": "rap-mimotokenliteday-mimo-v2.6-pro",
@@ -4195,7 +5262,7 @@
       "target_models": [
         "xiaomi/mimo-v2.6-pro"
       ],
-      "rank": 72
+      "rank": 97
     },
     {
       "id": "rap-deepseekv41flashpeak-deepseek-v4.1-flash",
@@ -4220,7 +5287,7 @@
       "target_models": [
         "deepseek/deepseek-v4.1-flash-1214"
       ],
-      "rank": 73
+      "rank": 98
     },
     {
       "id": "rap-aliyuntokenprocn-qwen4-max",
@@ -4245,7 +5312,7 @@
       "target_models": [
         "qwen/qwen4-max"
       ],
-      "rank": 74
+      "rank": 99
     },
     {
       "id": "rap-commandcodegoat-inkling-2-small",
@@ -4270,7 +5337,7 @@
       "target_models": [
         "thinkingmachines/inkling-2-small"
       ],
-      "rank": 75
+      "rank": 100
     },
     {
       "id": "rap-glmcodingprocnnewpeak-glm-5.3-flash",
@@ -4295,7 +5362,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 76
+      "rank": 101
     },
     {
       "id": "rap-anthropichaiku55api-claude-haiku-5.5",
@@ -4320,7 +5387,7 @@
       "target_models": [
         "anthropic/claude-haiku-5.5"
       ],
-      "rank": 77
+      "rank": 102
     },
     {
       "id": "rap-googleaiprous-gemini-4-neon",
@@ -4345,7 +5412,7 @@
       "target_models": [
         "google/gemini-4-neon"
       ],
-      "rank": 78
+      "rank": 103
     },
     {
       "id": "rap-aliyuntokenstandardcn-qwen4-max",
@@ -4370,7 +5437,7 @@
       "target_models": [
         "qwen/qwen4-max"
       ],
-      "rank": 79
+      "rank": 104
     },
     {
       "id": "rap-aliyuntokenessentialcn-qwen4-max",
@@ -4395,7 +5462,32 @@
       "target_models": [
         "qwen/qwen4-max"
       ],
-      "rank": 80
+      "rank": 105
+    },
+    {
+      "id": "rap-stepfunminicnpeak-deepseek-v4.1-flash",
+      "type": "subscription",
+      "provider": "stepfun",
+      "provider_display": "Step Plan",
+      "plan": "Mini (老客 ¥49) 忙时",
+      "plan_raw": "Step Plan Mini (老客 ¥49) 忙时",
+      "badge": "$7.23/月",
+      "cost": 0.16873,
+      "cost_usd": 0.023273,
+      "confidence": "medium",
+      "monthly_yi": 3.106,
+      "data_date": "2026-12-23",
+      "note": "新增3.106亿（2026-12-23 官方）：Step Plan 国内站月度 400M Credit（2026-11-20 停止新购，老客续期保留原价与原额度），DeepSeek V4.1 Flash 独立月上限为总 Credit 的 10% = 40M Credit（与 Step 模型共用余额但该模型上限独立，不跨模型相加）；1M Credit=¥1，开放平台忙时三段价 cached/input/output=¥0.04/2/8/M，标准负载 97%/2.5%/0.5% 混合价 ¥0.1288/M，忙时 2× 扣减（周一至周五 09:00–12:00、14:00–18:00 北京时间，节假日除外）；40M ÷ ¥0.1288/M = 3.106亿/月。全部 Credit 套餐均实行峰谷 2×/1×、无老客豁免；本模型无独立面板实测，按官方绝对 Credit 与价表，置信 medium。证据：deepseek-v41-flash-minimax-m-plan-step-plan-2026-12-24.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "url": "https://platform.stepfun.com/",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "deepseek-v4.1-flash"
+      },
+      "target_models": [
+        "deepseek/deepseek-v4.1-flash-1214"
+      ],
+      "rank": 106
     },
     {
       "id": "iteracompute-api-z-ai-glm-5.3-flash",
@@ -4418,7 +5510,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 81
+      "rank": 107
     },
     {
       "id": "rap-aliyuntokenlitecn-qwen4-max",
@@ -4443,7 +5535,7 @@
       "target_models": [
         "qwen/qwen4-max"
       ],
-      "rank": 82
+      "rank": 108
     },
     {
       "id": "rap-glmcodinglitecnnewpeak-glm-5.3-flash",
@@ -4468,7 +5560,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 83
+      "rank": 109
     },
     {
       "id": "rap-kimiallegrettocn-kimi-k3.1-pro",
@@ -4493,7 +5585,7 @@
       "target_models": [
         "moonshotai/kimi-k3.1-pro"
       ],
-      "rank": 84
+      "rank": 110
     },
     {
       "id": "rap-devinpro-claude-sonnet-5.5",
@@ -4518,7 +5610,7 @@
       "target_models": [
         "anthropic/claude-sonnet-5.5"
       ],
-      "rank": 85
+      "rank": 111
     },
     {
       "id": "rap-stepfunminicnpeak-step-5",
@@ -4543,7 +5635,7 @@
       "target_models": [
         "stepfun/step-5"
       ],
-      "rank": 86
+      "rank": 112
     },
     {
       "id": "rap-commandcodegoat-ergo-1.0",
@@ -4568,7 +5660,7 @@
       "target_models": [
         "amazon/ergo-1.0"
       ],
-      "rank": 87
+      "rank": 113
     },
     {
       "id": "rap-commandcodegoat-hy4",
@@ -4593,7 +5685,7 @@
       "target_models": [
         "tencent/hy4"
       ],
-      "rank": 88
+      "rank": 114
     },
     {
       "id": "rap-droidmax-claude-sonnet-5.5",
@@ -4618,7 +5710,7 @@
       "target_models": [
         "anthropic/claude-sonnet-5.5"
       ],
-      "rank": 89
+      "rank": 115
     },
     {
       "id": "rap-droidmax-grok-4.7",
@@ -4643,7 +5735,7 @@
       "target_models": [
         "x-ai/grok-4.7"
       ],
-      "rank": 90
+      "rank": 116
     },
     {
       "id": "rap-commandcodegoat-minimax-m4",
@@ -4668,7 +5760,7 @@
       "target_models": [
         "minimax/minimax-m4"
       ],
-      "rank": 91
+      "rank": 117
     },
     {
       "id": "rap-supergrokplus-grok-4.7",
@@ -4693,7 +5785,7 @@
       "target_models": [
         "x-ai/grok-4.7"
       ],
-      "rank": 92
+      "rank": 118
     },
     {
       "id": "rap-opencodego-kimi-k3.1-pro",
@@ -4718,7 +5810,7 @@
       "target_models": [
         "moonshotai/kimi-k3.1-pro"
       ],
-      "rank": 93
+      "rank": 119
     },
     {
       "id": "rap-devinmax-claude-sonnet-5.5",
@@ -4743,7 +5835,7 @@
       "target_models": [
         "anthropic/claude-sonnet-5.5"
       ],
-      "rank": 94
+      "rank": 120
     },
     {
       "id": "rap-supergrok-grok-4.7",
@@ -4768,7 +5860,7 @@
       "target_models": [
         "x-ai/grok-4.7"
       ],
-      "rank": 95
+      "rank": 121
     },
     {
       "id": "rap-supergrokheavy-grok-4.7",
@@ -4793,7 +5885,7 @@
       "target_models": [
         "x-ai/grok-4.7"
       ],
-      "rank": 96
+      "rank": 122
     },
     {
       "id": "rap-opencodego-minimax-m4",
@@ -4818,7 +5910,7 @@
       "target_models": [
         "minimax/minimax-m4"
       ],
-      "rank": 97
+      "rank": 123
     },
     {
       "id": "rap-devinmax-gemini-4-carbon",
@@ -4843,7 +5935,7 @@
       "target_models": [
         "google/gemini-4-carbon"
       ],
-      "rank": 98
+      "rank": 124
     },
     {
       "id": "rap-commandcodegoat-step-5",
@@ -4868,7 +5960,7 @@
       "target_models": [
         "stepfun/step-5"
       ],
-      "rank": 99
+      "rank": 125
     },
     {
       "id": "rap-devinpro-claude-opus-5.5",
@@ -4893,7 +5985,7 @@
       "target_models": [
         "anthropic/claude-opus-5.5"
       ],
-      "rank": 100
+      "rank": 126
     },
     {
       "id": "iteracompute-api-minimax-minimax-m4",
@@ -4916,7 +6008,7 @@
       "target_models": [
         "minimax/minimax-m4"
       ],
-      "rank": 101
+      "rank": 127
     },
     {
       "id": "rap-droidmax-claude-opus-5.5",
@@ -4941,7 +6033,7 @@
       "target_models": [
         "anthropic/claude-opus-5.5"
       ],
-      "rank": 102
+      "rank": 128
     },
     {
       "id": "iteracompute-api-openai-gpt-6.1-terra",
@@ -4964,7 +6056,7 @@
       "target_models": [
         "openai/gpt-6.1-terra"
       ],
-      "rank": 103
+      "rank": 129
     },
     {
       "id": "rap-opencodego-qwen4-max",
@@ -4989,7 +6081,7 @@
       "target_models": [
         "qwen/qwen4-max"
       ],
-      "rank": 104
+      "rank": 130
     },
     {
       "id": "rap-commandcodegoat-qwen4-max",
@@ -5014,7 +6106,7 @@
       "target_models": [
         "qwen/qwen4-max"
       ],
-      "rank": 105
+      "rank": 131
     },
     {
       "id": "rap-opencodego-step-5",
@@ -5039,7 +6131,7 @@
       "target_models": [
         "stepfun/step-5"
       ],
-      "rank": 106
+      "rank": 132
     },
     {
       "id": "rap-droidpro-claude-opus-5.5",
@@ -5064,7 +6156,7 @@
       "target_models": [
         "anthropic/claude-opus-5.5"
       ],
-      "rank": 107
+      "rank": 133
     },
     {
       "id": "rap-devinmax-gemini-4-neon",
@@ -5089,7 +6181,7 @@
       "target_models": [
         "google/gemini-4-neon"
       ],
-      "rank": 108
+      "rank": 134
     },
     {
       "id": "rap-devinpro-muse-wonder",
@@ -5114,7 +6206,7 @@
       "target_models": [
         "meta/muse-wonder"
       ],
-      "rank": 109
+      "rank": 135
     },
     {
       "id": "rap-devinpro-gemini-4-neon",
@@ -5139,7 +6231,7 @@
       "target_models": [
         "google/gemini-4-neon"
       ],
-      "rank": 110
+      "rank": 136
     },
     {
       "id": "rap-devinmax-claude-opus-5.5",
@@ -5164,7 +6256,7 @@
       "target_models": [
         "anthropic/claude-opus-5.5"
       ],
-      "rank": 111
+      "rank": 137
     },
     {
       "id": "iteracompute-api-qwen-qwen4-max",
@@ -5187,7 +6279,7 @@
       "target_models": [
         "qwen/qwen4-max"
       ],
-      "rank": 112
+      "rank": 138
     },
     {
       "id": "iteracompute-api-google-gemini-4-hydrogen",
@@ -5210,7 +6302,7 @@
       "target_models": [
         "google/gemini-4-hydrogen"
       ],
-      "rank": 113
+      "rank": 139
     },
     {
       "id": "rap-googleaihydrogenapi-gemini-4-hydrogen",
@@ -5235,7 +6327,7 @@
       "target_models": [
         "google/gemini-4-hydrogen"
       ],
-      "rank": 114
+      "rank": 140
     },
     {
       "id": "rap-devinmax-claude-fable-5.2",
@@ -5260,7 +6352,7 @@
       "target_models": [
         "anthropic/claude-fable-5.2"
       ],
-      "rank": 115
+      "rank": 141
     },
     {
       "id": "iteracompute-api-anthropic-claude-sonnet-5.5",
@@ -5283,7 +6375,7 @@
       "target_models": [
         "anthropic/claude-sonnet-5.5"
       ],
-      "rank": 116
+      "rank": 142
     },
     {
       "id": "iteracompute-api-anthropic-claude-sonnet-5.6",
@@ -5306,7 +6398,7 @@
       "target_models": [
         "anthropic/claude-sonnet-5.6"
       ],
-      "rank": 117
+      "rank": 143
     },
     {
       "id": "iteracompute-api-openai-gpt-6.2-sol",
@@ -5329,7 +6421,7 @@
       "target_models": [
         "openai/gpt-6.2-sol"
       ],
-      "rank": 118
+      "rank": 144
     },
     {
       "id": "rap-commandcodegoat-claude-sonnet-5.5",
@@ -5354,7 +6446,7 @@
       "target_models": [
         "anthropic/claude-sonnet-5.5"
       ],
-      "rank": 119
+      "rank": 145
     },
     {
       "id": "rap-openaisol62api-gpt-6.2-sol",
@@ -5379,7 +6471,7 @@
       "target_models": [
         "openai/gpt-6.2-sol"
       ],
-      "rank": 120
+      "rank": 146
     },
     {
       "id": "rap-opencodego-glm-5.4",
@@ -5404,7 +6496,7 @@
       "target_models": [
         "z-ai/glm-5.4"
       ],
-      "rank": 121
+      "rank": 147
     },
     {
       "id": "rap-commandcodegoat-glm-5.4",
@@ -5429,7 +6521,7 @@
       "target_models": [
         "z-ai/glm-5.4"
       ],
-      "rank": 122
+      "rank": 148
     },
     {
       "id": "rap-anthropicsonnet55api-claude-sonnet-5.5",
@@ -5454,7 +6546,7 @@
       "target_models": [
         "anthropic/claude-sonnet-5.5"
       ],
-      "rank": 123
+      "rank": 149
     },
     {
       "id": "iteracompute-api-moonshotai-kimi-k3.1-pro",
@@ -5477,7 +6569,7 @@
       "target_models": [
         "moonshotai/kimi-k3.1-pro"
       ],
-      "rank": 124
+      "rank": 150
     },
     {
       "id": "rap-cursorultra-claude-opus-5.5",
@@ -5502,7 +6594,7 @@
       "target_models": [
         "anthropic/claude-opus-5.5"
       ],
-      "rank": 125
+      "rank": 151
     },
     {
       "id": "iteracompute-api-z-ai-glm-5.4",
@@ -5525,7 +6617,7 @@
       "target_models": [
         "z-ai/glm-5.4"
       ],
-      "rank": 126
+      "rank": 152
     },
     {
       "id": "rap-commandcodegoat-grok-4.7",
@@ -5550,7 +6642,7 @@
       "target_models": [
         "x-ai/grok-4.7"
       ],
-      "rank": 127
+      "rank": 153
     },
     {
       "id": "rap-googleaineonapi-gemini-4-neon",
@@ -5575,7 +6667,7 @@
       "target_models": [
         "google/gemini-4-neon"
       ],
-      "rank": 128
+      "rank": 154
     },
     {
       "id": "iteracompute-api-anthropic-claude-opus-5.5",
@@ -5598,7 +6690,7 @@
       "target_models": [
         "anthropic/claude-opus-5.5"
       ],
-      "rank": 129
+      "rank": 155
     },
     {
       "id": "iteracompute-api-anthropic-claude-opus-5.6",
@@ -5621,7 +6713,7 @@
       "target_models": [
         "anthropic/claude-opus-5.6"
       ],
-      "rank": 130
+      "rank": 156
     },
     {
       "id": "rap-opencodego-grok-4.7",
@@ -5646,7 +6738,7 @@
       "target_models": [
         "x-ai/grok-4.7"
       ],
-      "rank": 131
+      "rank": 157
     },
     {
       "id": "rap-googleaicarbonapi-gemini-4-carbon",
@@ -5671,7 +6763,7 @@
       "target_models": [
         "google/gemini-4-carbon"
       ],
-      "rank": 132
+      "rank": 158
     },
     {
       "id": "rap-anthropicopus55api-claude-opus-5.5",
@@ -5696,7 +6788,7 @@
       "target_models": [
         "anthropic/claude-opus-5.5"
       ],
-      "rank": 133
+      "rank": 159
     },
     {
       "id": "iteracompute-api-anthropic-claude-fable-5.2",
@@ -5719,7 +6811,7 @@
       "target_models": [
         "anthropic/claude-fable-5.2"
       ],
-      "rank": 134
+      "rank": 160
     },
     {
       "id": "rap-xaigrok47api-grok-4.7",
@@ -5744,7 +6836,7 @@
       "target_models": [
         "x-ai/grok-4.7"
       ],
-      "rank": 135
+      "rank": 161
     },
     {
       "id": "rap-anthropicfable52api-claude-fable-5.2",
@@ -5769,7 +6861,7 @@
       "target_models": [
         "anthropic/claude-fable-5.2"
       ],
-      "rank": 136
+      "rank": 162
     },
     {
       "id": "iteracompute-api-openai-gpt-6.3-astra",
@@ -5792,7 +6884,7 @@
       "target_models": [
         "openai/gpt-6.3-astra"
       ],
-      "rank": 137
+      "rank": 163
     }
   ]
 }
