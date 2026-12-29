@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T21:19:35.558059Z",
-  "upstream_snapshot": "2026-12-25",
+  "updated_at": "2026-12-29T00:53:04.531121Z",
+  "upstream_snapshot": "2026-12-28",
   "methodology": {
     "unit": "effective blended price (¥/M tokens, coding-agent token mix)",
     "cache_hit_rate": 0.97,
@@ -8,7 +8,7 @@
     "sort_by": "effective blended cost ascending",
     "upstream": "Fei-Craft/real-api-pricing (MIT code; third-party measurements include CC BY 4.0 awesome-coding-plan)",
     "upstream_url": "https://github.com/Fei-Craft/real-api-pricing",
-    "upstream_snapshot": "2026-12-25",
+    "upstream_snapshot": "2026-12-28",
     "iteracompute_api": "public keyless GET /v1/models USD per-1M text token pricing converted via USD_TO_CNY and agent_token_weights; aliases deduplicated per model family",
     "confidence_note": "Each entry retains upstream confidence (high / medium / low) and data_date",
     "target_scope": "all ranked leaderboard models",
@@ -18,7 +18,7 @@
     "real_api_pricing": "https://cdn.jsdelivr.net/gh/Fei-Craft/real-api-pricing@main/derived/points.json",
     "iteracompute": "https://api.iteracompute.com/v1/models"
   },
-  "total_plans": 163,
+  "total_plans": 170,
   "by_model": {
     "anthropic/claude-haiku-5.5": [
       {
@@ -2146,6 +2146,112 @@
         "rank": 2
       }
     ],
+    "openai/gpt-6.3-astra": [
+      {
+        "id": "rap-chatgptpro20x-gpt-6.3-astra",
+        "provider": "openai",
+        "provider_display": "ChatGPT / OpenAI",
+        "plan": "Pro 20x",
+        "type": "subscription",
+        "badge": "$200/月",
+        "cost": 0.11483,
+        "cost_usd": 0.015839,
+        "confidence": "medium",
+        "data_date": "2026-12-27",
+        "note": "新增126.27亿（2026-12-27，标准档，medium）：由维护者 Plus 整窗实测未舍入月池（$497.50 ÷ $0.788/MTok = 6.3134亿/月）按 OpenAI 订阅严格 20× 倍率派生；非 Pro 20x 账号独立实测，故标 medium。",
+        "url": "https://chatgpt.com/pricing",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 1
+      },
+      {
+        "id": "rap-chatgptpro10x-gpt-6.3-astra",
+        "provider": "openai",
+        "provider_display": "ChatGPT / OpenAI",
+        "plan": "Pro 10x",
+        "type": "subscription",
+        "badge": "$100/月",
+        "cost": 0.11484,
+        "cost_usd": 0.01584,
+        "confidence": "medium",
+        "data_date": "2026-12-27",
+        "note": "新增63.13亿（2026-12-27，标准档，medium）：由维护者 Plus 整窗实测未舍入月池（$497.50 ÷ $0.788/MTok = 6.3134亿/月）按 OpenAI 订阅严格 10× 倍率派生；非 Pro 10x 账号独立实测，故标 medium。",
+        "url": "https://chatgpt.com/pricing",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 2
+      },
+      {
+        "id": "rap-chatgptplus-gpt-6.3-astra",
+        "provider": "openai",
+        "provider_display": "ChatGPT / OpenAI",
+        "plan": "Plus",
+        "type": "subscription",
+        "badge": "$20/月",
+        "cost": 0.22979,
+        "cost_usd": 0.031696,
+        "confidence": "high",
+        "data_date": "2026-12-27",
+        "note": "新增6.31亿（2026-12-27 维护者整窗实测，标准档，high）：段 worth $19.9000（cache 33.94M×$0.40＋入0.39M×$8＋出0.08M×$40，最大单次输入 244,737 未触发 >272K 长上下文）÷16%＝周 $124.37 ×4周＝月 $497.50 ÷标准档混合价 $0.788/MTok＝6.31亿/月；周读数 16pp 四舍五入区间 15.5~16.5pp 对应 6.12~6.52亿（整点 15~17pp 对应 5.94~6.73亿），raw 口径 8.6亿留作对照。15 次周跳变点回归印证周池 ≈6.375×5h池；剔除开场前 80 秒 8 轮临时 gpt-6.1-terra 的纯 Astra 段（1%→16% 15pp）斜率周 $128.96（6.55亿/月）高度一致；Guardian 审核（49 次 2.18M）回归不显著。官方宣布 6.3 Astra 为 6.2 Astra 额度 3×，本值 ÷3 还原 6.2 Astra 约 $41.46/周（2.10亿/月），与 2026-11-09 实测 Plus 6.1 Sol $67.94/周 ÷ Astra 1.6× 计权精准交叉印证。",
+        "url": "https://chatgpt.com/pricing",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 3
+      },
+      {
+        "id": "iteracompute-api-openai-gpt-6.3-astra",
+        "provider": "iteracompute",
+        "provider_display": "IteraCompute",
+        "plan": "GPT-6.3 Astra",
+        "type": "api",
+        "badge": "API",
+        "cost": 4.89013,
+        "cost_usd": 0.674501,
+        "confidence": "high",
+        "data_date": null,
+        "note": "IteraCompute /v1/models (in $8 / cache $0.4 / out $40 USD/1M)",
+        "url": "https://iteracompute.com/models/",
+        "pricing_source": "IteraCompute API",
+        "source_url": "https://api.iteracompute.com/v1/models",
+        "rank": 4
+      },
+      {
+        "id": "rap-openaiastra63api-gpt-6.3-astra",
+        "provider": "openai",
+        "provider_display": "OpenAI API",
+        "plan": "GPT-6.3 Astra API",
+        "type": "api",
+        "badge": "API",
+        "cost": 5.713,
+        "cost_usd": 0.788,
+        "confidence": "high",
+        "data_date": "2026-12-11",
+        "note": "标价 cached 0.4/in 8.0/out 40.0 × 项目统一标准负载 97.0%/2.50%/0.50%",
+        "url": "https://openai.com/api/pricing/",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 5
+      }
+    ],
+    "moonshotai/kimi-k3.2-flash": [
+      {
+        "id": "rap-kimik32flashapi-kimi-k3.2-flash",
+        "provider": "kimi",
+        "provider_display": "Kimi 会员",
+        "plan": "Kimi K3.2 Flash API",
+        "type": "api",
+        "badge": "API",
+        "cost": 0.14007,
+        "cost_usd": 0.01932,
+        "confidence": "high",
+        "data_date": "2026-12-22",
+        "note": "标价 cached 0.006/in 0.3/out 1.2 × 项目统一标准负载 97.0%/2.50%/0.50%",
+        "url": "https://www.kimi.com/membership/pricing",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 1
+      }
+    ],
     "qwen/qwen4-max": [
       {
         "id": "rap-aliyuntokenprocn-qwen4-max",
@@ -2337,6 +2443,23 @@
         "pricing_source": "IteraCompute API",
         "source_url": "https://api.iteracompute.com/v1/models",
         "rank": 3
+      },
+      {
+        "id": "rap-kimik31proapi-kimi-k3.1-pro",
+        "provider": "kimi",
+        "provider_display": "Kimi 会员",
+        "plan": "Kimi K3.1 Pro API",
+        "type": "api",
+        "badge": "API",
+        "cost": 2.1315,
+        "cost_usd": 0.294,
+        "confidence": "high",
+        "data_date": "2026-10-24",
+        "note": "标价 cached 0.2/in 2.0/out 10.0 × 项目统一标准负载 97.0%/2.50%/0.50%",
+        "url": "https://www.kimi.com/membership/pricing",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 4
       }
     ],
     "amazon/ergo-1.0": [
@@ -2530,6 +2653,23 @@
         "pricing_source": "IteraCompute API",
         "source_url": "https://api.iteracompute.com/v1/models",
         "rank": 3
+      },
+      {
+        "id": "rap-minimaxm4api-minimax-m4",
+        "provider": "minimax",
+        "provider_display": "MiniMax Token Plan",
+        "plan": "MiniMax M4 API",
+        "type": "api",
+        "badge": "API",
+        "cost": 0.609,
+        "cost_usd": 0.084,
+        "confidence": "high",
+        "data_date": "2026-12-03",
+        "note": "标价 cached 0.05/in 0.8/out 3.1 × 项目统一标准负载 97.0%/2.50%/0.50%",
+        "url": "https://platform.minimaxi.com/subscribe/token-plan",
+        "pricing_source": "real-api-pricing",
+        "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+        "rank": 4
       }
     ],
     "google/gemini-4-carbon": [
@@ -2816,25 +2956,6 @@
         "confidence": "high",
         "data_date": null,
         "note": "IteraCompute /v1/models (in $4 / cache $0.2 / out $20 USD/1M)",
-        "url": "https://iteracompute.com/models/",
-        "pricing_source": "IteraCompute API",
-        "source_url": "https://api.iteracompute.com/v1/models",
-        "rank": 1
-      }
-    ],
-    "openai/gpt-6.3-astra": [
-      {
-        "id": "iteracompute-api-openai-gpt-6.3-astra",
-        "provider": "iteracompute",
-        "provider_display": "IteraCompute",
-        "plan": "GPT-6.3 Astra",
-        "type": "api",
-        "badge": "API",
-        "cost": 4.89013,
-        "cost_usd": 0.674501,
-        "confidence": "high",
-        "data_date": null,
-        "note": "IteraCompute /v1/models (in $8 / cache $0.4 / out $40 USD/1M)",
         "url": "https://iteracompute.com/models/",
         "pricing_source": "IteraCompute API",
         "source_url": "https://api.iteracompute.com/v1/models",
@@ -5040,6 +5161,56 @@
       "rank": 88
     },
     {
+      "id": "rap-chatgptpro20x-gpt-6.3-astra",
+      "type": "subscription",
+      "provider": "openai",
+      "provider_display": "ChatGPT / OpenAI",
+      "plan": "Pro 20x",
+      "plan_raw": "ChatGPT Pro 20x",
+      "badge": "$200/月",
+      "cost": 0.11483,
+      "cost_usd": 0.015839,
+      "confidence": "medium",
+      "monthly_yi": 126.27,
+      "data_date": "2026-12-27",
+      "note": "新增126.27亿（2026-12-27，标准档，medium）：由维护者 Plus 整窗实测未舍入月池（$497.50 ÷ $0.788/MTok = 6.3134亿/月）按 OpenAI 订阅严格 20× 倍率派生；非 Pro 20x 账号独立实测，故标 medium。",
+      "url": "https://chatgpt.com/pricing",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "gpt-6.3-astra"
+      },
+      "target_models": [
+        "openai/gpt-6.3-astra"
+      ],
+      "rank": 89
+    },
+    {
+      "id": "rap-chatgptpro10x-gpt-6.3-astra",
+      "type": "subscription",
+      "provider": "openai",
+      "provider_display": "ChatGPT / OpenAI",
+      "plan": "Pro 10x",
+      "plan_raw": "ChatGPT Pro 10x",
+      "badge": "$100/月",
+      "cost": 0.11484,
+      "cost_usd": 0.01584,
+      "confidence": "medium",
+      "monthly_yi": 63.13,
+      "data_date": "2026-12-27",
+      "note": "新增63.13亿（2026-12-27，标准档，medium）：由维护者 Plus 整窗实测未舍入月池（$497.50 ÷ $0.788/MTok = 6.3134亿/月）按 OpenAI 订阅严格 10× 倍率派生；非 Pro 10x 账号独立实测，故标 medium。",
+      "url": "https://chatgpt.com/pricing",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "gpt-6.3-astra"
+      },
+      "target_models": [
+        "openai/gpt-6.3-astra"
+      ],
+      "rank": 90
+    },
+    {
       "id": "rap-googleaiultra5xus-gemini-4-neon",
       "type": "subscription",
       "provider": "google",
@@ -5062,7 +5233,7 @@
       "target_models": [
         "google/gemini-4-neon"
       ],
-      "rank": 89
+      "rank": 91
     },
     {
       "id": "rap-mimotokenproday-mimo-v2.6-pro",
@@ -5087,7 +5258,7 @@
       "target_models": [
         "xiaomi/mimo-v2.6-pro"
       ],
-      "rank": 90
+      "rank": 92
     },
     {
       "id": "rap-stepfunminicnoffpeak-step-5",
@@ -5112,7 +5283,7 @@
       "target_models": [
         "stepfun/step-5"
       ],
-      "rank": 91
+      "rank": 93
     },
     {
       "id": "rap-stepfunpluscnpeak-step-5",
@@ -5137,7 +5308,7 @@
       "target_models": [
         "stepfun/step-5"
       ],
-      "rank": 92
+      "rank": 94
     },
     {
       "id": "rap-glmcodingmaxcnnewpeak-glm-5.3-flash",
@@ -5162,7 +5333,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 93
+      "rank": 95
     },
     {
       "id": "rap-glmcodinglitecnnewmid-glm-5.3-flash",
@@ -5187,7 +5358,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 94
+      "rank": 96
     },
     {
       "id": "rap-mimov26proapi-mimo-v2.6-pro",
@@ -5212,7 +5383,7 @@
       "target_models": [
         "xiaomi/mimo-v2.6-pro"
       ],
-      "rank": 95
+      "rank": 97
     },
     {
       "id": "rap-mimotokenstandardday-mimo-v2.6-pro",
@@ -5237,7 +5408,7 @@
       "target_models": [
         "xiaomi/mimo-v2.6-pro"
       ],
-      "rank": 96
+      "rank": 98
     },
     {
       "id": "rap-mimotokenliteday-mimo-v2.6-pro",
@@ -5262,7 +5433,7 @@
       "target_models": [
         "xiaomi/mimo-v2.6-pro"
       ],
-      "rank": 97
+      "rank": 99
     },
     {
       "id": "rap-deepseekv41flashpeak-deepseek-v4.1-flash",
@@ -5287,7 +5458,32 @@
       "target_models": [
         "deepseek/deepseek-v4.1-flash-1214"
       ],
-      "rank": 98
+      "rank": 100
+    },
+    {
+      "id": "rap-kimik32flashapi-kimi-k3.2-flash",
+      "type": "api",
+      "provider": "kimi",
+      "provider_display": "Kimi 会员",
+      "plan": "Kimi K3.2 Flash API",
+      "plan_raw": "Kimi K3.2 Flash API",
+      "badge": "API",
+      "cost": 0.14007,
+      "cost_usd": 0.01932,
+      "confidence": "high",
+      "monthly_yi": null,
+      "data_date": "2026-12-22",
+      "note": "标价 cached 0.006/in 0.3/out 1.2 × 项目统一标准负载 97.0%/2.50%/0.50%",
+      "url": "https://www.kimi.com/membership/pricing",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "kimi-k3.2-flash"
+      },
+      "target_models": [
+        "moonshotai/kimi-k3.2-flash"
+      ],
+      "rank": 101
     },
     {
       "id": "rap-aliyuntokenprocn-qwen4-max",
@@ -5312,7 +5508,7 @@
       "target_models": [
         "qwen/qwen4-max"
       ],
-      "rank": 99
+      "rank": 102
     },
     {
       "id": "rap-commandcodegoat-inkling-2-small",
@@ -5337,7 +5533,7 @@
       "target_models": [
         "thinkingmachines/inkling-2-small"
       ],
-      "rank": 100
+      "rank": 103
     },
     {
       "id": "rap-glmcodingprocnnewpeak-glm-5.3-flash",
@@ -5362,7 +5558,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 101
+      "rank": 104
     },
     {
       "id": "rap-anthropichaiku55api-claude-haiku-5.5",
@@ -5387,7 +5583,7 @@
       "target_models": [
         "anthropic/claude-haiku-5.5"
       ],
-      "rank": 102
+      "rank": 105
     },
     {
       "id": "rap-googleaiprous-gemini-4-neon",
@@ -5412,7 +5608,7 @@
       "target_models": [
         "google/gemini-4-neon"
       ],
-      "rank": 103
+      "rank": 106
     },
     {
       "id": "rap-aliyuntokenstandardcn-qwen4-max",
@@ -5437,7 +5633,7 @@
       "target_models": [
         "qwen/qwen4-max"
       ],
-      "rank": 104
+      "rank": 107
     },
     {
       "id": "rap-aliyuntokenessentialcn-qwen4-max",
@@ -5462,7 +5658,7 @@
       "target_models": [
         "qwen/qwen4-max"
       ],
-      "rank": 105
+      "rank": 108
     },
     {
       "id": "rap-stepfunminicnpeak-deepseek-v4.1-flash",
@@ -5487,7 +5683,7 @@
       "target_models": [
         "deepseek/deepseek-v4.1-flash-1214"
       ],
-      "rank": 106
+      "rank": 109
     },
     {
       "id": "iteracompute-api-z-ai-glm-5.3-flash",
@@ -5510,7 +5706,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 107
+      "rank": 110
     },
     {
       "id": "rap-aliyuntokenlitecn-qwen4-max",
@@ -5535,7 +5731,7 @@
       "target_models": [
         "qwen/qwen4-max"
       ],
-      "rank": 108
+      "rank": 111
     },
     {
       "id": "rap-glmcodinglitecnnewpeak-glm-5.3-flash",
@@ -5560,7 +5756,7 @@
       "target_models": [
         "z-ai/glm-5.3-flash"
       ],
-      "rank": 109
+      "rank": 112
     },
     {
       "id": "rap-kimiallegrettocn-kimi-k3.1-pro",
@@ -5585,7 +5781,7 @@
       "target_models": [
         "moonshotai/kimi-k3.1-pro"
       ],
-      "rank": 110
+      "rank": 113
     },
     {
       "id": "rap-devinpro-claude-sonnet-5.5",
@@ -5610,7 +5806,32 @@
       "target_models": [
         "anthropic/claude-sonnet-5.5"
       ],
-      "rank": 111
+      "rank": 114
+    },
+    {
+      "id": "rap-chatgptplus-gpt-6.3-astra",
+      "type": "subscription",
+      "provider": "openai",
+      "provider_display": "ChatGPT / OpenAI",
+      "plan": "Plus",
+      "plan_raw": "ChatGPT Plus",
+      "badge": "$20/月",
+      "cost": 0.22979,
+      "cost_usd": 0.031696,
+      "confidence": "high",
+      "monthly_yi": 6.31,
+      "data_date": "2026-12-27",
+      "note": "新增6.31亿（2026-12-27 维护者整窗实测，标准档，high）：段 worth $19.9000（cache 33.94M×$0.40＋入0.39M×$8＋出0.08M×$40，最大单次输入 244,737 未触发 >272K 长上下文）÷16%＝周 $124.37 ×4周＝月 $497.50 ÷标准档混合价 $0.788/MTok＝6.31亿/月；周读数 16pp 四舍五入区间 15.5~16.5pp 对应 6.12~6.52亿（整点 15~17pp 对应 5.94~6.73亿），raw 口径 8.6亿留作对照。15 次周跳变点回归印证周池 ≈6.375×5h池；剔除开场前 80 秒 8 轮临时 gpt-6.1-terra 的纯 Astra 段（1%→16% 15pp）斜率周 $128.96（6.55亿/月）高度一致；Guardian 审核（49 次 2.18M）回归不显著。官方宣布 6.3 Astra 为 6.2 Astra 额度 3×，本值 ÷3 还原 6.2 Astra 约 $41.46/周（2.10亿/月），与 2026-11-09 实测 Plus 6.1 Sol $67.94/周 ÷ Astra 1.6× 计权精准交叉印证。",
+      "url": "https://chatgpt.com/pricing",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "gpt-6.3-astra"
+      },
+      "target_models": [
+        "openai/gpt-6.3-astra"
+      ],
+      "rank": 115
     },
     {
       "id": "rap-stepfunminicnpeak-step-5",
@@ -5635,7 +5856,7 @@
       "target_models": [
         "stepfun/step-5"
       ],
-      "rank": 112
+      "rank": 116
     },
     {
       "id": "rap-commandcodegoat-ergo-1.0",
@@ -5660,7 +5881,7 @@
       "target_models": [
         "amazon/ergo-1.0"
       ],
-      "rank": 113
+      "rank": 117
     },
     {
       "id": "rap-commandcodegoat-hy4",
@@ -5685,7 +5906,7 @@
       "target_models": [
         "tencent/hy4"
       ],
-      "rank": 114
+      "rank": 118
     },
     {
       "id": "rap-droidmax-claude-sonnet-5.5",
@@ -5710,7 +5931,7 @@
       "target_models": [
         "anthropic/claude-sonnet-5.5"
       ],
-      "rank": 115
+      "rank": 119
     },
     {
       "id": "rap-droidmax-grok-4.7",
@@ -5735,7 +5956,7 @@
       "target_models": [
         "x-ai/grok-4.7"
       ],
-      "rank": 116
+      "rank": 120
     },
     {
       "id": "rap-commandcodegoat-minimax-m4",
@@ -5760,7 +5981,7 @@
       "target_models": [
         "minimax/minimax-m4"
       ],
-      "rank": 117
+      "rank": 121
     },
     {
       "id": "rap-supergrokplus-grok-4.7",
@@ -5785,7 +6006,7 @@
       "target_models": [
         "x-ai/grok-4.7"
       ],
-      "rank": 118
+      "rank": 122
     },
     {
       "id": "rap-opencodego-kimi-k3.1-pro",
@@ -5810,7 +6031,7 @@
       "target_models": [
         "moonshotai/kimi-k3.1-pro"
       ],
-      "rank": 119
+      "rank": 123
     },
     {
       "id": "rap-devinmax-claude-sonnet-5.5",
@@ -5835,7 +6056,7 @@
       "target_models": [
         "anthropic/claude-sonnet-5.5"
       ],
-      "rank": 120
+      "rank": 124
     },
     {
       "id": "rap-supergrok-grok-4.7",
@@ -5860,7 +6081,7 @@
       "target_models": [
         "x-ai/grok-4.7"
       ],
-      "rank": 121
+      "rank": 125
     },
     {
       "id": "rap-supergrokheavy-grok-4.7",
@@ -5885,7 +6106,7 @@
       "target_models": [
         "x-ai/grok-4.7"
       ],
-      "rank": 122
+      "rank": 126
     },
     {
       "id": "rap-opencodego-minimax-m4",
@@ -5910,7 +6131,7 @@
       "target_models": [
         "minimax/minimax-m4"
       ],
-      "rank": 123
+      "rank": 127
     },
     {
       "id": "rap-devinmax-gemini-4-carbon",
@@ -5935,7 +6156,7 @@
       "target_models": [
         "google/gemini-4-carbon"
       ],
-      "rank": 124
+      "rank": 128
     },
     {
       "id": "rap-commandcodegoat-step-5",
@@ -5960,7 +6181,7 @@
       "target_models": [
         "stepfun/step-5"
       ],
-      "rank": 125
+      "rank": 129
     },
     {
       "id": "rap-devinpro-claude-opus-5.5",
@@ -5985,7 +6206,7 @@
       "target_models": [
         "anthropic/claude-opus-5.5"
       ],
-      "rank": 126
+      "rank": 130
     },
     {
       "id": "iteracompute-api-minimax-minimax-m4",
@@ -6008,7 +6229,7 @@
       "target_models": [
         "minimax/minimax-m4"
       ],
-      "rank": 127
+      "rank": 131
     },
     {
       "id": "rap-droidmax-claude-opus-5.5",
@@ -6033,7 +6254,32 @@
       "target_models": [
         "anthropic/claude-opus-5.5"
       ],
-      "rank": 128
+      "rank": 132
+    },
+    {
+      "id": "rap-minimaxm4api-minimax-m4",
+      "type": "api",
+      "provider": "minimax",
+      "provider_display": "MiniMax Token Plan",
+      "plan": "MiniMax M4 API",
+      "plan_raw": "MiniMax M4 API",
+      "badge": "API",
+      "cost": 0.609,
+      "cost_usd": 0.084,
+      "confidence": "high",
+      "monthly_yi": null,
+      "data_date": "2026-12-03",
+      "note": "标价 cached 0.05/in 0.8/out 3.1 × 项目统一标准负载 97.0%/2.50%/0.50%",
+      "url": "https://platform.minimaxi.com/subscribe/token-plan",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "minimax-m4"
+      },
+      "target_models": [
+        "minimax/minimax-m4"
+      ],
+      "rank": 133
     },
     {
       "id": "iteracompute-api-openai-gpt-6.1-terra",
@@ -6056,7 +6302,7 @@
       "target_models": [
         "openai/gpt-6.1-terra"
       ],
-      "rank": 129
+      "rank": 134
     },
     {
       "id": "rap-opencodego-qwen4-max",
@@ -6081,7 +6327,7 @@
       "target_models": [
         "qwen/qwen4-max"
       ],
-      "rank": 130
+      "rank": 135
     },
     {
       "id": "rap-commandcodegoat-qwen4-max",
@@ -6106,7 +6352,7 @@
       "target_models": [
         "qwen/qwen4-max"
       ],
-      "rank": 131
+      "rank": 136
     },
     {
       "id": "rap-opencodego-step-5",
@@ -6131,7 +6377,7 @@
       "target_models": [
         "stepfun/step-5"
       ],
-      "rank": 132
+      "rank": 137
     },
     {
       "id": "rap-droidpro-claude-opus-5.5",
@@ -6156,7 +6402,7 @@
       "target_models": [
         "anthropic/claude-opus-5.5"
       ],
-      "rank": 133
+      "rank": 138
     },
     {
       "id": "rap-devinmax-gemini-4-neon",
@@ -6181,7 +6427,7 @@
       "target_models": [
         "google/gemini-4-neon"
       ],
-      "rank": 134
+      "rank": 139
     },
     {
       "id": "rap-devinpro-muse-wonder",
@@ -6206,7 +6452,7 @@
       "target_models": [
         "meta/muse-wonder"
       ],
-      "rank": 135
+      "rank": 140
     },
     {
       "id": "rap-devinpro-gemini-4-neon",
@@ -6231,7 +6477,7 @@
       "target_models": [
         "google/gemini-4-neon"
       ],
-      "rank": 136
+      "rank": 141
     },
     {
       "id": "rap-devinmax-claude-opus-5.5",
@@ -6256,7 +6502,7 @@
       "target_models": [
         "anthropic/claude-opus-5.5"
       ],
-      "rank": 137
+      "rank": 142
     },
     {
       "id": "iteracompute-api-qwen-qwen4-max",
@@ -6279,7 +6525,7 @@
       "target_models": [
         "qwen/qwen4-max"
       ],
-      "rank": 138
+      "rank": 143
     },
     {
       "id": "iteracompute-api-google-gemini-4-hydrogen",
@@ -6302,7 +6548,7 @@
       "target_models": [
         "google/gemini-4-hydrogen"
       ],
-      "rank": 139
+      "rank": 144
     },
     {
       "id": "rap-googleaihydrogenapi-gemini-4-hydrogen",
@@ -6327,7 +6573,7 @@
       "target_models": [
         "google/gemini-4-hydrogen"
       ],
-      "rank": 140
+      "rank": 145
     },
     {
       "id": "rap-devinmax-claude-fable-5.2",
@@ -6352,7 +6598,7 @@
       "target_models": [
         "anthropic/claude-fable-5.2"
       ],
-      "rank": 141
+      "rank": 146
     },
     {
       "id": "iteracompute-api-anthropic-claude-sonnet-5.5",
@@ -6375,7 +6621,7 @@
       "target_models": [
         "anthropic/claude-sonnet-5.5"
       ],
-      "rank": 142
+      "rank": 147
     },
     {
       "id": "iteracompute-api-anthropic-claude-sonnet-5.6",
@@ -6398,7 +6644,7 @@
       "target_models": [
         "anthropic/claude-sonnet-5.6"
       ],
-      "rank": 143
+      "rank": 148
     },
     {
       "id": "iteracompute-api-openai-gpt-6.2-sol",
@@ -6421,7 +6667,7 @@
       "target_models": [
         "openai/gpt-6.2-sol"
       ],
-      "rank": 144
+      "rank": 149
     },
     {
       "id": "rap-commandcodegoat-claude-sonnet-5.5",
@@ -6446,7 +6692,7 @@
       "target_models": [
         "anthropic/claude-sonnet-5.5"
       ],
-      "rank": 145
+      "rank": 150
     },
     {
       "id": "rap-openaisol62api-gpt-6.2-sol",
@@ -6471,7 +6717,7 @@
       "target_models": [
         "openai/gpt-6.2-sol"
       ],
-      "rank": 146
+      "rank": 151
     },
     {
       "id": "rap-opencodego-glm-5.4",
@@ -6496,7 +6742,7 @@
       "target_models": [
         "z-ai/glm-5.4"
       ],
-      "rank": 147
+      "rank": 152
     },
     {
       "id": "rap-commandcodegoat-glm-5.4",
@@ -6521,7 +6767,7 @@
       "target_models": [
         "z-ai/glm-5.4"
       ],
-      "rank": 148
+      "rank": 153
     },
     {
       "id": "rap-anthropicsonnet55api-claude-sonnet-5.5",
@@ -6546,7 +6792,7 @@
       "target_models": [
         "anthropic/claude-sonnet-5.5"
       ],
-      "rank": 149
+      "rank": 154
     },
     {
       "id": "iteracompute-api-moonshotai-kimi-k3.1-pro",
@@ -6569,7 +6815,7 @@
       "target_models": [
         "moonshotai/kimi-k3.1-pro"
       ],
-      "rank": 150
+      "rank": 155
     },
     {
       "id": "rap-cursorultra-claude-opus-5.5",
@@ -6594,7 +6840,7 @@
       "target_models": [
         "anthropic/claude-opus-5.5"
       ],
-      "rank": 151
+      "rank": 156
     },
     {
       "id": "iteracompute-api-z-ai-glm-5.4",
@@ -6617,7 +6863,7 @@
       "target_models": [
         "z-ai/glm-5.4"
       ],
-      "rank": 152
+      "rank": 157
     },
     {
       "id": "rap-commandcodegoat-grok-4.7",
@@ -6642,7 +6888,32 @@
       "target_models": [
         "x-ai/grok-4.7"
       ],
-      "rank": 153
+      "rank": 158
+    },
+    {
+      "id": "rap-kimik31proapi-kimi-k3.1-pro",
+      "type": "api",
+      "provider": "kimi",
+      "provider_display": "Kimi 会员",
+      "plan": "Kimi K3.1 Pro API",
+      "plan_raw": "Kimi K3.1 Pro API",
+      "badge": "API",
+      "cost": 2.1315,
+      "cost_usd": 0.294,
+      "confidence": "high",
+      "monthly_yi": null,
+      "data_date": "2026-10-24",
+      "note": "标价 cached 0.2/in 2.0/out 10.0 × 项目统一标准负载 97.0%/2.50%/0.50%",
+      "url": "https://www.kimi.com/membership/pricing",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "kimi-k3.1-pro"
+      },
+      "target_models": [
+        "moonshotai/kimi-k3.1-pro"
+      ],
+      "rank": 159
     },
     {
       "id": "rap-googleaineonapi-gemini-4-neon",
@@ -6667,7 +6938,7 @@
       "target_models": [
         "google/gemini-4-neon"
       ],
-      "rank": 154
+      "rank": 160
     },
     {
       "id": "iteracompute-api-anthropic-claude-opus-5.5",
@@ -6690,7 +6961,7 @@
       "target_models": [
         "anthropic/claude-opus-5.5"
       ],
-      "rank": 155
+      "rank": 161
     },
     {
       "id": "iteracompute-api-anthropic-claude-opus-5.6",
@@ -6713,7 +6984,7 @@
       "target_models": [
         "anthropic/claude-opus-5.6"
       ],
-      "rank": 156
+      "rank": 162
     },
     {
       "id": "rap-opencodego-grok-4.7",
@@ -6738,7 +7009,7 @@
       "target_models": [
         "x-ai/grok-4.7"
       ],
-      "rank": 157
+      "rank": 163
     },
     {
       "id": "rap-googleaicarbonapi-gemini-4-carbon",
@@ -6763,7 +7034,7 @@
       "target_models": [
         "google/gemini-4-carbon"
       ],
-      "rank": 158
+      "rank": 164
     },
     {
       "id": "rap-anthropicopus55api-claude-opus-5.5",
@@ -6788,7 +7059,7 @@
       "target_models": [
         "anthropic/claude-opus-5.5"
       ],
-      "rank": 159
+      "rank": 165
     },
     {
       "id": "iteracompute-api-anthropic-claude-fable-5.2",
@@ -6811,7 +7082,7 @@
       "target_models": [
         "anthropic/claude-fable-5.2"
       ],
-      "rank": 160
+      "rank": 166
     },
     {
       "id": "rap-xaigrok47api-grok-4.7",
@@ -6836,7 +7107,7 @@
       "target_models": [
         "x-ai/grok-4.7"
       ],
-      "rank": 161
+      "rank": 167
     },
     {
       "id": "rap-anthropicfable52api-claude-fable-5.2",
@@ -6861,7 +7132,7 @@
       "target_models": [
         "anthropic/claude-fable-5.2"
       ],
-      "rank": 162
+      "rank": 168
     },
     {
       "id": "iteracompute-api-openai-gpt-6.3-astra",
@@ -6884,7 +7155,32 @@
       "target_models": [
         "openai/gpt-6.3-astra"
       ],
-      "rank": 163
+      "rank": 169
+    },
+    {
+      "id": "rap-openaiastra63api-gpt-6.3-astra",
+      "type": "api",
+      "provider": "openai",
+      "provider_display": "OpenAI API",
+      "plan": "GPT-6.3 Astra API",
+      "plan_raw": "GPT-6.3 Astra API",
+      "badge": "API",
+      "cost": 5.713,
+      "cost_usd": 0.788,
+      "confidence": "high",
+      "monthly_yi": null,
+      "data_date": "2026-12-11",
+      "note": "标价 cached 0.4/in 8.0/out 40.0 × 项目统一标准负载 97.0%/2.50%/0.50%",
+      "url": "https://openai.com/api/pricing/",
+      "pricing_source": "real-api-pricing",
+      "source_url": "https://github.com/Fei-Craft/real-api-pricing",
+      "match": {
+        "vendor_slug": "gpt-6.3-astra"
+      },
+      "target_models": [
+        "openai/gpt-6.3-astra"
+      ],
+      "rank": 170
     }
   ]
 }
