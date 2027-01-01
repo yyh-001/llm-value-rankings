@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T22:33:00.023907Z",
-  "upstream_snapshot": "2026-12-29",
+  "updated_at": "2027-01-01T22:37:51.876386Z",
+  "upstream_snapshot": "2027-01-01",
   "methodology": {
     "unit": "effective blended price (¥/M tokens, coding-agent token mix)",
     "cache_hit_rate": 0.97,
@@ -8,7 +8,7 @@
     "sort_by": "effective blended cost ascending",
     "upstream": "Fei-Craft/real-api-pricing (MIT code; third-party measurements include CC BY 4.0 awesome-coding-plan)",
     "upstream_url": "https://github.com/Fei-Craft/real-api-pricing",
-    "upstream_snapshot": "2026-12-29",
+    "upstream_snapshot": "2027-01-01",
     "iteracompute_api": "public keyless GET /v1/models USD per-1M text token pricing converted via USD_TO_CNY and agent_token_weights; aliases deduplicated per model family",
     "confidence_note": "Each entry retains upstream confidence (high / medium / low) and data_date",
     "target_scope": "all ranked leaderboard models",
